@@ -50,7 +50,11 @@ export const PLAYGROUND: PecaPlayground[][] = [
     { ratio: "3 / 4", src: "/playground/tshirt-monster.webp", title: "Black Monster T-shirt worn by a bearded, tattooed man leaning on a concrete wall" },
     { ratio: "3 / 2" },
     // coluna 4
-    { ratio: "1 / 1" },
-    { ratio: "1 / 1" },
+    // voando de tênis a jato sobre a cidade (01/11; original 720×1280 com
+    // áudio em _originais/playground/bondioli-voando.mp4, aqui recortado no
+    // 2:3 da vaga, 640×960, sem áudio). Entrou no lugar de dois quadrados
+    // vazios; a vaga 2:1 de baixo fecha a coluna na altura das outras.
+    { ratio: "2 / 3", src: "/playground/voando.mp4", title: "Bearded man in a black jacket flying over the city on jet-powered trainers" },
+    { ratio: "2 / 1" },
   ],
 ]
