@@ -58,10 +58,10 @@ export default function Info({ lang }: { lang: Lang }) {
               <div className={s.lists}>
                 {/* Experiência, Marcas (16/10: logo embaixo da experiência),
                     Prêmios, Ensino */}
-                <Lista lista={c.lists[0]} />
-                <Lista lista={{ title: c.brandsTitle, groups: [{ items: BRANDS.map(([name]) => name) }] }} />
+                <Lista lista={c.lists[0]} lang={lang} />
+                <Lista lista={{ title: c.brandsTitle, groups: [{ items: BRANDS.map(([name]) => name) }] }} lang={lang} />
                 {c.lists.slice(1).map((l) => (
-                  <Lista key={l.title} lista={l} />
+                  <Lista key={l.title} lista={l} lang={lang} />
                 ))}
               </div>
             </SideColumn>
@@ -77,7 +77,7 @@ export default function Info({ lang }: { lang: Lang }) {
               <h2 className={s.label}>{c.storyTitle}</h2>
               <div className={s.story}>
                 {c.story.map((p) => (
-                  <p key={p.slice(0, 32)}>{comLinks(p, lang)}</p>
+                  <p key={p.slice(0, 32)}>{comLinks(semSolta(p), lang)}</p>
                 ))}
               </div>
               <p className={s.closing}>{semSolta(c.closing)}</p>
@@ -98,21 +98,28 @@ export default function Info({ lang }: { lang: Lang }) {
   )
 }
 
-/* "[texto](/caminho)" no meio do parágrafo vira link (na língua da página) */
+/* "[texto](/caminho)" no meio do texto vira link: o caminho interno ganha
+   o /pt na página em português; o externo (http) vai direto, em nova aba.
+   Serve à história e aos itens das listas (03/11: ADPList e YouTube). */
 function comLinks(texto: string, lang: Lang) {
-  const partes = semSolta(texto).split(/\[([^\]]+)\]\(([^)]+)\)/)
-  return partes.map((parte, i) =>
-    i % 3 === 1 ? (
-      <Link key={i} href={href(lang, partes[i + 1])}>
+  const partes = texto.split(/\[([^\]]+)\]\(([^)]+)\)/)
+  return partes.map((parte, i) => {
+    if (i % 3 === 2) return null
+    if (i % 3 === 0) return parte
+    const url = partes[i + 1]
+    return /^https?:/.test(url) ? (
+      <a key={i} href={url} target="_blank" rel="noopener noreferrer">
+        {parte}
+      </a>
+    ) : (
+      <Link key={i} href={href(lang, url)}>
         {parte}
       </Link>
-    ) : i % 3 === 2 ? null : (
-      parte
     )
-  )
+  })
 }
 
-function Lista({ lista }: { lista: InfoContent["lists"][number] }) {
+function Lista({ lista, lang }: { lista: InfoContent["lists"][number]; lang: Lang }) {
   return (
     <details className={s.details}>
       <summary className={s.summary}>
@@ -125,7 +132,7 @@ function Lista({ lista }: { lista: InfoContent["lists"][number] }) {
             {g.label ? <p className={s.groupLabel}>{g.label}</p> : null}
             <ul>
               {g.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>{comLinks(item, lang)}</li>
               ))}
             </ul>
           </div>

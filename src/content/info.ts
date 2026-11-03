@@ -10,6 +10,8 @@
  *
  * Na história, um link se escreve como no Markdown: [texto](/caminho). O
  * caminho é o da versão em inglês; a página põe o /pt quando precisa.
+ * Vale também pros itens das listas; link externo (https://…) vai direto,
+ * em nova aba.
  *
  * REGRA: mexeu num idioma, mexe no outro.
  */
@@ -102,9 +104,10 @@ const pt: InfoContent = {
       groups: [
         {
           items: [
-            "UI design e Framer · Pixelados",
+            "Mentor · [ADPList](https://adplist.org/mentors/rodrigo-bondioli)",
+            "Mentor · Pixelados",
             "Mentor de UI design · Designer Singular",
-            "YouTube @falabondioli · 31 mil inscritos",
+            "YouTube [@falabondioli](https://www.youtube.com/@falabondioli) · 31,6 mil inscritos",
           ],
         },
       ],
@@ -166,9 +169,10 @@ const en: InfoContent = {
       groups: [
         {
           items: [
-            "UI design and Framer · Pixelados",
+            "Mentor · [ADPList](https://adplist.org/mentors/rodrigo-bondioli)",
+            "Mentor · Pixelados",
             "UI design mentor · Designer Singular",
-            "YouTube @falabondioli · 31K subscribers",
+            "YouTube [@falabondioli](https://www.youtube.com/@falabondioli) · 31.6K subscribers",
           ],
         },
       ],
