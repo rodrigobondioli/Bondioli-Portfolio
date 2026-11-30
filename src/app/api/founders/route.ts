@@ -2,9 +2,10 @@ import { NextResponse } from "next/server"
 import { FASES, TRAVAS, tagDa } from "@/content/founders"
 
 /**
- * Aplicação de founders (/founders, 30/11/2026). Não manda e-mail: vira um
+ * Aplicação de founders (/founders, 30/11/2026). Vira um
  * CONTATO no Resend, com a integração que nasceu no Clube do Bond (o clube
  * congelou e a página veio pra cá). A /api/contact continua como estava.
+ * E manda um aviso por e-mail pro CONTACT_TO a cada aplicação (ver avisar).
  *
  * O contato leva as propriedades:
  *   tag              founders-qualificado (fases 3 e 4) ou founders-cedo (1 e 2)
@@ -140,9 +141,24 @@ export async function POST(req: Request) {
     ...(segmento ? { segments: [{ id: segmento }] } : {}),
   }
 
+  /* 1. grava o contato; 2. avisa o Rodrigo por e-mail. Se só um dos dois
+     der certo, a aplicação não se perdeu e a resposta é ok. */
+  const salvo = await salvarContato(chave, email, base, properties, { tag, fase, trava })
+  const avisado = await avisar(chave, { email, tag, fase, trava, origem: properties.origem, detalhe })
+  if (salvo || avisado) return NextResponse.json({ ok: true, tag })
+  return NextResponse.json({ erro: "envio" }, { status: 502 })
+}
+
+async function salvarContato(
+  chave: string,
+  email: string,
+  base: Record<string, unknown>,
+  properties: Record<string, string>,
+  { tag, fase, trava }: { tag: string; fase: string; trava: string }
+) {
   try {
     const r = await resend("/contacts", "POST", chave, { ...base, properties })
-    if (r.ok) return NextResponse.json({ ok: true, tag })
+    if (r.ok) return true
 
     /* Já existe (aplicou de novo, ou já era contato por outro caminho):
        atualiza tag, fase e trava; origem e aceite ficam os da primeira vez. */
@@ -152,19 +168,74 @@ export async function POST(req: Request) {
         properties: { tag, fase, ...(trava ? { trava } : {}) },
       })
       if (!u.ok) console.error("founders: contato já existia e não atualizou", u.status, u.texto)
-      return NextResponse.json({ ok: true, tag })
+      return true
     }
 
     /* Provável propriedade que não existe no Resend (faltou o setup):
        guarda só o e-mail, e a tag se perde. Por isso o setup vem antes. */
     console.error("founders: resend recusou com propriedades", r.status, r.texto)
     const s = await resend("/contacts", "POST", chave, base)
-    if (s.ok) return NextResponse.json({ ok: true, tag })
-
+    if (s.ok) return true
     console.error("founders: resend recusou", s.status, s.texto)
-    return NextResponse.json({ erro: "envio" }, { status: 502 })
+    return false
   } catch (e) {
-    console.error("founders: falha de rede ao chamar a resend", e)
-    return NextResponse.json({ erro: "envio" }, { status: 502 })
+    console.error("founders: falha de rede ao gravar o contato", e)
+    return false
+  }
+}
+
+const escapar = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
+
+/* O aviso pro Rodrigo (30/11, pedido dele: "no mínimo receber esse
+   e-mail"). Vai pro CONTACT_TO (o mesmo do formulário de contato), sai do
+   CONTACT_FROM (send.rodrigobondioli.com, verificado) com a chave de
+   contatos, que também envia. Responder no e-mail já vai pra pessoa. */
+async function avisar(
+  chave: string,
+  a: { email: string; tag: string; fase: string; trava: string; origem: string; detalhe: string }
+) {
+  const para = process.env.CONTACT_TO
+  if (!para) {
+    console.error("founders: falta CONTACT_TO, aviso não enviado")
+    return false
+  }
+  const grupo = a.tag === "founders-qualificado" ? "qualificado" : "cedo"
+  const linhas: [string, string][] = [
+    ["E-mail", a.email],
+    ["Fase", a.fase],
+    ["Onde trava", a.trava ? a.trava.replace(/; /g, ", ") : "não respondeu"],
+    ["Origem", a.detalhe ? `${a.origem} (${a.detalhe})` : a.origem],
+    ["Grupo", grupo],
+  ]
+  const html = `
+<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;color:#111;max-width:640px">
+  <p style="margin:0 0 20px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a">Nova aplicação de founder (${grupo})</p>
+  <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%">
+    ${linhas
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:8px 16px 8px 0;vertical-align:top;white-space:nowrap;color:#8a8a8a;border-bottom:1px solid #ececec">${k}</td><td style="padding:8px 0;vertical-align:top;border-bottom:1px solid #ececec">${escapar(v)}</td></tr>`
+      )
+      .join("\n    ")}
+  </table>
+  <p style="margin:28px 0 0"><a href="mailto:${escapar(a.email)}" style="color:#101010">Responder</a></p>
+</div>`.trim()
+  const texto = [`NOVA APLICAÇÃO DE FOUNDER (${grupo})`, "", ...linhas.map(([k, v]) => `${k}: ${v}`)].join("\n")
+
+  try {
+    const r = await resend("/emails", "POST", chave, {
+      from: process.env.CONTACT_FROM || "Site <site@send.rodrigobondioli.com>",
+      to: [para],
+      subject: `Founder ${grupo}: ${a.email}`,
+      html,
+      text: texto,
+      reply_to: a.email,
+    })
+    if (!r.ok) console.error("founders: aviso por e-mail recusado", r.status, r.texto)
+    return r.ok
+  } catch (e) {
+    console.error("founders: falha de rede ao mandar o aviso", e)
+    return false
   }
 }
