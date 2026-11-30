@@ -19,7 +19,7 @@ export default function Privacidade() {
   return (
     <>
       <SmoothScroll />
-      <SiteNav lang="pt" semIdioma />
+      <SiteNav lang="pt" simples />
 
       <main id="conteudo" tabIndex={-1}>
         <section className={`section page-top ${s.body}`}>
