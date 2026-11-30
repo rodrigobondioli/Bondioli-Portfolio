@@ -249,7 +249,7 @@ export default function FoundersForm() {
 
       <div className={styles.actions}>
         <PillButton type="submit" busy={estado === "enviando"} busyLabel="Enviando">
-          Enviar
+          Enviar aplicação
         </PillButton>
       </div>
 
