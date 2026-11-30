@@ -18,6 +18,7 @@ export default function NavRail({
   projects,
   simples = false,
   semIdioma = false,
+  semMenu = false,
 }: {
   brandHref: string
   lang: Lang
@@ -27,6 +28,10 @@ export default function NavRail({
   simples?: boolean
   /** a barra inteira sem o EN / BR (/founders, /privacidade; 30/11) */
   semIdioma?: boolean
+  /** a barra com nome, cargo, cidade e redes, mas sem os itens do menu
+   *  (Projetos, Info, Playground, Contato) nem o botão "Menu" do celular
+   *  (/founders, /privacidade; 30/11, pedido do Rodrigo) */
+  semMenu?: boolean
 }) {
   const t = dict[lang]
   const pathname = usePathname()
@@ -131,6 +136,7 @@ export default function NavRail({
         <ThemeToggle lang={lang} semIdioma={semIdioma} />
       </div>
 
+      {semMenu ? null : (
       <button
         ref={burger}
         type="button"
@@ -141,6 +147,7 @@ export default function NavRail({
       >
         {menu ? t.nav.close : t.nav.menu}
       </button>
+      )}
 
       <div id="site-menu" className={styles.panel}>
         <p className={styles.group}>
@@ -149,6 +156,7 @@ export default function NavRail({
         </p>
 
         <nav aria-label="Menu" className={styles.menu}>
+          {semMenu ? null : (
           <ul className={styles.list}>
             <li>
               <button
@@ -213,7 +221,7 @@ export default function NavRail({
               </Link>
             </li>
           </ul>
-
+          )}
 
           <ul className={styles.icons}>
             {SOCIAL.map(({ label, href: url, d }) => (

@@ -11,14 +11,14 @@ import s from "./founders.module.css"
  * formulário à direita), Geist, --s1 a --s7, PillButton, tema.
  *
  * Só em português, sem /pt/founders nem EN. Sem menu (30/11, pedido do
- * Rodrigo): a barra simples do media kit, só marca, nome e tema. O
+ * Rodrigo): a barra lateral fica, com nome, cargo e redes, sem os itens. O
  * acesso é pelo link da bio.
  */
 export default function Founders() {
   return (
     <>
       <SmoothScroll />
-      <SiteNav lang="pt" simples />
+      <SiteNav lang="pt" semIdioma semMenu />
 
       <main id="conteudo" tabIndex={-1}>
         <section className={`section page-top ${s.body}`}>
