@@ -1,0 +1,45 @@
+/* /privacidade (30/11/2026): texto corrido numa coluna, com o topo das
+   páginas internas (rótulo na linha da barra). */
+.body {
+  --top-size: var(--t-small);
+  --top-k: 0.281;
+  padding-bottom: var(--s6);
+}
+.text {
+  grid-column: 1 / span 14;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  max-width: 40rem;
+}
+.label {
+  margin: 0 0 calc(var(--s4) - var(--s5));
+  font-size: var(--t-small);
+  line-height: 1.3;
+  color: var(--ink-60);
+}
+.bloco { display: flex; flex-direction: column; gap: var(--s2); }
+.h {
+  margin: 0;
+  font-size: var(--t-medium);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+}
+.bloco p {
+  margin: 0;
+  font-size: var(--t-medium);
+  line-height: 1.5;
+  color: var(--ink-60);
+  text-wrap: pretty;
+}
+.data {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--ink-60);
+}
+@media (max-width: 1100px) {
+  .text { grid-column: 1 / -1; }
+}

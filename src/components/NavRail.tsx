@@ -17,6 +17,7 @@ export default function NavRail({
   lang,
   projects,
   simples = false,
+  semIdioma = false,
 }: {
   brandHref: string
   lang: Lang
@@ -24,6 +25,8 @@ export default function NavRail({
   /** só a marca com o nome e, no canto, o tema — sem o menu nem o idioma
    *  (o media kit, que só existe em inglês; 18/10, pedido do Rodrigo) */
   simples?: boolean
+  /** a barra inteira sem o EN / BR (/founders, /privacidade; 30/11) */
+  semIdioma?: boolean
 }) {
   const t = dict[lang]
   const pathname = usePathname()
@@ -114,7 +117,7 @@ export default function NavRail({
         "Services" dos projetos). Abaixo de 1100 quem aparece é o de dentro
         da linha do "Menu". */}
     <div className={styles.prefsPage}>
-      <ThemeToggle lang={lang} />
+      <ThemeToggle lang={lang} semIdioma={semIdioma} />
     </div>
     <header ref={header} className={`${styles.nav} ${menu ? styles.open : ""}`} data-rail="">
       <Link href={href(lang, brandHref)} className={`no-underline ${styles.brand}`} data-roll-host="">
@@ -125,7 +128,7 @@ export default function NavRail({
       </Link>
 
       <div className={styles.prefs}>
-        <ThemeToggle lang={lang} />
+        <ThemeToggle lang={lang} semIdioma={semIdioma} />
       </div>
 
       <button

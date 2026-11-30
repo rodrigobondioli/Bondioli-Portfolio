@@ -20,5 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   // só em inglês
   entradas.push({ url: url("/mediakit") })
+  // só em português (30/11)
+  entradas.push({ url: url("/founders") })
+  entradas.push({ url: url("/privacidade") })
   return entradas
 }

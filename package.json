@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "resend:founders": "node scripts/resend-founders-setup.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.15.0",

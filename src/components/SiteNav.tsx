@@ -22,7 +22,11 @@ export default function SiteNav({
   brandHref = "/work",
   lang = "en",
   simples = false,
+  semIdioma = false,
 }: {
+  /** a barra inteira, mas sem o EN / BR (página que só existe numa
+   *  língua e tem menu: /founders, /privacidade; 30/11) */
+  semIdioma?: boolean
   /** só a marca, o nome, o idioma e o tema, sem o menu (media kit) */
   simples?: boolean
   /* o nome e a marca levam pra /work, de qualquer página (17/10, pedido
@@ -36,5 +40,5 @@ export default function SiteNav({
     // quem tem case vai pra página dele; os outros, pro projeto na /work
     caso: COM_CASE.has(p.slug),
   }))
-  return <NavRail brandHref={brandHref} lang={lang} projects={projects} simples={simples} />
+  return <NavRail brandHref={brandHref} lang={lang} projects={projects} simples={simples} semIdioma={semIdioma} />
 }
