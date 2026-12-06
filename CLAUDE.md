@@ -1,6 +1,6 @@
 # rodrigobondioli.com
 
-Site pessoal do Rodrigo Bondioli. Next.js 15 (App Router) na Vercel (Hobby).
+Site pessoal do Rodrigo Bondioli. Next.js 15 (App Router) na Hostinger desde 06/12/2026 (antes Vercel Hobby): juntar na `main` publica sozinho, um site por vez; variáveis no painel da Hostinger.
 Todas as páginas são pré-geradas no build; as rotas de servidor são
 `/api/contact`, que manda o formulário por e-mail, e `/api/founders`
 (30/11), que grava a aplicação como contato no Resend.
@@ -286,7 +286,7 @@ Regras do `src/lib/youtube.ts`, nenhuma opcional:
   conferir. Assim são ~5 unidades por atualização, de 10.000 por dia.
 
 O **"Last updated"** da capa é a data da busca, não uma constante: sai do
-mesmo `dadosDoCanal()`, no fuso de São Paulo (o build da Vercel roda em
+mesmo `dadosDoCanal()`, no fuso de São Paulo (o build no servidor roda em
 UTC, e depois das 21h aqui a data viraria "amanhã"). Sem API, ele volta a
 ser a data escrita no JSON — que nesse caso é a verdade.
 
