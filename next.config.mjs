@@ -31,6 +31,23 @@ const nextConfig = {
   /* Slug sem acento desde 05/10. A URL antiga pode chegar crua ("ã") ou
      codificada ("%C3%A3"), dependendo de quem a montou — as duas vão pra
      nova com 301, que é o que os buscadores leem como mudança permanente. */
+  /* Cabeçalhos de segurança. Moravam no vercel.json, que só a Vercel lê;
+     desde 05/12/2026 o site roda na Hostinger, então vêm daqui. */
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "geolocation=(), microphone=(), camera=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+    ]
+  },
+
   async redirects() {
     return [
       { source: "/projects/amor-de-c%C3%A3o", destination: "/projects/amor-de-cao", statusCode: 301 },
