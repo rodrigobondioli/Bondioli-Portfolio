@@ -18,7 +18,10 @@ const nextConfig = {
   trailingSlash: false,
   // a 404 global (app/global-not-found.tsx): com dois layouts raiz, é o
   // jeito de a URL inexistente ter idioma e caminho de volta (17/10)
-  experimental: { globalNotFound: true },
+  // Hostinger (06/12/2026): o plano tem limite de 80 processos somados entre todos
+  // os sites. O build abria um worker por núcleo do servidor (28) e, durante a
+  // publicação, os outros sites ficavam lentos. Dois workers bastam.
+  experimental: { cpus: 2, globalNotFound: true },
 
   /* Metadados no <head> também pro Googlebot (17/10, auditoria de SEO). O
      Next 15 manda título e descrição por streaming, no fim do HTML, pra
