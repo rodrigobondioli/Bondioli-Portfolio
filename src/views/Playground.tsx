@@ -1,5 +1,6 @@
 import SiteNav from "@/components/SiteNav"
 import SmoothScroll from "@/components/SmoothScroll"
+import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { PLAYGROUND } from "@/content/playground"
 import { dict, type Lang } from "@/i18n"
 import s from "./playground.module.css"
@@ -17,6 +18,7 @@ export default function Playground({ lang }: { lang: Lang }) {
   return (
     <>
       <SmoothScroll />
+      <VideoForaDaTela />
       <SiteNav lang={lang} />
 
       <main id="conteudo" tabIndex={-1} className={s.page}>
@@ -40,7 +42,12 @@ export default function Playground({ lang }: { lang: Lang }) {
                     >
                       {p.src ? (
                         p.src.endsWith(".mp4") ? (
-                          <video src={p.src} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                          p.poster ? (
+                            // com pôster: só baixa perto da tela (13/12)
+                            <video data-src={p.src} poster={p.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
+                          ) : (
+                            <video src={p.src} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                          )
                         ) : (
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img src={p.src} alt={p.title ?? ""} loading="lazy" />

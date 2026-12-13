@@ -17,6 +17,9 @@ export type PecaPlayground = {
   src?: string
   title?: string
   wide?: boolean
+  /** pôster (primeiro quadro) do vídeo: com ele o vídeo só baixa perto da
+   *  tela (data-src + VideoForaDaTela), como na colagem da /work */
+  poster?: string
 }
 
 export const PLAYGROUND: PecaPlayground[][] = [
@@ -48,7 +51,12 @@ export const PLAYGROUND: PecaPlayground[][] = [
     // a camiseta do Monster, no corpo (17/10; original em
     // _originais/playground/tshirt-monster2.png — a segunda foto, que ficou)
     { ratio: "3 / 4", src: "/playground/tshirt-monster.webp", title: "Black Monster T-shirt worn by a bearded, tattooed man leaning on a concrete wall" },
-    { ratio: "3 / 2" },
+    // armas no deserto (13/12, pedido do Rodrigo: "o horizontal"). Original
+    // 2880×2160 (4:3) com áudio em _originais/playground/arm-playgorund.mp4
+    // (e a versão 9:16 ao lado); aqui recortado no 3:2 da vaga, 960×640,
+    // sem áudio, ~1,6MB. A vaga não mudou de formato: as colunas seguem
+    // fechando juntas.
+    { ratio: "3 / 2", src: "/playground/arm.mp4", poster: "/playground/arm.poster.webp", title: "Bearded, tattooed man firing a rifle at a desert shooting range" },
     // coluna 4
     // voando de tênis a jato sobre a cidade (01/11; original 720×1280 com
     // áudio em _originais/playground/bondioli-voando.mp4, aqui recortado no
