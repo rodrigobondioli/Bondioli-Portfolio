@@ -79,3 +79,6 @@
 .texto:hover { color: var(--hover); }
 .texto:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .nota .texto { padding: 0; }
+
+/* e-mail comprido quebra em vez de vazar no celular */
+.enviado { overflow-wrap: anywhere; }

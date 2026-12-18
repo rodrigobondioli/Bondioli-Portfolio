@@ -11,8 +11,9 @@ import s from "./Cadastro.module.css"
 
 /**
  * O cadastro que libera os materiais (18/12/2026), com as peças do
- * FoundersForm. Deu certo, a página se atualiza no mesmo lugar e o
- * conteúdo chega do servidor: ele nunca esteve no HTML antes disso.
+ * FoundersForm. Deu certo, vira o aviso de que o link foi pro e-mail: o
+ * material só abre por ele. Se o envio falhar do nosso lado, o servidor
+ * libera na hora e a página se atualiza no mesmo lugar.
  */
 
 const PARECE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -21,7 +22,7 @@ const MENSAGEM = {
   nome: "Escreve seu nome.",
   email: "Esse e-mail parece incompleto.",
   telefone: "Confere o número, com DDD.",
-  consentimento: "Marca aqui pra liberar o material.",
+  consentimento: "Marca aqui pra receber o material.",
 }
 type Campo = keyof typeof MENSAGEM
 const CAMPOS = Object.keys(MENSAGEM) as Campo[]
@@ -41,7 +42,7 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
   const [modo, setModo] = useState<"cadastro" | "entrar">(vencido ? "entrar" : "cadastro")
   const [enviando, setEnviando] = useState(false)
   const [liberando, liberar] = useTransition()
-  const [feito, setFeito] = useState<"" | "liberado" | "link">("")
+  const [feito, setFeito] = useState<"" | "liberado" | "enviado" | "link">("")
   const [falha, setFalha] = useState("")
   const [erros, setErros] = useState<Partial<Record<Campo, boolean>>>({})
   const [nome, setNome] = useState("")
@@ -59,7 +60,7 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
     origem.current = lerOrigem()
   }, [])
   useEffect(() => {
-    if (feito === "link") resposta.current?.focus()
+    if (feito === "link" || feito === "enviado") resposta.current?.focus()
   }, [feito])
 
   const limpar = (c: Campo) => setErros((x) => (x[c] ? { ...x, [c]: false } : x))
@@ -102,8 +103,9 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
       })
       if (r.ok && modo === "entrar") setFeito("link")
       else if (r.ok) {
-        setFeito("liberado")
-        liberar(() => router.refresh())
+        const { aberto } = (await r.json().catch(() => ({}))) as { aberto?: boolean }
+        setFeito(aberto ? "liberado" : "enviado")
+        if (aberto) liberar(() => router.refresh())
       } else {
         const corpo = (await r.json().catch(() => null)) as { campos?: Campo[] } | null
         if (corpo?.campos?.length) apontar(corpo.campos)
@@ -127,6 +129,26 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
     "aria-describedby": erros[c] ? `mt-${c}-erro` : undefined,
   })
 
+  if (feito === "enviado") {
+    return (
+      <div className={s.form}>
+        <p ref={resposta} tabIndex={-1} className={`${f.ok} ${s.enviado}`}>
+          Pronto! Mandei o link do material pra {email.trim()}.
+        </p>
+        <p className={s.nota}>
+          É só abrir o e-mail e clicar no botão. Se não chegar em uns minutos,
+          olha também o spam.
+        </p>
+        <p className={s.nota}>
+          Não chegou ou o e-mail tá errado?{" "}
+          <button type="button" className={s.texto} onClick={() => trocarModo("cadastro")}>
+            Corrigir e enviar de novo
+          </button>
+        </p>
+      </div>
+    )
+  }
+
   if (feito === "link") {
     return (
       <div className={s.form}>
@@ -139,7 +161,7 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
           <button type="button" className={s.texto} onClick={() => trocarModo("cadastro")}>
             Preenche de novo
           </button>{" "}
-          que libera na hora.
+          que eu mando outro.
         </p>
       </div>
     )
@@ -151,7 +173,7 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
         <p className={s.chamada}>{modo === "entrar" ? "Entra com seu e-mail" : "Pega o material"}</p>
         <p className={s.nota}>
           {modo === "cadastro"
-            ? "Preenche aí que o material libera na hora."
+            ? "Preenche aí que eu mando o link pro seu e-mail."
             : vencido
               ? "Esse link venceu. Pede outro aqui."
               : "O link de acesso chega na sua caixa de entrada."}
@@ -245,8 +267,8 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
       </div>
 
       <div className={s.actions}>
-        <PillButton type="submit" busy={ocupado} busyLabel={modo === "entrar" ? "Enviando" : "Liberando"}>
-          {modo === "entrar" ? "Enviar link" : "Liberar acesso"}
+        <PillButton type="submit" busy={ocupado} busyLabel="Enviando">
+          {modo === "entrar" ? "Enviar link" : "Receber por e-mail"}
         </PillButton>
         <button type="button" className={s.texto} onClick={() => trocarModo(modo === "entrar" ? "cadastro" : "entrar")}>
           {modo === "entrar" ? "Ainda não me cadastrei" : "Já me cadastrei"}
@@ -258,7 +280,7 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
         {/* só aparece se o navegador recusou o cookie: com ele, esta tela
             já deu lugar ao material */}
         {feito === "liberado" && !ocupado ? (
-          <p className={s.nota}>Cadastro feito. Se o material não abrir, usa o link que foi pro seu e-mail.</p>
+          <p className={s.nota}>Cadastro feito. Se o material não abrir, recarrega a página.</p>
         ) : null}
       </div>
     </form>

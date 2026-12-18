@@ -5,9 +5,10 @@ import { acharMaterial, lerOrigem, ligado, registrarAcesso, sql } from "@/lib/ma
 import { enviarMaterial, sincronizarContatos } from "@/lib/materiais/email"
 
 /**
- * O cadastro dos materiais. Grava o lead, registra o acesso, põe o cookie e
- * responde; e-mail e Resend vêm depois da resposta e podem falhar sem a
- * pessoa perceber.
+ * O cadastro dos materiais. Grava o lead e manda o link: o material só abre
+ * por ele, o que confirma o e-mail. Só quando o envio falha por culpa nossa
+ * (limite do plano, Resend fora do ar) o material abre na hora, pra ninguém
+ * ficar de mão vazia.
  */
 
 export const runtime = "nodejs"
@@ -43,6 +44,8 @@ export async function POST(req: Request) {
     if (!(await dentroDoLimite("cadastro", ipDe(req), 20, 10))) return erro("limite", 429)
     const material = await acharMaterial(texto(corpo.slug, 100))
     if (!material) return erro("material", 404)
+    // 5 por hora por e-mail: ninguém enche a caixa de outra pessoa
+    if (!(await dentroDoLimite("material", email, 5, 60))) return erro("limite", 429)
 
     /* E-mail que já existe atualiza nome e telefone. A origem (o primeiro
        material) fica a da primeira vez. */
@@ -55,15 +58,15 @@ export async function POST(req: Request) {
       returning id`
     const leadId = lead.id as number
     await registrarAcesso(leadId, material.id, lerOrigem(corpo, material.slug))
-    await gravarCookie(leadId)
 
-    after(async () => {
-      await Promise.all([
-        enviarMaterial({ nome, email, titulo: material.titulo, caminho: caminhoDeAcesso(leadId, material.slug, "material") }),
-        sincronizarContatos(leadId),
-      ])
+    const envio = await enviarMaterial({
+      nome, email, titulo: material.titulo, caminho: caminhoDeAcesso(leadId, material.slug, "material"),
     })
-    return NextResponse.json({ ok: true })
+    if (envio === "recusado") return erro("validacao", 400, ["email"])
+    after(() => sincronizarContatos(leadId))
+    if (envio === "ok") return NextResponse.json({ ok: true })
+    await gravarCookie(leadId)
+    return NextResponse.json({ ok: true, aberto: true })
   } catch (e) {
     console.error("materiais: cadastro falhou", e)
     return erro("servidor", 500)
