@@ -1,0 +1,124 @@
+import "server-only"
+import { SITE } from "@/i18n"
+import { sql } from "./dados"
+
+/**
+ * E-mail e contato no Resend. Nada aqui pode travar o acesso: o material já
+ * foi liberado quando isto roda (depois da resposta), e toda falha só vai
+ * pro log. O plano grátis tem teto de 100 e-mails por dia, então falhar é
+ * um caso normal, não uma exceção.
+ *
+ *   RESEND_API_KEY            envio (a mesma do /contact)
+ *   RESEND_CONTACTS_KEY       contatos (a mesma do /founders)
+ *   RESEND_MATERIAIS_SEGMENT  id do segmento "Materiais YouTube"
+ *   MATERIAIS_FROM            remetente
+ */
+
+const API = process.env.MATERIAIS_RESEND_URL || "https://api.resend.com"
+const RESPOSTA = "hello@rodrigobondioli.com"
+
+async function resend(caminho: string, metodo: string, chave: string, corpo?: unknown) {
+  const r = await fetch(`${API}${caminho}`, {
+    method: metodo,
+    headers: { Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+    signal: AbortSignal.timeout(8000),
+    cache: "no-store",
+  })
+  return { ok: r.ok, status: r.status, texto: r.ok ? "" : (await r.text()).slice(0, 300) }
+}
+
+const escapar = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
+
+async function enviar(para: string, assunto: string, frases: string[], botao: string, caminho: string) {
+  const chave = process.env.RESEND_API_KEY
+  if (!chave) return console.error("materiais: falta RESEND_API_KEY, e-mail não enviado")
+  const link = SITE + caminho
+  const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#101010;max-width:560px">
+${frases.map((f) => `<p style="margin:0 0 16px">${escapar(f)}</p>`).join("\n")}
+<p style="margin:24px 0"><a href="${escapar(link)}" style="display:inline-block;background:#101010;color:#f1f1f1;text-decoration:none;padding:14px 24px;border-radius:999px">${escapar(botao)}</a></p>
+<p style="margin:0">Rodrigo Bondioli</p>
+</div>`
+  try {
+    const r = await resend("/emails", "POST", chave, {
+      from: process.env.MATERIAIS_FROM || "Rodrigo Bondioli <hello@send.rodrigobondioli.com>",
+      to: [para],
+      reply_to: RESPOSTA,
+      subject: assunto,
+      html,
+      text: [...frases, `${botao}: ${link}`, "Rodrigo Bondioli"].join("\n\n"),
+    })
+    if (!r.ok) console.error("materiais: e-mail recusado", r.status, r.texto)
+  } catch (e) {
+    console.error("materiais: falha de rede no e-mail", e)
+  }
+}
+
+const primeiroNome = (nome: string) => nome.split(/\s+/)[0]
+
+export const enviarMaterial = (p: { nome: string; email: string; titulo: string; caminho: string }) =>
+  enviar(
+    p.email,
+    `Seu material: ${p.titulo}`,
+    [
+      `${primeiroNome(p.nome)}, aqui está o link do material do vídeo "${p.titulo}".`,
+      "Ele abre direto, sem cadastro de novo, em qualquer aparelho.",
+    ],
+    "Abrir o material",
+    p.caminho
+  )
+
+export const enviarLinkMagico = (p: { nome: string; email: string; caminho: string }) =>
+  enviar(
+    p.email,
+    "Seu link de acesso aos materiais",
+    [
+      `${primeiroNome(p.nome)}, este link libera todos os materiais neste aparelho. Ele vale por 1 hora.`,
+      "Se não foi você que pediu, pode ignorar este e-mail.",
+    ],
+    "Entrar",
+    p.caminho
+  )
+
+async function porNoSegmento(l: { id: number; name: string; email: string }) {
+  const chave = process.env.RESEND_CONTACTS_KEY
+  const segmento = process.env.RESEND_MATERIAIS_SEGMENT
+  if (!chave || !segmento) {
+    console.error("materiais: falta RESEND_CONTACTS_KEY ou RESEND_MATERIAIS_SEGMENT")
+    return false
+  }
+  const contato = `/contacts/${encodeURIComponent(l.email)}`
+  let r = await resend("/contacts", "POST", chave, {
+    email: l.email,
+    first_name: primeiroNome(l.name),
+    unsubscribed: false,
+    segments: [{ id: segmento }],
+  })
+  // já era contato (founders, por exemplo): o aceite é novo, então volta a
+  // receber, e entra também neste segmento
+  if (r.status === 409 || /already|exist/i.test(r.texto)) {
+    r = await resend(contato, "PATCH", chave, { unsubscribed: false })
+    if (r.ok) r = await resend(`${contato}/segments/${segmento}`, "POST", chave)
+  }
+  if (!r.ok) {
+    console.error("materiais: contato não entrou no segmento", r.status, r.texto)
+    return false
+  }
+  await sql`update material_leads set resend_synced_at = now() where id = ${l.id}`
+  return true
+}
+
+/** Põe a pessoa no segmento e aproveita pra tentar até 5 que ficaram pra
+ *  trás (limite do plano, Resend fora do ar): a fila se resolve sozinha. */
+export async function sincronizarContatos(leadId: number) {
+  try {
+    const fila = await sql`
+      select id, name, email from material_leads where resend_synced_at is null
+      order by (id = ${leadId}) desc, created_at limit 6`
+    // um por vez; se o primeiro falhou, os outros falhariam igual
+    for (const l of fila) if (!(await porNoSegmento(l as { id: number; name: string; email: string }))) break
+  } catch (e) {
+    console.error("materiais: falha ao sincronizar contatos", e)
+  }
+}

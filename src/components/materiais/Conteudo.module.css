@@ -1,0 +1,65 @@
+/* O material liberado: um bloco embaixo do outro, separados por fio. */
+.lista { display: flex; flex-direction: column; gap: var(--s4); }
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+  padding-top: var(--s4);
+  border-top: var(--hairline) solid var(--rule);
+}
+.titulo {
+  margin: 0;
+  font-size: var(--t-large);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.nota {
+  margin: calc(var(--s1) - var(--s3)) 0 0;
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--ink-60);
+  overflow-wrap: anywhere;
+}
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.baixar { padding: var(--s1) 0; font-size: var(--t-small); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* o markdown: só os três tamanhos de texto do site */
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+  font-size: var(--t-medium);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.texto > * { margin: 0; }
+.texto p, .texto li { text-wrap: pretty; }
+.texto :is(h3, h4, h5) {
+  font-size: var(--t-medium);
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: none;
+  text-wrap: balance;
+}
+.texto h3 { font-size: var(--t-large); }
+.texto :is(ul, ol) { padding-left: 1.25em; }
+.texto ul { list-style: disc; }
+.texto ol { list-style: decimal; }
+.texto li + li { margin-top: var(--s1); }
+.texto li > :is(ul, ol, p) { margin: var(--s1) 0 0; }
+.texto a { text-decoration: underline; text-underline-offset: 0.2em; }
+.texto img { max-width: 100%; height: auto; }
+.texto blockquote { padding-left: var(--s3); border-left: var(--hairline) solid var(--ink-60); color: var(--ink-60); }
+.texto hr { width: 100%; border: 0; border-top: var(--hairline) solid var(--rule); }
+.texto code { padding: 0.1em 0.3em; background: var(--card); font-family: inherit; font-size: inherit; }
+/* prompt em bloco de código quebra a linha em vez de rolar de lado */
+.texto pre { padding: var(--s3); background: var(--card); white-space: pre-wrap; font-family: inherit; }
+.texto pre code { padding: 0; background: none; }
+.texto table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--t-small); }
+.texto :is(th, td) { padding: var(--s1) var(--s2) var(--s1) 0; border-bottom: var(--hairline) solid var(--rule); text-align: left; }
