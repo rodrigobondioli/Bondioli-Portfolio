@@ -6,57 +6,39 @@
 }
 .grid { align-items: start; row-gap: var(--s5); }
 
-/* À esquerda o vídeo, na altura do título; acompanha a leitura */
-.side {
-  grid-column: 1 / span 11;
-  grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-}
-@media (min-width: 901px) {
-  .side {
-    position: sticky;
-    top: var(--gutter);
-    margin-top: calc(1.3 * var(--t-small) + var(--s4) + 0.231 * var(--t-h3));
-  }
-}
-.resumo {
-  margin: 0;
-  max-width: 34em;
-  font-size: var(--t-medium);
-  line-height: 1.5;
-  color: var(--ink-60);
-  text-wrap: pretty;
-  white-space: pre-line;
-}
-
-/* À direita: rótulo, título e o formulário ou o material */
-.text {
-  grid-column: 13 / -1;
-  grid-row: 1;
+/* ---------- O material: uma coluna no centro da tela ---------- */
+/* O conteúdo começa depois da barra lateral (--rail): sem descontar metade
+   dela, a coluna ficaria no centro da área, não da tela. O max() é pra
+   janela estreita, onde ela encosta na margem em vez de ir pra baixo da
+   barra. */
+.coluna {
+  --largura: 680px;
   display: flex;
   flex-direction: column;
   gap: var(--s4);
-  min-width: 0;
+  max-width: var(--largura);
+  margin-left: max(0px, (100% - var(--largura) - var(--rail)) / 2);
 }
+.coluna > * { min-width: 0; }
 .label {
   margin: 0;
   font-size: var(--t-small);
   line-height: 1.3;
   color: var(--ink-60);
 }
-
-@media (max-width: 1100px) {
-  .side { grid-column: 1 / span 6; }
-  .text { grid-column: 7 / -1; }
-}
-@media (max-width: 900px) {
-  .side, .text { grid-column: 1 / -1; grid-row: auto; }
+.video { display: flex; flex-direction: column; gap: var(--s3); margin-bottom: calc(var(--s5) - var(--s4)); }
+.resumo {
+  margin: 0;
+  font-size: var(--t-medium);
+  line-height: 1.5;
+  color: var(--ink-60);
+  text-wrap: pretty;
+  white-space: pre-line;
 }
 /* celular: o formulário tem que caber inteiro na primeira tela */
 @media (max-width: 640px) {
-  .text { gap: var(--s3); }
+  .coluna { gap: var(--s3); }
+  .video { order: 1; margin: calc(var(--s5) - var(--s3)) 0 0; }
 }
 
 /* ---------- A lista ---------- */

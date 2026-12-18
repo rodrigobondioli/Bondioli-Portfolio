@@ -77,6 +77,9 @@ export function SpinningLogo({ size = 120, className, title }: LogoProps) {
  * pixel, o mesmo passo da pílula) e, quando o scroll para, ela não para
  * junto: perde 7% por quadro e a marca desliza mais um pouco até parar.
  * Descendo, horário; subindo, anti-horário. Com movimento reduzido, parada.
+ *
+ * Página que cabe inteira na tela não rola, e a marca parecia quebrada
+ * (18/12, /materiais): aí quem conta é o gesto da roda, com o mesmo giro.
  */
 export function ScrollSpinLogo({ size = 32, className, title }: LogoProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -89,10 +92,12 @@ export function ScrollSpinLogo({ size = 32, className, title }: LogoProps) {
     let angulo = 0
     let v = 0 // graus por quadro
     let raf = 0
+    let gesto = 0 // px de roda numa página sem rolagem
     const quadro = () => {
       const y = window.scrollY
-      const d = y - ultimo
+      const d = y - ultimo + gesto * 0.15
       ultimo = y
+      gesto = Math.abs(gesto) > 1 ? gesto * 0.85 : 0
       // atrito: sem scroll, v cai 7% por quadro (o embalo); com scroll, a
       // mesma conta puxa v pra 0.25°/px do que rolou
       v = v * 0.93 + d * 0.25 * 0.07
@@ -103,9 +108,17 @@ export function ScrollSpinLogo({ size = 32, className, title }: LogoProps) {
     const acordar = () => {
       if (!raf) raf = requestAnimationFrame(quadro)
     }
+    const roda = (e: WheelEvent) => {
+      const { scrollHeight, clientHeight } = document.documentElement
+      if (scrollHeight > clientHeight) return
+      gesto += e.deltaY * (e.deltaMode === 1 ? 16 : 1)
+      acordar()
+    }
     window.addEventListener("scroll", acordar, { passive: true })
+    window.addEventListener("wheel", roda, { passive: true })
     return () => {
       window.removeEventListener("scroll", acordar)
+      window.removeEventListener("wheel", roda)
       cancelAnimationFrame(raf)
     }
   }, [])

@@ -7,9 +7,12 @@
   gap: var(--s3);
   width: 100%;
 }
+/* discreto de propósito: o maior texto da página é o título do material */
+.topo { display: flex; flex-direction: column; gap: 4px; }
 .chamada {
   margin: 0;
-  font-size: var(--t-large);
+  font-size: var(--t-small);
+  font-weight: 500;
   line-height: 1.3;
   text-wrap: balance;
 }

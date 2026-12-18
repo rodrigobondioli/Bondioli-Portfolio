@@ -10,9 +10,10 @@ import { PAISES } from "@/lib/materiais/paises"
 import s from "./material.module.css"
 
 /**
- * /materiais/[slug] (18/12/2026): o material de um vídeo. O desenho da
- * /founders com o vídeo no lugar da foto. No celular a ordem inverte:
- * título e formulário na primeira tela, vídeo e resumo embaixo.
+ * /materiais/[slug] (18/12/2026): o material de um vídeo. Uma
+ * coluna só, no centro da tela: título, vídeo, resumo e o formulário. No
+ * celular o vídeo e o resumo descem, pra o formulário caber na primeira
+ * tela (a ordem troca no CSS).
  *
  * `conteudo` só vem preenchido pra quem tem cadastro.
  */
@@ -32,23 +33,24 @@ export default function Material({
 
       <main id="conteudo" tabIndex={-1}>
         <section className={`section page-top ${s.body}`}>
-          <div className={`container grid ${s.grid}`}>
-            <div className={s.text}>
+          <div className="container">
+            <div className={s.coluna}>
               <p className={s.label}><Link href="/materiais">Materiais</Link></p>
               <h1 className="h3 page-title">{m.titulo}</h1>
+
+              <div className={s.video}>
+                <YouTube id={m.youtubeId} title={m.titulo} lang="pt" hideLabel />
+                {m.resumo ? <p className={s.resumo}>{m.resumo}</p> : null}
+              </div>
+
               {conteudo ? (
-                <>
+                <div>
                   <RegistrarAcesso slug={m.slug} />
                   <Conteudo blocos={conteudo.blocos} grupo={conteudo.grupo} />
-                </>
+                </div>
               ) : (
                 <Cadastro slug={m.slug} paises={PAISES} vencido={vencido} />
               )}
-            </div>
-
-            <div className={s.side}>
-              <YouTube id={m.youtubeId} title={m.titulo} lang="pt" hideLabel />
-              {m.resumo ? <p className={s.resumo}>{m.resumo}</p> : null}
             </div>
           </div>
         </section>
