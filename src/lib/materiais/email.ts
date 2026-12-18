@@ -3,10 +3,9 @@ import { SITE } from "@/i18n"
 import { sql } from "./dados"
 
 /**
- * E-mail e contato no Resend. Nada aqui pode travar o acesso: o material já
- * foi liberado quando isto roda (depois da resposta), e toda falha só vai
- * pro log. O plano grátis tem teto de 100 e-mails por dia, então falhar é
- * um caso normal, não uma exceção.
+ * E-mail e contato no Resend. O material só abre pelo link do e-mail, então
+ * o cadastro espera o envio e olha o resultado. O plano grátis tem teto de
+ * 100 e-mails por dia: falhar é um caso normal, não uma exceção.
  *
  *   RESEND_API_KEY            envio (a mesma do /contact)
  *   RESEND_CONTACTS_KEY       contatos (a mesma do /founders)
@@ -31,11 +30,18 @@ async function resend(caminho: string, metodo: string, chave: string, corpo?: un
 const escapar = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
 
+/** "recusado": o endereço não presta. "fora": o problema é nosso (limite do
+ *  plano, chave, Resend fora do ar), não da pessoa. */
+type Envio = "ok" | "recusado" | "fora"
+
 /** `fim` são as linhas embaixo do botão. A última é a assinatura: as quebras
  *  dela (\n) viram linha nova. */
-async function enviar(para: string, assunto: string, frases: string[], botao: string, caminho: string, fim = ["Rodrigo Bondioli"]) {
+async function enviar(para: string, assunto: string, frases: string[], botao: string, caminho: string, fim = ["Rodrigo Bondioli"]): Promise<Envio> {
   const chave = process.env.RESEND_API_KEY
-  if (!chave) return console.error("materiais: falta RESEND_API_KEY, e-mail não enviado")
+  if (!chave) {
+    console.error("materiais: falta RESEND_API_KEY, e-mail não enviado")
+    return "fora"
+  }
   const link = SITE + caminho
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#101010;max-width:560px">
 ${frases.map((f) => `<p style="margin:0 0 16px">${escapar(f)}</p>`).join("\n")}
@@ -51,9 +57,14 @@ ${fim.map((f, i) => `<p style="margin:0 0 ${i < fim.length - 1 ? 16 : 0}px">${es
       html,
       text: [...frases, `${botao}: ${link}`, ...fim].join("\n\n"),
     })
-    if (!r.ok) console.error("materiais: e-mail recusado", r.status, r.texto)
+    if (r.ok) return "ok"
+    console.error("materiais: e-mail recusado", r.status, r.texto)
+    // 422 também é remetente errado, que é problema nosso: só conta contra a
+    // pessoa quando o Resend reclama do destinatário
+    return r.status === 422 && /`to`|recipient/i.test(r.texto) ? "recusado" : "fora"
   } catch (e) {
     console.error("materiais: falha de rede no e-mail", e)
+    return "fora"
   }
 }
 
