@@ -25,8 +25,22 @@
   color: var(--ink-60);
   overflow-wrap: anywhere;
 }
-.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
-.baixar { padding: var(--s1) 0; font-size: var(--t-small); text-decoration: underline; text-underline-offset: 0.2em; }
+/* o título do texto e, do lado direito, o "Baixar .md"; a divisória embaixo */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding-bottom: var(--s3);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.baixar {
+  flex: none;
+  margin-left: auto;
+  padding: var(--s1) 0;
+  font-size: var(--t-small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 
 /* o markdown: só os três tamanhos de texto do site */
 .texto {
@@ -60,6 +74,24 @@
 .texto code { padding: 0.1em 0.3em; background: var(--card); font-family: inherit; font-size: inherit; }
 /* prompt em bloco de código quebra a linha em vez de rolar de lado */
 .texto pre { padding: var(--s3); background: var(--card); white-space: pre-wrap; font-family: inherit; }
+/* o ícone de copiar mora no canto: o texto deixa a faixa dele livre */
+.prompt { position: relative; }
+.prompt pre { margin: 0; padding-right: 60px; }
+.copiar {
+  position: absolute;
+  top: 14px; /* centro na primeira linha do prompt */
+  right: var(--s1);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-60);
+  cursor: pointer;
+}
+@media (hover: hover) { .copiar:hover { color: var(--ink); } }
 .texto pre code { padding: 0; background: none; }
 .texto table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--t-small); }
 .texto :is(th, td) { padding: var(--s1) var(--s2) var(--s1) 0; border-bottom: var(--hairline) solid var(--rule); text-align: left; }

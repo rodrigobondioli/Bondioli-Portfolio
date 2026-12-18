@@ -3,7 +3,7 @@ import remarkBreaks from "remark-breaks"
 import remarkGfm from "remark-gfm"
 import PillButton from "@/components/PillButton"
 import type { Bloco } from "@/lib/materiais/dados"
-import Copiar from "./Copiar"
+import CopiarPrompt from "./Copiar"
 import s from "./Conteudo.module.css"
 
 /** O material liberado. Roda só no servidor, e só depois de conferir o
@@ -13,6 +13,10 @@ const tamanho = (b: number) =>
   b < 1024 * 1024
     ? `${Math.max(1, Math.round(b / 1024))} KB`
     : `${(b / 1024 / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`
+
+/** O texto puro de um bloco de código, como foi escrito. */
+type No = { type: string; value?: string; children?: No[] }
+const textoDe = (n?: No): string => n?.value ?? n?.children?.map(textoDe).join("") ?? ""
 
 export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: string | null }) {
   return (
@@ -28,9 +32,8 @@ export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: st
         <div key={b.id} className={s.bloco}>
           {b.tipo === "text" ? (
             <>
-              {b.titulo ? <h2 className={s.titulo}>{b.titulo}</h2> : null}
-              <div className={s.acoes}>
-                <Copiar texto={b.texto ?? ""} />
+              <div className={s.topo}>
+                {b.titulo ? <h2 className={s.titulo}>{b.titulo}</h2> : null}
                 <a className={s.baixar} href={`/api/materiais/bloco/${b.id}`} download>Baixar .md</a>
               </div>
               <div className={s.texto}>
@@ -39,6 +42,12 @@ export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: st
                   components={{
                     // os títulos do texto descem: a página já tem o h1 e o h2
                     h1: "h3", h2: "h3", h3: "h4", h4: "h5",
+                    pre: ({ node, children }) => (
+                      <div className={s.prompt}>
+                        <pre>{children}</pre>
+                        <CopiarPrompt texto={textoDe(node as No).replace(/\n$/, "")} />
+                      </div>
+                    ),
                     a: ({ href, children }) => (
                       <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
                     ),
