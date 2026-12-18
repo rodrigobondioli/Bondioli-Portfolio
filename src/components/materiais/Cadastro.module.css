@@ -1,0 +1,78 @@
+/* O cadastro dos materiais (18/12/2026): os campos são os do FoundersForm;
+   aqui só o que é deste. O vão entre campos é --s3 pra caber inteiro na
+   primeira tela do celular. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  width: 100%;
+}
+.chamada {
+  margin: 0;
+  font-size: var(--t-large);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.nota {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.45;
+  color: var(--ink-60);
+  text-wrap: pretty;
+}
+
+/* ---------- WhatsApp: código do país + número ---------- */
+.telefone { display: flex; gap: var(--s2); }
+.telefone > :last-child { flex: 1; min-width: 0; }
+.pais {
+  position: relative;
+  flex: none;
+  padding: 0 var(--s3) var(--s2) 0;
+  border-bottom: var(--hairline) solid var(--rule);
+  font-size: var(--t-medium);
+  line-height: 1.5;
+}
+/* a setinha: dois fios, na cor do texto apagado */
+.pais::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border: solid var(--ink-60);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.pais select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: var(--t-medium);
+}
+.pais select option { color: #101010; background: #fff; }
+.pais:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+/* ação em texto: sublinhada, cinza no hover, como os links do site */
+.texto {
+  padding: var(--s1) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--t-small);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.texto:hover { color: var(--hover); }
+.texto:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.nota .texto { padding: 0; }

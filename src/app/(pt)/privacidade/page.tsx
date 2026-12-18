@@ -4,14 +4,14 @@ import SmoothScroll from "@/components/SmoothScroll"
 import { SITE } from "@/i18n"
 import s from "./privacidade.module.css"
 
-/* Aviso de privacidade da aplicação de founders (30/11/2026, LGPD). Veio
-   do Clube do Bond, reescrito pro que a /founders coleta. Só em
-   português, como a /founders. Escrito pra ser lido: o que é coletado,
+/* Aviso de privacidade (30/11/2026, LGPD): a aplicação de founders e, desde
+   18/12/2026, o cadastro dos materiais dos vídeos. Só em português, como
+   as duas páginas. Escrito pra ser lido: o que é coletado,
    pra quê, onde fica, como sair. */
 
 export const metadata: Metadata = {
   title: { absolute: "Rodrigo Bondioli · Privacidade" },
-  description: "Como os dados da aplicação de founders são usados e guardados.",
+  description: "Como os dados dos formulários do site são usados e guardados.",
   alternates: { canonical: `${SITE}/privacidade` },
 }
 
@@ -46,14 +46,24 @@ export default function Privacidade() {
                   (Instagram, YouTube ou outro site, pelo link ou pelo
                   navegador) e a data em que você aceitou receber os e-mails.
                 </p>
+                <p>
+                  Quando você se cadastra pra pegar o material de um vídeo: nome,
+                  e-mail, WhatsApp, a data em que você aceitou, quais materiais
+                  você abriu e quando, e de onde você chegou (o link do vídeo ou
+                  o site que mandou). Um cookie guarda o seu acesso por 1 ano,
+                  só pra você não preencher de novo. O número do seu IP não
+                  fica gravado nesse cadastro.
+                </p>
               </div>
 
               <div className={s.bloco}>
                 <h2 className={s.h}>Pra quê</h2>
                 <p>
                   Pra eu ler a sua aplicação, te responder por e-mail e mandar
-                  os meus e-mails. Nada é vendido nem repassado a terceiros pra
-                  publicidade.
+                  os meus e-mails. No cadastro dos materiais, pra liberar o que
+                  você pediu, mandar materiais e novidades por e-mail e WhatsApp
+                  e saber quais vídeos ajudam mais. Nada é vendido nem repassado
+                  a terceiros pra publicidade.
                 </p>
               </div>
 
@@ -61,23 +71,24 @@ export default function Privacidade() {
                 <h2 className={s.h}>Onde fica</h2>
                 <p>
                   Na Resend, o serviço que guarda os contatos e envia os
-                  e-mails, com servidores nos Estados Unidos. O site roda na
-                  Vercel. Os dados ficam guardados enquanto você quiser receber
-                  os e-mails.
+                  e-mails, e na Neon, o banco de dados do cadastro dos materiais,
+                  as duas com servidores nos Estados Unidos. O site roda na
+                  Hostinger. Os dados ficam guardados enquanto você quiser
+                  receber as novidades.
                 </p>
               </div>
 
               <div className={s.bloco}>
                 <h2 className={s.h}>Como sair</h2>
                 <p>
-                  Todo e-mail tem um link pra sair. Você também pode pedir pra
-                  ver, corrigir ou apagar os seus dados a qualquer momento pelo
+                  Todo e-mail de novidades tem um link pra sair; no WhatsApp, é só
+                  responder que não quer mais. Você também pode pedir pra ver, corrigir ou apagar os seus dados a qualquer momento pelo
                   e-mail acima, como garante a Lei Geral de Proteção de Dados
                   (Lei 13.709/2018).
                 </p>
               </div>
 
-              <p className={s.data}>Atualizado em 30 de novembro de 2026.</p>
+              <p className={s.data}>Atualizado em 18 de dezembro de 2026.</p>
             </div>
           </div>
         </section>

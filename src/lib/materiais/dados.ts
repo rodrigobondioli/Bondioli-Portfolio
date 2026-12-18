@@ -1,0 +1,135 @@
+import "server-only"
+import { neon } from "@neondatabase/serverless"
+
+/**
+ * Os materiais dos vídeos (18/12/2026). Quem escreve é o CRM
+ * (app.rodrigobondioli.com → Materiais); o site lê o que está publicado e
+ * grava cadastros e acessos, com um usuário do banco que só enxerga estas
+ * tabelas. As tabelas e as migrations moram no repositório do CRM.
+ */
+
+const url = process.env.MATERIAIS_DATABASE_URL
+/** Sem a variável, a área inteira responde 404 e o resto do site não sente. */
+export const ligado = Boolean(url && process.env.MATERIAIS_SECRET)
+
+export function sql(textos: TemplateStringsArray, ...valores: unknown[]) {
+  if (!url) throw new Error("materiais: falta MATERIAIS_DATABASE_URL")
+  // sem cache do Next: consulta de cadastro tem que ver o banco de agora
+  return neon(url, { fetchOptions: { cache: "no-store" } })(textos, ...valores)
+}
+
+export type Tipo = "text" | "file" | "link"
+export type Material = {
+  id: number
+  slug: string
+  youtubeId: string
+  titulo: string
+  capa: string
+  resumo: string | null
+  publicadoEm: string
+  tipos: Tipo[]
+}
+export type Bloco = {
+  id: number
+  tipo: Tipo
+  titulo: string | null
+  texto: string | null
+  link: string | null
+  arquivo: string | null
+  tamanho: number | null
+}
+
+const formar = (l: Record<string, any>): Material => ({
+  id: l.id,
+  slug: l.slug,
+  youtubeId: l.youtube_id,
+  titulo: l.title,
+  capa: l.thumbnail_url || `https://i.ytimg.com/vi/${l.youtube_id}/mqdefault.jpg`,
+  resumo: l.summary,
+  publicadoEm: new Date(l.published_at).toISOString(),
+  tipos: l.tipos,
+})
+
+/* A parte pública fica 1 minuto na memória: um vídeo que estoura não vira
+   uma consulta por visita. O conteúdo bloqueado nunca passa por aqui. Não é
+   o unstable_cache do Next porque ele entrega a lista velha ao primeiro
+   visitante depois do prazo, e material recém-publicado daria 404. */
+let guardado: { em: number; lista: Promise<Material[]> } | null = null
+
+async function buscar(): Promise<Material[]> {
+  const linhas = await sql`
+    select m.*, array(select b.type from material_blocks b where b.material_id = m.id group by b.type order by min(b.position)) as tipos
+    from materials m where m.status = 'publicado' order by m.published_at desc, m.id desc`
+  return linhas.map(formar)
+}
+
+export async function listarMateriais(validade = 60_000): Promise<Material[]> {
+  if (guardado && Date.now() - guardado.em < validade) return guardado.lista
+  const anterior = guardado
+  const atual = { em: Date.now(), lista: buscar() }
+  guardado = atual
+  try {
+    return await atual.lista
+  } catch (e) {
+    // banco fora: melhor a última lista boa do que página de erro
+    if (guardado === atual) guardado = anterior
+    if (!anterior) throw e
+    console.error("materiais: usando a última lista", e)
+    return anterior.lista
+  }
+}
+
+/** Não achou na memória? Pode ter acabado de ser publicado: confere no banco. */
+export async function acharMaterial(slug: string) {
+  const achar = (l: Material[]) => l.find((m) => m.slug === slug) ?? null
+  return achar(await listarMateriais()) ?? achar(await listarMateriais(3_000))
+}
+
+/** Só chamar depois de conferir o cadastro. */
+export async function conteudoDo(materialId: number): Promise<{ grupo: string | null; blocos: Bloco[] }> {
+  const [linhas, [m]] = await Promise.all([
+    sql`select id, type, title, content, url, file_name, file_size from material_blocks
+        where material_id = ${materialId} order by position, id`,
+    sql`select whatsapp_group_url from materials where id = ${materialId}`,
+  ])
+  return {
+    grupo: m?.whatsapp_group_url ?? null,
+    blocos: linhas.map((b) => ({
+      id: b.id,
+      tipo: b.type,
+      titulo: b.title,
+      texto: b.content,
+      link: b.url,
+      arquivo: b.file_name,
+      tamanho: b.file_size,
+    })),
+  }
+}
+
+const corte = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) || null : null)
+
+/** Origem do acesso: as utm do link e o site que mandou (só o domínio). */
+export function lerOrigem(c: Record<string, unknown>) {
+  let referrer: string | null = null
+  try {
+    referrer = new URL(String(c.referrer ?? "")).hostname.replace(/^www\./, "").slice(0, 120) || null
+  } catch {}
+  if (referrer === "rodrigobondioli.com") referrer = null
+  return {
+    source: corte(c.utm_source, 80),
+    medium: corte(c.utm_medium, 80),
+    campaign: corte(c.utm_campaign, 120),
+    referrer,
+  }
+}
+
+/** Um acesso por pessoa e material a cada hora: recarregar a página não conta. */
+export async function registrarAcesso(leadId: number, materialId: number, o: ReturnType<typeof lerOrigem>) {
+  await sql`
+    insert into material_accesses (lead_id, material_id, utm_source, utm_medium, utm_campaign, referrer)
+    select l.id, m.id, ${o.source}, ${o.medium}, ${o.campaign}, ${o.referrer}
+    from material_leads l, materials m
+    where l.id = ${leadId} and m.id = ${materialId} and m.status = 'publicado'
+      and not exists (select 1 from material_accesses a
+        where a.lead_id = l.id and a.material_id = m.id and a.accessed_at > now() - interval '1 hour')`
+}

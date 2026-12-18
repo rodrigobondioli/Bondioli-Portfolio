@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next"
 import { SITE, href } from "@/i18n"
 import { COM_CASE } from "@/lib/projects"
+import { ligado, listarMateriais } from "@/lib/materiais/dados"
+
+// refeito de hora em hora, por causa dos materiais (18/12)
+export const revalidate = 3600
 
 /**
  * O sitemap (17/10, auditoria de SEO: o site não tinha). Lista as páginas
@@ -9,7 +13,7 @@ import { COM_CASE } from "@/lib/projects"
  * /pt sem depender só dos links. Fora: /thanks (noindex), os projetos sem
  * case (noindex) e a /api.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const bilingues = ["/", "/work", "/info", "/contact", "/playground", ...[...COM_CASE].map((s) => `/projects/${s}`)]
   const url = (p: string) => SITE + (p === "/" ? "" : p)
   const entradas: MetadataRoute.Sitemap = []
@@ -23,5 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // só em português (30/11)
   entradas.push({ url: url("/founders") })
   entradas.push({ url: url("/privacidade") })
+  // os materiais dos vídeos; sem banco, o sitemap sai sem eles
+  if (ligado) {
+    try {
+      const materiais = await listarMateriais()
+      entradas.push({ url: url("/materiais") }, ...materiais.map((m) => ({ url: url(`/materiais/${m.slug}`) })))
+    } catch (e) {
+      console.error("sitemap: materiais fora", e)
+    }
+  }
   return entradas
 }
