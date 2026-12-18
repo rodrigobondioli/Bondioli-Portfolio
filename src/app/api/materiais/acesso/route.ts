@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   try {
     const [lead, material] = await Promise.all([leadAtual(), acharMaterial(String(corpo?.slug ?? ""))])
     if (!corpo || !lead || !material) return new Response(null, { status: 403 })
-    await registrarAcesso(lead, material.id, lerOrigem(corpo))
+    await registrarAcesso(lead, material.id, lerOrigem(corpo, material.slug))
     return new Response(null, { status: 204 })
   } catch (e) {
     console.error("materiais: acesso não registrado", e)

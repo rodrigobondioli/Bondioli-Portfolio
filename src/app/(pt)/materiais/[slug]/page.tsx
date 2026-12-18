@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import Material from "@/views/Material"
 import { SITE } from "@/i18n"
 import { leadAtual } from "@/lib/materiais/acesso"
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic"
 
 type Props = {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ acesso?: string | string[] }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,8 +35,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params, searchParams }: Props) {
   if (!ligado) notFound()
-  const m = await acharMaterial((await params).slug)
+  const { slug } = await params
+  const m = await acharMaterial(slug)
   if (!m) notFound()
+  // endereço antigo: vai pro atual com a origem junto. Temporário de propósito:
+  // o navegador guarda o permanente, e voltar a um endereço antigo viraria laço
+  if (m.slug !== slug) {
+    const q = new URLSearchParams()
+    for (const [k, v] of Object.entries(await searchParams)) for (const x of [v ?? []].flat()) q.append(k, x)
+    redirect(`/materiais/${m.slug}${q.size ? `?${q}` : ""}`)
+  }
   // o conteúdo só é buscado pra quem tem cadastro: bloqueado, ele não chega
   // nem perto do HTML
   const conteudo = (await leadAtual()) ? await conteudoDo(m.id) : null
