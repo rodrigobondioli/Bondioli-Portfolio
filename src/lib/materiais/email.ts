@@ -31,14 +31,16 @@ async function resend(caminho: string, metodo: string, chave: string, corpo?: un
 const escapar = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
 
-async function enviar(para: string, assunto: string, frases: string[], botao: string, caminho: string) {
+/** `fim` são as linhas embaixo do botão. A última é a assinatura: as quebras
+ *  dela (\n) viram linha nova. */
+async function enviar(para: string, assunto: string, frases: string[], botao: string, caminho: string, fim = ["Rodrigo Bondioli"]) {
   const chave = process.env.RESEND_API_KEY
   if (!chave) return console.error("materiais: falta RESEND_API_KEY, e-mail não enviado")
   const link = SITE + caminho
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#101010;max-width:560px">
 ${frases.map((f) => `<p style="margin:0 0 16px">${escapar(f)}</p>`).join("\n")}
 <p style="margin:24px 0"><a href="${escapar(link)}" style="display:inline-block;background:#101010;color:#f1f1f1;text-decoration:none;padding:14px 24px;border-radius:999px">${escapar(botao)}</a></p>
-<p style="margin:0">Rodrigo Bondioli</p>
+${fim.map((f, i) => `<p style="margin:0 0 ${i < fim.length - 1 ? 16 : 0}px">${escapar(f).replace(/\n/g, "<br>")}</p>`).join("\n")}
 </div>`
   try {
     const r = await resend("/emails", "POST", chave, {
@@ -47,7 +49,7 @@ ${frases.map((f) => `<p style="margin:0 0 16px">${escapar(f)}</p>`).join("\n")}
       reply_to: RESPOSTA,
       subject: assunto,
       html,
-      text: [...frases, `${botao}: ${link}`, "Rodrigo Bondioli"].join("\n\n"),
+      text: [...frases, `${botao}: ${link}`, ...fim].join("\n\n"),
     })
     if (!r.ok) console.error("materiais: e-mail recusado", r.status, r.texto)
   } catch (e) {
@@ -60,13 +62,14 @@ const primeiroNome = (nome: string) => nome.split(/\s+/)[0]
 export const enviarMaterial = (p: { nome: string; email: string; titulo: string; caminho: string }) =>
   enviar(
     p.email,
-    `Seu material: ${p.titulo}`,
+    `Teu material tá aqui: ${p.titulo}`,
     [
-      `${primeiroNome(p.nome)}, aqui está o link do material do vídeo "${p.titulo}".`,
-      "Ele abre direto, sem cadastro de novo, em qualquer aparelho.",
+      `Fala, ${primeiroNome(p.nome)}!`,
+      `Valeu por chegar até aqui. O material do vídeo "${p.titulo}" tá liberado, é só clicar no botão aí embaixo.`,
     ],
     "Abrir o material",
-    p.caminho
+    p.caminho,
+    ["Se ficar com alguma dúvida, responde esse e-mail que eu leio.", "Abraço,\nRodrigo Bondioli"]
   )
 
 export const enviarLinkMagico = (p: { nome: string; email: string; caminho: string }) =>
