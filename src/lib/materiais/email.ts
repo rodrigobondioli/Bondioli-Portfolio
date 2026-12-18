@@ -75,13 +75,11 @@ export const enviarMaterial = (p: { nome: string; email: string; titulo: string;
 export const enviarLinkMagico = (p: { nome: string; email: string; caminho: string }) =>
   enviar(
     p.email,
-    "Seu link de acesso aos materiais",
-    [
-      `${primeiroNome(p.nome)}, este link libera todos os materiais neste aparelho. Ele vale por 1 hora.`,
-      "Se não foi você que pediu, pode ignorar este e-mail.",
-    ],
-    "Entrar",
-    p.caminho
+    "Teu acesso aos materiais",
+    [`Fala, ${primeiroNome(p.nome)}!`, "Clica no botão aí embaixo que tu entra direto em todos os materiais."],
+    "Abrir os materiais",
+    p.caminho,
+    ["Abraço,\nRodrigo Bondioli"]
   )
 
 async function porNoSegmento(l: { id: number; name: string; email: string }) {
