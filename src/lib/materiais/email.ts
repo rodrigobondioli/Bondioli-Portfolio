@@ -80,7 +80,7 @@ export const enviarMaterial = (p: { nome: string; email: string; titulo: string;
     ],
     "Abrir o material",
     p.caminho,
-    ["Se ficar com alguma dúvida, responde esse e-mail que eu leio.", "Abraço,\nRodrigo Bondioli"]
+    ["Abraço,\nRodrigo Bondioli"]
   )
 
 export const enviarLinkMagico = (p: { nome: string; email: string; caminho: string }) =>
