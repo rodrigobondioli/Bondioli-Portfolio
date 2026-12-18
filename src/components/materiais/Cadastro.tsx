@@ -147,10 +147,16 @@ export default function Cadastro({ slug, paises, vencido }: { slug: string; pais
 
   return (
     <form ref={form} className={s.form} onSubmit={enviar} noValidate>
-      <p className={s.chamada}>{modo === "entrar" ? "Entra com seu e-mail" : "Pega o material"}</p>
-      {vencido && modo === "entrar" ? (
-        <p className={s.nota}>Esse link venceu. Pede outro aqui.</p>
-      ) : null}
+      <div className={s.topo}>
+        <p className={s.chamada}>{modo === "entrar" ? "Entra com seu e-mail" : "Pega o material"}</p>
+        <p className={s.nota}>
+          {modo === "cadastro"
+            ? "Preenche aí que o material libera na hora."
+            : vencido
+              ? "Esse link venceu. Pede outro aqui."
+              : "O link de acesso chega na sua caixa de entrada."}
+        </p>
+      </div>
 
       {modo === "cadastro" ? (
         <div className={f.field}>
