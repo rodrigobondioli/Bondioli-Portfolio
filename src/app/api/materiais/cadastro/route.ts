@@ -54,7 +54,7 @@ export async function POST(req: Request) {
         consent_at = excluded.consent_at, updated_at = now()
       returning id`
     const leadId = lead.id as number
-    await registrarAcesso(leadId, material.id, lerOrigem(corpo))
+    await registrarAcesso(leadId, material.id, lerOrigem(corpo, material.slug))
     await gravarCookie(leadId)
 
     after(async () => {

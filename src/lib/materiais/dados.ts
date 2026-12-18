@@ -22,6 +22,8 @@ export type Tipo = "text" | "file" | "link"
 export type Material = {
   id: number
   slug: string
+  /** endereços que ele já usou: levam pro atual */
+  antigos: string[]
   youtubeId: string
   titulo: string
   capa: string
@@ -42,6 +44,7 @@ export type Bloco = {
 const formar = (l: Record<string, any>): Material => ({
   id: l.id,
   slug: l.slug,
+  antigos: l.old_slugs ?? [],
   youtubeId: l.youtube_id,
   titulo: l.title,
   capa: l.thumbnail_url || `https://i.ytimg.com/vi/${l.youtube_id}/mqdefault.jpg`,
@@ -79,9 +82,10 @@ export async function listarMateriais(validade = 60_000): Promise<Material[]> {
   }
 }
 
-/** Não achou na memória? Pode ter acabado de ser publicado: confere no banco. */
+/** Pelo endereço atual ou por um antigo (quem precisa do atual usa o `slug`
+ *  que volta). Não achou na memória? Pode ter acabado de ser publicado: confere no banco. */
 export async function acharMaterial(slug: string) {
-  const achar = (l: Material[]) => l.find((m) => m.slug === slug) ?? null
+  const achar = (l: Material[]) => l.find((m) => m.slug === slug) ?? l.find((m) => m.antigos.includes(slug)) ?? null
   return achar(await listarMateriais()) ?? achar(await listarMateriais(3_000))
 }
 
@@ -108,13 +112,20 @@ export async function conteudoDo(materialId: number): Promise<{ grupo: string | 
 
 const corte = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) || null : null)
 
-/** Origem do acesso: as utm do link e o site que mandou (só o domínio). */
-export function lerOrigem(c: Record<string, unknown>) {
+/** Origem do acesso: o src ou as utm do link, e o site que mandou (só o
+ *  domínio). O src é a utm enxuta: yt-descricao = youtube / descricao / slug
+ *  do material. Os links antigos, com utm, continuam valendo. */
+export function lerOrigem(c: Record<string, unknown>, slug: string) {
   let referrer: string | null = null
   try {
     referrer = new URL(String(c.referrer ?? "")).hostname.replace(/^www\./, "").slice(0, 120) || null
   } catch {}
   if (referrer === "rodrigobondioli.com") referrer = null
+  const src = corte(c.src, 80)
+  if (src && !corte(c.utm_source, 80)) {
+    const [de, ...onde] = src.split("-")
+    return { source: de === "yt" ? "youtube" : de || null, medium: onde.join("-") || null, campaign: slug, referrer }
+  }
   return {
     source: corte(c.utm_source, 80),
     medium: corte(c.utm_medium, 80),
