@@ -30,7 +30,13 @@ export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: st
 
       {blocos.map((b) => (
         <div key={b.id} className={s.bloco}>
-          {b.tipo === "text" ? (
+          {b.tipo === "text" && !b.texto?.trim() ? (
+            // só a explicação: nada pra copiar nem pra baixar
+            <>
+              {b.titulo ? <h2 className={s.titulo}>{b.titulo}</h2> : null}
+              {b.descricao ? <p className={s.descricao}>{b.descricao}</p> : null}
+            </>
+          ) : b.tipo === "text" ? (
             <>
               <div className={s.topo}>
                 {b.titulo ? <h2 className={s.titulo}>{b.titulo}</h2> : null}
