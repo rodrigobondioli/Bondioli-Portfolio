@@ -28,11 +28,24 @@
 /* o título do texto e, do lado direito, o "Baixar .md"; a divisória embaixo */
 .topo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s3);
+  gap: var(--s2) var(--s3);
   padding-bottom: var(--s3);
   border-bottom: var(--hairline) solid var(--rule);
 }
+.topo .titulo { flex: 1; min-width: 0; }
+/* a explicação do bloco: dentro do topo, ocupa a linha de baixo inteira */
+.descricao {
+  flex: 0 0 100%;
+  margin: 0;
+  font-size: var(--t-medium);
+  line-height: 1.5;
+  white-space: pre-line;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.bloco > .descricao { flex: none; }
 .baixar {
   flex: none;
   margin-left: auto;

@@ -35,8 +35,16 @@ export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: st
               <div className={s.topo}>
                 {b.titulo ? <h2 className={s.titulo}>{b.titulo}</h2> : null}
                 <a className={s.baixar} href={`/api/materiais/bloco/${b.id}`} download>Baixar .md</a>
+                {b.descricao ? <p className={s.descricao}>{b.descricao}</p> : null}
               </div>
               <div className={s.texto}>
+                {/* com descrição, o texto é o prompt: sem crases, copia inteiro */}
+                {b.descricao && b.texto && !b.texto.includes("```") ? (
+                  <div className={s.prompt}>
+                    <pre>{b.texto.trim()}</pre>
+                    <CopiarPrompt texto={b.texto.trim()} />
+                  </div>
+                ) : (
                 <Markdown
                   remarkPlugins={[remarkGfm, remarkBreaks]}
                   components={{
@@ -55,6 +63,7 @@ export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: st
                 >
                   {b.texto ?? ""}
                 </Markdown>
+                )}
               </div>
             </>
           ) : b.tipo === "file" ? (
@@ -64,12 +73,14 @@ export default function Conteudo({ blocos, grupo }: { blocos: Bloco[]; grupo: st
                 {b.titulo ? `${b.arquivo} · ` : null}
                 {b.tamanho ? tamanho(b.tamanho) : "Arquivo"}
               </p>
+              {b.descricao ? <p className={s.descricao}>{b.descricao}</p> : null}
               {/* em outra aba: se der erro, a pessoa não perde a página */}
               <div><PillButton external href={`/api/materiais/bloco/${b.id}`}>Baixar arquivo</PillButton></div>
             </>
           ) : b.link ? (
             <>
               <h2 className={s.titulo}>{b.titulo || new URL(b.link).hostname.replace(/^www\./, "")}</h2>
+              {b.descricao ? <p className={s.descricao}>{b.descricao}</p> : null}
               <div><PillButton external href={b.link}>Abrir link</PillButton></div>
             </>
           ) : null}
