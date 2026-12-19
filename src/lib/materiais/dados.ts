@@ -35,6 +35,8 @@ export type Bloco = {
   id: number
   tipo: Tipo
   titulo: string | null
+  /** a explicação; o que a pessoa copia fica no texto */
+  descricao: string | null
   texto: string | null
   link: string | null
   arquivo: string | null
@@ -92,7 +94,7 @@ export async function acharMaterial(slug: string) {
 /** Só chamar depois de conferir o cadastro. */
 export async function conteudoDo(materialId: number): Promise<{ grupo: string | null; blocos: Bloco[] }> {
   const [linhas, [m]] = await Promise.all([
-    sql`select id, type, title, content, url, file_name, file_size from material_blocks
+    sql`select id, type, title, description, content, url, file_name, file_size from material_blocks
         where material_id = ${materialId} order by position, id`,
     sql`select whatsapp_group_url from materials where id = ${materialId}`,
   ])
@@ -102,6 +104,7 @@ export async function conteudoDo(materialId: number): Promise<{ grupo: string | 
       id: b.id,
       tipo: b.type,
       titulo: b.title,
+      descricao: b.description,
       texto: b.content,
       link: b.url,
       arquivo: b.file_name,
