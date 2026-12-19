@@ -31,7 +31,11 @@ export const PLAYGROUND: PecaPlayground[][] = [
     // 02: vídeo horizontal (16/10; original de 11MB em _originais/playground/,
     // aqui sem áudio, 960×540, ~1MB)
     { ratio: "16 / 9", src: "/playground/play01.mp4" },
-    { ratio: "3 / 4" },
+    // skate nas rampas entre os prédios (19/12, pedido do Rodrigo). Original
+    // 1080×1920 com áudio, 27s, em _originais/playground/skate-predios.mp4;
+    // aqui recortado no 3:4 da vaga (sem a borda da câmera que aparece
+    // embaixo), 640×854, sem áudio, ~2,5MB.
+    { ratio: "3 / 4", src: "/playground/skate.mp4", poster: "/playground/skate.poster.webp", title: "Bearded, tattooed man and a friend skateboarding down wooden ramps between city rooftops" },
     // coluna 2
     // 04: o logo do Monster (17/10; original 1920×1080 em _originais/playground/,
     // aqui recortado no quadrado da vaga, 900px, com o desenho 10% menor)
