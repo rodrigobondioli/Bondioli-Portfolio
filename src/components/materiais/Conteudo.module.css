@@ -36,15 +36,7 @@
 }
 .topo .titulo { flex: 1; min-width: 0; }
 /* a explicação do bloco: dentro do topo, ocupa a linha de baixo inteira */
-.descricao {
-  flex: 0 0 100%;
-  margin: 0;
-  font-size: var(--t-medium);
-  line-height: 1.5;
-  white-space: pre-line;
-  text-wrap: pretty;
-  overflow-wrap: anywhere;
-}
+.descricao { flex: 0 0 100%; }
 .bloco > .descricao { flex: none; }
 .baixar {
   flex: none;
