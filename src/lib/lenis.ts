@@ -67,6 +67,13 @@ export function soltarScroll() {
   instancia?.start()
 }
 
+/** Vai direto pra uma altura da página, sem animação (as seções do pack).
+ *  Os dois juntos pelo mesmo motivo do irProTopo, logo abaixo. */
+export function irPara(y: number) {
+  window.scrollTo({ top: y, behavior: "instant" })
+  instancia?.scrollTo(y, { immediate: true, force: true })
+}
+
 /* De volta ao topo, sem animação. Tem que passar pelo Lenis: um
    `window.scrollTo` sozinho move a página, mas o Lenis continua achando
    que está onde estava e, no próximo gesto, parte de lá. `force` porque

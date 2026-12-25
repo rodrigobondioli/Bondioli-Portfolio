@@ -3,9 +3,12 @@ import SmoothScroll from "@/components/SmoothScroll"
 import YouTube from "@/components/YouTube"
 import Link from "next/link"
 import Cadastro from "@/components/materiais/Cadastro"
-import Conteudo from "@/components/materiais/Conteudo"
+import Conteudo, { secoesDo } from "@/components/materiais/Conteudo"
+import Faixa from "@/components/materiais/Faixa"
+import Pack from "@/components/materiais/Pack"
 import RegistrarAcesso from "@/components/materiais/RegistrarAcesso"
-import type { conteudoDo, Material as Dados } from "@/lib/materiais/dados"
+import type { Campanha } from "@/lib/materiais/campanhas"
+import type { Conteudo as Liberado, Material as Dados } from "@/lib/materiais/dados"
 import { PAISES } from "@/lib/materiais/paises"
 import s from "./material.module.css"
 
@@ -15,46 +18,59 @@ import s from "./material.module.css"
  * celular o vídeo e o resumo descem, pra o formulário caber na primeira
  * tela (a ordem troca no CSS).
  *
- * `conteudo` só vem preenchido pra quem tem cadastro.
+ * `conteudo` só vem preenchido pra quem tem cadastro. Com 3 blocos ou mais
+ * ele vira um pack, uma seção por bloco (25/12/2026).
  */
 export default function Material({
   material: m,
   conteudo,
+  faixa,
+  parceiro,
   vencido,
 }: {
   material: Dados
-  conteudo: Awaited<ReturnType<typeof conteudoDo>> | null
+  conteudo: Liberado | null
+  /** a campanha da faixa do topo, pra todo mundo */
+  faixa: Campanha | null
+  /** a do card de dentro do material */
+  parceiro: Campanha | null
   vencido: boolean
 }) {
+  const topo = (
+    <>
+      <p className={s.label}><Link href="/materiais">Materiais</Link></p>
+      <h1 className="h3 page-title">{m.titulo}</h1>
+
+      <div className={s.video}>
+        <YouTube id={m.youtubeId} title={m.titulo} lang="pt" hideLabel />
+        {m.resumo ? <p className={s.resumo}>{m.resumo}</p> : null}
+      </div>
+    </>
+  )
+  const partes = conteudo && { conteudo, parceiro, material: m.slug }
   return (
     <>
-      <SmoothScroll />
-      <SiteNav lang="pt" semIdioma semMenu />
+      <Faixa campanha={faixa} material={m.slug} />
+      <div className={s.tela}>
+        <SmoothScroll />
+        <SiteNav lang="pt" semIdioma semMenu />
 
-      <main id="conteudo" tabIndex={-1}>
-        <section className={`section page-top ${s.body}`}>
-          <div className="container">
-            <div className={s.coluna}>
-              <p className={s.label}><Link href="/materiais">Materiais</Link></p>
-              <h1 className="h3 page-title">{m.titulo}</h1>
-
-              <div className={s.video}>
-                <YouTube id={m.youtubeId} title={m.titulo} lang="pt" hideLabel />
-                {m.resumo ? <p className={s.resumo}>{m.resumo}</p> : null}
-              </div>
-
-              {conteudo ? (
-                <div>
-                  <RegistrarAcesso slug={m.slug} />
-                  <Conteudo blocos={conteudo.blocos} grupo={conteudo.grupo} />
-                </div>
+        <main id="conteudo" tabIndex={-1}>
+          <section className={`section page-top ${s.body}`}>
+            <div className="container">
+              {conteudo ? <RegistrarAcesso slug={m.slug} /> : null}
+              {partes && partes.conteudo.blocos.length > 2 ? (
+                <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} />
               ) : (
-                <Cadastro slug={m.slug} paises={PAISES} vencido={vencido} />
+                <div className={s.coluna}>
+                  {topo}
+                  {partes ? <Conteudo {...partes} /> : <Cadastro slug={m.slug} paises={PAISES} vencido={vencido} />}
+                </div>
               )}
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
+      </div>
     </>
   )
 }

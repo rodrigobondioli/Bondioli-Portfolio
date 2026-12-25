@@ -4,6 +4,8 @@
   --top-k: 0.281;
   padding-bottom: var(--s6);
 }
+/* embaixo da faixa de campanha: a barra do celular e o tema se medem daqui */
+.tela { position: relative; }
 .grid { align-items: start; row-gap: var(--s5); }
 
 /* ---------- O material: uma coluna no centro da tela ---------- */

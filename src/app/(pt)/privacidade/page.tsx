@@ -54,6 +54,12 @@ export default function Privacidade() {
                   só pra você não preencher de novo. O número do seu IP não
                   fica gravado nesse cadastro.
                 </p>
+                <p>
+                  Quando você clica num link de parceiro nas páginas de
+                  materiais: a campanha, o material em que você estava, a data e
+                  se quem clicou já tinha cadastro, sem o seu nome nem o seu IP.
+                  O parceiro só recebe de mim o total de cliques.
+                </p>
               </div>
 
               <div className={s.bloco}>
@@ -88,7 +94,7 @@ export default function Privacidade() {
                 </p>
               </div>
 
-              <p className={s.data}>Atualizado em 18 de dezembro de 2026.</p>
+              <p className={s.data}>Atualizado em 25 de dezembro de 2026.</p>
             </div>
           </div>
         </section>

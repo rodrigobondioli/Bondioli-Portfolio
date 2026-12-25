@@ -47,6 +47,42 @@
   text-underline-offset: 0.2em;
 }
 
+/* ---------- Comece por aqui ---------- */
+.principal { padding: var(--s3); border: var(--hairline) solid var(--lit); }
+.comece { margin: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.3; color: var(--lit); }
+.principal + * { border-top: 0; }
+@media (max-width: 640px) { .principal { padding: var(--s2); } }
+
+/* ---------- Como usar e a ficha rápida ---------- */
+.passos { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--t-medium); line-height: 1.5; }
+.passos h3 { font-size: var(--t-medium); font-weight: 500; line-height: 1.3; }
+.passos ol { padding-left: 1.5em; list-style: decimal; }
+.passos li + li { margin-top: var(--s1); }
+.passos li::marker { color: var(--ink-60); font-variant-numeric: tabular-nums; }
+.ficha { display: flex; flex-direction: column; gap: var(--s1); margin: 0; font-size: var(--t-small); line-height: 1.45; }
+.ficha > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s2); }
+.ficha dt { color: var(--ink-60); }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- O card do patrocinador ---------- */
+.card { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); background: var(--card); }
+.cardTopo { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-size: var(--t-small); line-height: 1.3; }
+.cardTopo img { width: auto; height: 24px; max-width: 140px; object-fit: contain; }
+.selo { color: var(--ink-60); }
+.cardTexto { font-size: var(--t-medium); line-height: 1.5; color: var(--ink-60); }
+/* o fundo do botão no hover é o do card: aqui ele precisa de outro */
+.card a:is(:hover, :focus-visible) { background: var(--ink-10); }
+
+/* ---------- Ferramentas e links ---------- */
+.ferramentas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+@media (max-width: 640px) { .ferramentas { grid-template-columns: minmax(0, 1fr); } }
+.ferramenta { display: flex; align-items: flex-start; gap: var(--s2); height: 100%; padding: var(--s2); border: var(--hairline) solid var(--rule); }
+.ferramenta img { flex: none; width: 40px; height: 40px; object-fit: contain; }
+.ferramenta > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: var(--t-small); line-height: 1.45; color: var(--ink-60); overflow-wrap: anywhere; }
+.ferramenta strong { font-size: var(--t-medium); font-weight: 500; line-height: 1.3; color: var(--ink); }
+.ferramenta > span > span { text-wrap: pretty; }
+@media (hover: hover) { .ferramenta:hover { background: var(--card); } }
+
 /* o markdown: só os três tamanhos de texto do site */
 .texto {
   display: flex;
@@ -79,24 +115,24 @@
 .texto code { padding: 0.1em 0.3em; background: var(--card); font-family: inherit; font-size: inherit; }
 /* prompt em bloco de código quebra a linha em vez de rolar de lado */
 .texto pre { padding: var(--s3); background: var(--card); white-space: pre-wrap; font-family: inherit; }
-/* o ícone de copiar mora no canto: o texto deixa a faixa dele livre */
-.prompt { position: relative; }
-.prompt pre { margin: 0; padding-right: 60px; }
+/* "Copiar" no canto de cima, numa linha só dele: o texto do botão muda de
+   tamanho e nunca passa por cima do prompt */
+.prompt { display: flex; flex-direction: column; background: var(--card); }
+.prompt pre { margin: 0; padding-top: 0; }
 .copiar {
-  position: absolute;
-  top: 14px; /* centro na primeira linha do prompt */
-  right: var(--s1);
-  display: grid;
-  place-items: center;
-  width: 44px;
+  align-self: flex-end;
   height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 0 var(--s3);
+  font-size: var(--t-small);
   color: var(--ink-60);
-  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 @media (hover: hover) { .copiar:hover { color: var(--ink); } }
+/* no principal, o botão do site, antes do texto */
+.promptGrande { gap: var(--s3); background: none; }
+.promptGrande pre { padding-top: var(--s3); }
+.copiarGrande { align-self: flex-start; min-width: 168px; }
 .texto pre code { padding: 0; background: none; }
 .texto table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--t-small); }
 .texto :is(th, td) { padding: var(--s1) var(--s2) var(--s1) 0; border-bottom: var(--hairline) solid var(--rule); text-align: left; }
