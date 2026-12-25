@@ -25,7 +25,10 @@ export default function SiteNav({
   semIdioma = false,
   semMenu = false,
   semCargo = false,
+  grupo = null,
 }: {
+  /** o convite pro grupo do WhatsApp, ao lado do sol (o pack; 25/12) */
+  grupo?: string | null
   /** sem o cargo e a cidade: o menu do pack ocupa o lugar deles
    *  (/materiais/[slug]; 25/12) */
   semCargo?: boolean
@@ -47,5 +50,5 @@ export default function SiteNav({
     // quem tem case vai pra página dele; os outros, pro projeto na /work
     caso: COM_CASE.has(p.slug),
   }))
-  return <NavRail brandHref={brandHref} lang={lang} projects={projects} simples={simples} semIdioma={semIdioma} semMenu={semMenu} semCargo={semCargo} />
+  return <NavRail brandHref={brandHref} lang={lang} projects={projects} simples={simples} semIdioma={semIdioma} semMenu={semMenu} semCargo={semCargo} grupo={grupo} />
 }
