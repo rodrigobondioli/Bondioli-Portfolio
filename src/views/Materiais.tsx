@@ -51,10 +51,10 @@ export default function Materiais({ lista, campanha }: { lista: Material[]; camp
                 </li>
               ))}
             </ul>
+            {campanha ? <div className={s.publi}><Campanha oferta={ofertaDe(campanha)} /></div> : null}
           </div>
         </section>
       </main>
-      {campanha ? <Campanha oferta={ofertaDe(campanha)} /> : null}
     </>
   )
 }

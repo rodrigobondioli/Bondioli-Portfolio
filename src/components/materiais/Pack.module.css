@@ -8,11 +8,11 @@
 }
 .coluna { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
 .coluna > * { min-width: 0; }
-.menu ol, .linha ol { margin: 0; padding: 0; list-style: none; }
-/* o que não está aberto recua bem mais que o --ink-60 (25/12, o Rodrigo achou
-   os dois quase iguais); no claro o mesmo cinza sumiria */
-.menu, .linha { --apagado: color-mix(in srgb, var(--ink) 55%, transparent); }
-:global([data-theme="dark"]) :is(.menu, .linha) { --apagado: color-mix(in srgb, var(--ink) 45%, transparent); }
+/* o que não está aberto recua, sem descer de 4,5:1 (55% no escuro, 60% no
+   claro); o aberto ganha também um traço do lado */
+.menu, .linha { --apagado: var(--ink-60); --fio: color-mix(in srgb, var(--ink) 8%, transparent); }
+:global([data-theme="dark"]) :is(.menu, .linha) { --apagado: color-mix(in srgb, var(--ink) 55%, transparent); }
+.parte > p { font-size: var(--t-small); font-weight: 500; line-height: 1.3; }
 .menu a, .linha a { color: var(--apagado); font-size: var(--t-small); line-height: 1.3; }
 .menu a:hover, .linha a:hover, .menu [aria-current], .linha [aria-current] { color: var(--ink); }
 .num { font-variant-numeric: tabular-nums; }
@@ -34,27 +34,39 @@
 .menu {
   position: relative;
   min-height: 0;
+  /* o lugar do traço do item aberto e do contorno de foco */
+  margin-inline: calc(-1 * var(--s1));
+  padding-inline: var(--s1);
   overflow-y: auto;
   scrollbar-width: none;
   /* lista maior que a tela: o fim esmaece, pra mostrar que continua. O
      respiro embaixo tira o último item da parte esmaecida */
   mask-image: linear-gradient(to top, transparent, #000 var(--s4));
 }
-.menu ol { padding-bottom: var(--s4); }
+.menu .parte + .parte { margin-top: var(--s3); }
+.menu .parte:last-child { padding-bottom: var(--s4); }
+.menu .parte > p { padding-bottom: 4px; }
+.menu li + li { border-top: var(--hairline) solid var(--fio); }
 .menu::-webkit-scrollbar { display: none; }
 .grupo { flex: none; display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: var(--t-small); line-height: 1.3; color: var(--ink-60); }
 .grupo a { align-self: flex-start; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .menu a {
-  display: grid;
-  grid-template-columns: 2em minmax(0, 1fr);
+  position: relative;
+  display: block;
   padding: 6px 0;
+  outline-offset: -1px;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.menu li:first-child a { padding-top: 0; }
+.menu .comNumero { display: grid; grid-template-columns: 2.8em minmax(0, 1fr); }
+.menu [aria-current]::before { content: ""; position: absolute; inset: 6px auto 6px calc(-1 * var(--s1)); width: 2px; background: var(--ink); }
 .linha { display: none; }
 
-.secoes { scroll-margin-top: var(--gutter); }
+/* a altura de uma tela: numa seção curta, a página ainda rola até o título
+   ficar no topo */
+.secoes { --folga: var(--gutter); scroll-margin-top: var(--folga); min-height: calc(100lvh - var(--folga)); }
+/* a mesma folga no salto do próprio navegador, ao abrir um #link direto */
+.secoes section { scroll-margin-top: var(--folga); }
 .secoes section:focus { outline: none; }
 
 /* Anterior e Próxima: o mesmo tamanho, metade da coluna cada */
@@ -86,7 +98,10 @@
     border-bottom: var(--hairline) solid var(--rule);
   }
   .linha::-webkit-scrollbar { display: none; }
-  .linha ol { display: flex; width: max-content; padding-inline: calc(var(--gutter) - var(--s1)); }
+  .linha > div { display: flex; gap: var(--s2); width: max-content; padding-inline: calc(var(--gutter) - var(--s1)); }
+  .linha .parte, .linha ol { display: flex; }
+  .linha .parte > p { display: flex; align-items: center; padding-inline: var(--s1); }
+  .linha .parte + .parte { padding-left: var(--s1); border-left: var(--hairline) solid var(--rule); }
   .linha a {
     display: flex;
     align-items: center;
@@ -95,8 +110,9 @@
     padding-inline: var(--s1);
     white-space: nowrap;
     border-bottom: 2px solid transparent;
+    outline-offset: -3px;
   }
   .linha [aria-current] { border-color: var(--ink); }
-  .secoes { scroll-margin-top: calc(44px + var(--s3)); }
+  .secoes { --folga: calc(44px + var(--s3)); }
 }
 @media (max-width: 640px) { .coluna { gap: var(--s3); } }

@@ -42,13 +42,14 @@ export default function Material({
       <h1 className="h3 page-title">{m.titulo}</h1>
 
       <div className={s.video}>
-        <YouTube id={m.youtubeId} title={m.titulo} lang="pt" hideLabel />
+        <YouTube id={m.youtubeId} title={m.titulo} lang="pt" hideLabel minutos />
         {m.resumo ? <p className={s.resumo}>{m.resumo}</p> : null}
       </div>
     </>
   )
   const pack = (conteudo?.blocos.length ?? 0) > 2
-  const partes = conteudo && { conteudo, parceiro, material: m.slug }
+  const partes = conteudo && { conteudo, parceiro, material: m.slug, video: m.youtubeId }
+  const publi = campanha ? <div className={s.publi}><Campanha oferta={ofertaDe(campanha, m.slug)} /></div> : null
   return (
     <>
       <SmoothScroll />
@@ -59,17 +60,17 @@ export default function Material({
           <div className="container">
             {conteudo ? <RegistrarAcesso slug={m.slug} /> : null}
             {partes && pack ? (
-              <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} grupo={partes.conteudo.grupo} />
+              <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} grupo={partes.conteudo.grupo} publi={publi} />
             ) : (
               <div className={s.coluna}>
                 {topo}
                 {partes ? <Conteudo {...partes} /> : <Cadastro slug={m.slug} paises={PAISES} vencido={vencido} />}
+                {publi}
               </div>
             )}
           </div>
         </section>
       </main>
-      {campanha ? <Campanha oferta={ofertaDe(campanha, m.slug)} /> : null}
     </>
   )
 }

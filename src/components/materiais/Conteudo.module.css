@@ -23,7 +23,7 @@
   color: var(--ink-60);
   overflow-wrap: anywhere;
 }
-/* o nome do bloco à esquerda e o "Baixar .md" à direita, num card */
+/* o nome do bloco à esquerda e o link de baixar à direita, num card */
 .cabeca { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); background: var(--card); }
 .cabeca > div { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .cabeca > a { flex: none; }
@@ -37,6 +37,11 @@
   text-underline-offset: 0.2em;
 }
 
+/* a minutagem no título: a linha é curta, a área de toque tem 44 */
+.minutos { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.minutos a { position: relative; }
+.minutos a::after { content: ""; position: absolute; inset: 50% -4px auto; height: 44px; translate: 0 -50%; }
+
 /* ---------- Comece por aqui ---------- */
 /* sem contorno (25/12, o Rodrigo não gostou do amarelo): só a etiqueta */
 .comece { margin: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.3; color: var(--lit); }
@@ -46,12 +51,17 @@
 .passos { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--t-medium); line-height: 1.5; }
 .passos h3 { font-size: var(--t-medium); font-weight: 500; line-height: 1.3; }
 .passos ol { padding-left: 1.5em; list-style: decimal; }
+.passos li { text-wrap: pretty; }
 .passos li + li { margin-top: var(--s1); }
 .passos li::marker { color: var(--ink-60); font-variant-numeric: tabular-nums; }
 .ficha { display: flex; flex-direction: column; gap: var(--s1); margin: 0; font-size: var(--t-small); line-height: 1.45; }
 .ficha > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s2); }
 .ficha dt { color: var(--ink-60); }
 .ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* antes do prompt: "Gasta créditos" */
+.aviso { font-size: var(--t-small); font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+.aviso span { margin-right: var(--s1); font-weight: 400; color: var(--ink-60); }
 
 /* ---------- O card do patrocinador ---------- */
 .card { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); background: var(--card); }
@@ -97,30 +107,42 @@
 .texto ol { list-style: decimal; }
 .texto li + li { margin-top: var(--s1); }
 .texto li > :is(ul, ol, p) { margin: var(--s1) 0 0; }
-.texto a { text-decoration: underline; text-underline-offset: 0.2em; }
+/* links do corpo no amarelo da marca; no claro, o verde escuro do --lit */
+.texto a { color: var(--lit); text-decoration: underline; text-underline-offset: 0.2em; }
 .texto img { max-width: 100%; height: auto; }
 .texto blockquote { padding-left: var(--s3); border-left: var(--hairline) solid var(--ink-60); color: var(--ink-60); }
 .texto hr { width: 100%; border: 0; border-top: var(--hairline) solid var(--rule); }
 .texto code { padding: 0.1em 0.3em; background: var(--card); font-family: inherit; font-size: inherit; }
 /* prompt em bloco de código quebra a linha em vez de rolar de lado */
 .texto pre { padding: var(--s3); background: var(--card); white-space: pre-wrap; font-family: inherit; }
-/* "Copiar" no canto de cima, numa linha só dele: o texto do botão muda de
-   tamanho e nunca passa por cima do prompt */
-.prompt { display: flex; flex-direction: column; background: var(--card); }
-.prompt pre { margin: 0; padding-top: 0; }
+/* o texto à esquerda e o "Copiar" à direita, na altura da primeira linha. O
+   botão tem 32 e recua 4 em cima e embaixo: a caixa de uma linha não cresce */
+.prompt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--s3); padding: var(--s3); background: var(--card); }
+.prompt pre { grid-area: 1 / 1; margin: 0; padding: 0; background: none; }
 .copiar {
-  align-self: flex-end;
-  height: 44px;
-  padding: 0 var(--s3);
+  grid-area: 1 / 2;
+  position: relative;
+  min-width: 80px;
+  height: 32px;
+  margin: -4px 0;
+  padding: 0 var(--s2);
+  border-radius: var(--r-pill);
+  background: var(--ink-10);
   font-size: var(--t-small);
-  color: var(--ink-60);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--fast) var(--ease);
 }
-@media (hover: hover) { .copiar:hover { color: var(--ink); } }
+.copiar::after { content: ""; position: absolute; inset: -6px 0; }
+@media (hover: hover) { .copiar:hover { background: var(--ink-25); } }
+/* celular: o texto passa por baixo do botão em vez de ficar numa coluna fina */
+@media (max-width: 640px) {
+  .prompt { display: flow-root; }
+  .copiar { float: right; margin: -4px 0 var(--s1) var(--s2); }
+}
 /* no principal, o botão do site, antes do texto */
-.promptGrande { gap: var(--s3); background: none; }
-.promptGrande pre { padding-top: var(--s3); }
+.promptGrande { display: flex; flex-direction: column; align-items: stretch; gap: var(--s3); padding: 0; background: none; }
+.promptGrande pre { padding: var(--s3); background: var(--card); }
 .copiarGrande { align-self: flex-start; min-width: 168px; }
 .texto pre code { padding: 0; background: none; }
 /* a tabela vai até o fim da coluna, como os fios; no celular, a que não

@@ -70,6 +70,9 @@ export function soltarScroll() {
 /** Vai direto pra uma altura da página, sem animação (as seções do pack).
  *  Os dois juntos pelo mesmo motivo do irProTopo, logo abaixo. */
 export function irPara(y: number) {
+  // a página acabou de mudar de altura: sem medir de novo, o Lenis para no
+  // limite da seção anterior
+  instancia?.resize()
   window.scrollTo({ top: y, behavior: "instant" })
   instancia?.scrollTo(y, { immediate: true, force: true })
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { dict, type Lang } from "@/i18n"
+import { irPara } from "@/lib/lenis"
 import styles from "./YouTube.module.css"
 
 /**
@@ -40,6 +41,8 @@ type Props = {
   hideLabel?: boolean
   autoplay?: boolean
   lang?: Lang
+  /** os links com data-minuto da página tocam aqui, naquele ponto */
+  minutos?: boolean
 }
 
 export default function YouTube({
@@ -50,6 +53,7 @@ export default function YouTube({
   hideLabel = false,
   autoplay = false,
   lang = "en",
+  minutos = false,
 }: Props) {
   const t = dict[lang]
   const [on, setOn] = useState(false)
@@ -65,8 +69,32 @@ export default function YouTube({
     const t = window.setTimeout(() => setCapaFora(true), 3500)
     return () => window.clearTimeout(t)
   }, [playing])
+  // `vez`: clicar de novo no mesmo minuto volta pra ele
+  const [salto, setSalto] = useState<{ t: number; vez: number } | null>(null)
   const host = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
+
+  useEffect(() => {
+    if (!minutos) return
+    const clicar = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLElement>("a[data-minuto]")
+      // com Cmd ou Ctrl, o link segue pro YouTube, em outra aba
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
+      e.preventDefault()
+      setOn(true)
+      setSalto((s) => ({ t: Number(a.dataset.minuto), vez: (s?.vez ?? 0) + 1 }))
+    }
+    document.addEventListener("click", clicar)
+    return () => document.removeEventListener("click", clicar)
+  }, [minutos])
+
+  // o vídeo no meio da tela, com o foco nele
+  useEffect(() => {
+    if (!salto || !host.current) return
+    const r = host.current.getBoundingClientRect()
+    irPara(r.top + window.scrollY - Math.max(0, (window.innerHeight - r.height) / 2))
+    frame.current?.focus({ preventScroll: true })
+  }, [salto])
 
   // no modo autoplay o iframe só nasce quando a seção chega na tela
   useEffect(() => {
@@ -140,7 +168,8 @@ export default function YouTube({
   }
 
   const base = "https://www.youtube-nocookie.com/embed/" + id
-  const clickSrc = `${base}?autoplay=1&rel=0${start ? `&start=${start}` : ""}`
+  const inicio = salto?.t ?? start
+  const clickSrc = `${base}?autoplay=1&rel=0${inicio ? `&start=${inicio}` : ""}`
   const autoSrc =
     `${base}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&rel=0` +
     `&playsinline=1&modestbranding=1&disablekb=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1`
@@ -194,9 +223,11 @@ export default function YouTube({
   }
 
   return (
-    <div className={`${styles.frame} ${className ?? ""}`}>
+    <div className={`${styles.frame} ${className ?? ""}`} ref={host}>
       {on ? (
         <iframe
+          key={salto?.vez}
+          ref={frame}
           src={clickSrc}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
