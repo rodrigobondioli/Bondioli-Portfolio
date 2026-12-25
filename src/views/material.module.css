@@ -51,7 +51,7 @@
   flex-direction: column;
   gap: var(--s4);
 }
-.frase { margin: 0; max-width: 34em; font-size: var(--t-medium); line-height: 1.5; text-wrap: pretty; }
+.frase { margin: 0; font-size: var(--t-medium); line-height: 1.5; text-wrap: pretty; }
 .lista {
   grid-column: 1 / -1;
   display: grid;

@@ -21,8 +21,16 @@ const tamanho = (b: number) =>
     : `${(b / 1024 / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`
 
 /** O texto puro de um bloco de código, como foi escrito. */
-type No = { type: string; value?: string; children?: No[] }
+type No = { type: string; tagName?: string; value?: string; children?: No[] }
 const textoDe = (n?: No): string => n?.value ?? n?.children?.map(textoDe).join("") ?? ""
+
+/** Tabela em que a última coluna é só de tempos (o mapa dos passos): ela vai
+ *  pra direita, com o título. */
+function terminaEmTempo(tabela: No) {
+  const corpo = tabela.children?.find((n) => n.tagName === "tbody")
+  const linhas = corpo?.children?.filter((n) => n.tagName === "tr") ?? []
+  return linhas.length > 0 && linhas.every((l) => /^\d+:\d\d$/.test(textoDe(l.children?.findLast((n) => n.tagName === "td")).trim()))
+}
 
 /** De onde o texto é: o endereço e o vídeo do material. */
 type Origem = { material: string; video: string }
@@ -47,7 +55,9 @@ function Formatado({ texto, grande = false, de }: { texto: string; grande?: bool
         pre: ({ node, children }) => (
           <Prompt texto={textoDe(node as No).replace(/\n$/, "")} grande={grande}>{children}</Prompt>
         ),
-        table: ({ children }) => <div className={s.tabela}><table>{children}</table></div>,
+        table: ({ node, children }) => (
+          <div className={s.tabela}><table className={terminaEmTempo(node as No) ? s.tempos : undefined}>{children}</table></div>
+        ),
         a: ({ href, children }) => {
           if (href?.startsWith("#")) return <a href={`/materiais/${de.material}${href}`} data-secao="">{children}</a>
           const t = minutoDoLink(href, de.video)
@@ -313,7 +323,7 @@ export function secoesDo(p: Props): Secao[] {
   const ultimo = lidos.findLastIndex((x) => x.numero)
   const { antigas = {}, fechamento = false } = AJUSTES[p.material] ?? {}
 
-  // no desktop o grupo mora na barra da esquerda, embaixo do menu (Pack)
+  // acima de 640 o convite mora no topo, ao lado do sol (SiteNav)
   const grupo = <div className={s.soCelular}><Grupo link={p.conteudo.grupo} /></div>
   const usadas = new Set(["", "conteudo"]) // o id do <main>
   return partes.map(({ nome, peca }, i) => {

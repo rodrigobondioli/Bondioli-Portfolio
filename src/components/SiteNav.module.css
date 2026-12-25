@@ -54,6 +54,7 @@
    desktop é o .prefsPage, que rola com a página (absoluto no documento);
    o .prefs de dentro da barra só aparece abaixo de 1100. */
 .prefsPage {
+  display: flex;
   position: absolute;
   top: calc(var(--gutter) - (20px - 1.3 * var(--t-small)) / 2);
   right: var(--gutter);
@@ -66,7 +67,7 @@
 .prefs { display: none; }
 @media (max-width: 1100px) {
   .prefsPage { display: none; }
-  .prefs { display: block; }
+  .prefs { display: flex; }
 }
 .prefs {
   position: fixed;
@@ -77,6 +78,12 @@
   z-index: 100;
   text-transform: none;
 }
+
+/* o convite do pack, à esquerda do sol. No celular não cabe na linha do
+   nome: lá ele segue como card no conteúdo */
+.prefsPage, .prefs { align-items: center; gap: var(--s2); }
+.grupo { text-underline-offset: 0.2em; white-space: nowrap; }
+@media (max-width: 640px) { .grupo { display: none; } }
 
 .burger { display: none; }
 

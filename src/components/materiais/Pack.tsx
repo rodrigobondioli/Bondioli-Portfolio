@@ -15,16 +15,14 @@ export type Secao = {
 
 /**
  * O material com 3 blocos ou mais: uma seção aberta por vez. No desktop, o
- * menu mora na barra da esquerda, no lugar do cargo, com o grupo do
- * WhatsApp embaixo; abaixo de 1100, a linha que rola de lado e fica
- * presa no topo. A seção aberta mora no endereço (#nome-da-secao), então dá
+ * menu mora na barra da esquerda, no lugar do cargo; abaixo de 1100, a
+ * linha que rola de lado e fica presa no topo. A seção aberta mora no endereço (#nome-da-secao), então dá
  * pra mandar o link de uma parte e o "voltar" do navegador funciona.
  */
-export default function Pack({ endereco, secoes, topo, grupo, publi }: {
+export default function Pack({ endereco, secoes, topo, publi }: {
   endereco: string
   secoes: Secao[]
   topo: ReactNode
-  grupo: string | null
   /** a campanha: no celular, depois do conteúdo da seção */
   publi: ReactNode
 }) {
@@ -142,12 +140,6 @@ export default function Pack({ endereco, secoes, topo, grupo, publi }: {
       <div className={s.lado}>
         {/* data-lenis-prevent: a roda do mouse rola a lista, não a página */}
         <nav ref={menu} className={s.menu} aria-label="Seções do material" data-lenis-prevent="">{itens}</nav>
-        {grupo ? (
-          <p className={s.grupo}>
-            <span>Grupo do WhatsApp</span>
-            <a href={grupo}>Entrar no grupo</a>
-          </p>
-        ) : null}
       </div>
       <div className={s.coluna} onClick={seguirTexto}>
         {topo}
