@@ -31,7 +31,7 @@ export type Material = {
   resumo: string | null
   publicadoEm: string
   tipos: Tipo[]
-  /** a faixa: a campanha padrão, nenhuma, ou a de `campanhaId` */
+  /** a do canto da tela: a campanha padrão, nenhuma, ou a de `campanhaId` */
   campanhaModo: "padrao" | "nenhuma" | "propria"
   campanhaId: number | null
 }

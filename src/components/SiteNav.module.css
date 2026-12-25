@@ -6,8 +6,7 @@
    direito. */
 .nav {
   position: fixed;
-  /* --faixa: a altura da faixa de campanha dos materiais (globals) */
-  inset: var(--faixa, 0px) auto 0 0;
+  inset: 0 auto 0 0;
   z-index: 100;
   width: calc(var(--gutter) + var(--rail));
   display: flex;
