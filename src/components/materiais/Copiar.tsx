@@ -35,8 +35,8 @@ const atalho = () =>
       ? "Aperta Cmd+C"
       : "Aperta Ctrl+C"
 
-/** O texto que se copia, com o botão em cima. No bloco principal ele é o
- *  botão do site; nos outros, um "Copiar" pequeno no canto. */
+/** O texto que se copia. No bloco principal o botão é o do site, em cima;
+ *  nos outros, um "Copiar" pequeno à direita da primeira linha. */
 export default function Prompt({ texto, grande, children }: { texto: string; grande: boolean; children?: React.ReactNode }) {
   const pre = useRef<HTMLPreElement>(null)
   const volta = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -48,7 +48,7 @@ export default function Prompt({ texto, grande, children }: { texto: string; gra
     if (!ok && pre.current) window.getSelection()?.selectAllChildren(pre.current)
     setEstado(ok ? "Copiado" : atalho())
     clearTimeout(volta.current)
-    volta.current = setTimeout(() => setEstado(""), ok ? 1500 : 6000)
+    volta.current = setTimeout(() => setEstado(""), ok ? 2000 : 6000)
   }
 
   return (

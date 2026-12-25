@@ -1,9 +1,12 @@
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import Markdown from "react-markdown"
 import remarkBreaks from "remark-breaks"
 import remarkGfm from "remark-gfm"
+import Link from "next/link"
 import PillButton from "@/components/PillButton"
 import { linkRastreado, type Campanha } from "@/lib/materiais/campanhas"
+import { AJUSTES } from "@/lib/materiais/ajustes"
+import { linkDoMinuto, minutoDoLink, segundos } from "@/lib/materiais/minutos"
 import type { Bloco, Conteudo as Dados, Ferramenta, Patrocinio } from "@/lib/materiais/dados"
 import Prompt from "./Copiar"
 import type { Secao } from "./Pack"
@@ -21,8 +24,20 @@ const tamanho = (b: number) =>
 type No = { type: string; value?: string; children?: No[] }
 const textoDe = (n?: No): string => n?.value ?? n?.children?.map(textoDe).join("") ?? ""
 
-/** O markdown do texto e da descrição: títulos, negrito, listas e links. */
-function Formatado({ texto, grande = false }: { texto: string; grande?: boolean }) {
+/** De onde o texto é: o endereço e o vídeo do material. */
+type Origem = { material: string; video: string }
+
+/** Um ponto do vídeo: toca no player da página (YouTube). Sem JavaScript, ou
+ *  com Cmd/Ctrl, abre o YouTube no tempo certo. */
+function Minuto({ video, t, rotulo, children }: { video: string; t: number; rotulo?: string; children: ReactNode }) {
+  return (
+    <a href={linkDoMinuto(video, t)} data-minuto={t} target="_blank" rel="noopener noreferrer" aria-label={rotulo}>{children}</a>
+  )
+}
+
+/** O markdown do texto e da descrição: títulos, negrito, listas e links.
+ *  Link pro vídeo do material com ?t= toca na página; "#secao" abre a seção. */
+function Formatado({ texto, grande = false, de }: { texto: string; grande?: boolean; de: Origem }) {
   return (
     <Markdown
       remarkPlugins={[remarkGfm, remarkBreaks]}
@@ -33,9 +48,12 @@ function Formatado({ texto, grande = false }: { texto: string; grande?: boolean 
           <Prompt texto={textoDe(node as No).replace(/\n$/, "")} grande={grande}>{children}</Prompt>
         ),
         table: ({ children }) => <div className={s.tabela}><table>{children}</table></div>,
-        a: ({ href, children }) => (
-          <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-        ),
+        a: ({ href, children }) => {
+          if (href?.startsWith("#")) return <a href={`/materiais/${de.material}${href}`} data-secao="">{children}</a>
+          const t = minutoDoLink(href, de.video)
+          if (t !== null) return <Minuto video={de.video} t={t}>{children}</Minuto>
+          return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+        },
       }}
     >
       {texto}
@@ -65,7 +83,7 @@ function ComoUsar({ passos }: { passos: string[] }) {
 }
 
 function Ficha({ bloco: b }: { bloco: Bloco }) {
-  const itens = [["Tempo", b.tempo], ["O que observar", b.observar], ["Aviso", b.aviso]].filter(([, v]) => v)
+  const itens = [["Tempo", b.tempo], ["O que observar", b.observar]].filter(([, v]) => v)
   if (!itens.length) return null
   return (
     <dl className={s.ficha}>
@@ -76,9 +94,35 @@ function Ficha({ bloco: b }: { bloco: Bloco }) {
   )
 }
 
+/** "Passo 1 · Conectar (2:34)": o número, o nome e a minutagem do fim. */
+function lerNome(nome: string) {
+  const passo = nome.match(/^Passos? (\d+(?: e \d+)*) · (.+)$/)
+  const fim = nome.match(/^(.*) \((\d+:\d\d(?: e \d+:\d\d)*)\)$/)
+  return { numero: passo?.[1] ?? null, curto: passo?.[2] ?? nome, antes: fim?.[1] ?? nome, minutos: fim?.[2].split(" e ") ?? [] }
+}
+
+/** O nome com a minutagem clicável. */
+function Nome({ nome, video }: { nome: string; video: string }) {
+  const { antes, minutos } = lerNome(nome)
+  if (!minutos.length) return nome
+  return (
+    <>
+      {antes}{" "}
+      <span className={s.minutos}>
+        ({minutos.map((m, i) => (
+          <Fragment key={m}>
+            {i ? " e " : null}
+            <Minuto video={video} t={segundos(m)} rotulo={`Tocar o vídeo em ${m}`}>{m}</Minuto>
+          </Fragment>
+        ))})
+      </span>
+    </>
+  )
+}
+
 /** O nome do bloco num card horizontal: solto, em cima dos títulos do próprio
  *  texto, pareciam dois títulos seguidos (25/12, pedido do Rodrigo). */
-function Cabeca({ nome, comece = false, children }: { nome: string | null; comece?: boolean; children?: ReactNode }) {
+function Cabeca({ nome, comece = false, children }: { nome: ReactNode; comece?: boolean; children?: ReactNode }) {
   if (!nome && !comece && !children) return null
   return (
     <div className={s.cabeca}>
@@ -91,14 +135,24 @@ function Cabeca({ nome, comece = false, children }: { nome: string | null; comec
   )
 }
 
-/** `nome`: no pack toda seção tem título, mesmo a de bloco sem título. */
-function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string | null }) {
-  const baixar = b.tipo === "text" && b.texto?.trim()
-    ? <a className={s.baixar} href={`/api/materiais/bloco/${b.id}`} download>Baixar .md</a>
+/** `nome`: no pack toda seção tem título, mesmo a de bloco sem título.
+ *  `baixa`: o texto que o link do card baixa; `solto`: sem o card, porque
+ *  continua a seção de cima. */
+function UmBloco({ bloco: b, nome = nomeDo(b), baixa = b, solto = false, de }: {
+  bloco: Bloco
+  nome?: string | null
+  baixa?: Bloco
+  solto?: boolean
+  de: Origem
+}) {
+  const baixar = baixa.tipo === "text" && baixa.texto?.trim()
+    ? <a className={s.baixar} href={`/api/materiais/bloco/${baixa.id}`} download>{nome && lerNome(nome).numero ? "Baixar este passo" : "Baixar esta seção"}</a>
     : null
-  const cabeca = <Cabeca nome={nome} comece={b.principal}>{baixar}</Cabeca>
-  const descricao = b.descricao ? <div className={`${s.texto} ${s.descricao}`}><Formatado texto={b.descricao} /></div> : null
-  const passos = <ComoUsar passos={b.passos} />
+  const cabeca = solto ? null : <Cabeca nome={nome && <Nome nome={nome} video={de.video} />} comece={b.principal}>{baixar}</Cabeca>
+  const descricao = b.descricao ? <div className={`${s.texto} ${s.descricao}`}><Formatado texto={b.descricao} de={de} /></div> : null
+  // antes do prompt, pra ninguém copiar sem saber
+  const aviso = b.aviso ? <p className={s.aviso}><span>Aviso</span> {b.aviso}</p> : null
+  const passos = <><ComoUsar passos={b.passos} />{aviso}</>
   const texto = b.texto?.trim()
   return (
     <div className={s.bloco}>
@@ -115,7 +169,7 @@ function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string |
             {(b.descricao || b.principal) && !texto!.includes("```") ? (
               <Prompt texto={texto!} grande={b.principal} />
             ) : (
-              <Formatado texto={b.texto!} grande={b.principal} />
+              <Formatado texto={b.texto!} grande={b.principal} de={de} />
             )}
           </div>
         </>
@@ -189,7 +243,7 @@ function Ferramentas({ lista }: { lista: Ferramenta[] }) {
   ) : null
 }
 
-type Props = { conteudo: Dados; parceiro: Campanha | null; material: string }
+type Props = Origem & { conteudo: Dados; parceiro: Campanha | null }
 
 /** As peças na ordem da página: o principal na frente, com o card do
  *  patrocinador logo depois dele. */
@@ -207,9 +261,9 @@ export default function Conteudo(p: Props) {
   const repete = !principal || blocos.length > 1 || ferramentas.length > 0
   return (
     <div className={s.lista}>
-      {principal ? <><UmBloco bloco={blocos[0]} />{card}</> : null}
+      {principal ? <><UmBloco bloco={blocos[0]} de={p} />{card}</> : null}
       <Grupo link={grupo} />
-      {blocos.slice(principal ? 1 : 0).map((b) => <UmBloco key={b.id} bloco={b} />)}
+      {blocos.slice(principal ? 1 : 0).map((b) => <UmBloco key={b.id} bloco={b} de={p} />)}
       <Ferramentas lista={ferramentas} />
       {repete ? card : null}
     </div>
@@ -219,15 +273,45 @@ export default function Conteudo(p: Props) {
 const ancorar = (nome: string) =>
   nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)
 
-/** 3 blocos ou mais: cada um vira uma seção do pack. */
+/** O fim do material: o convite pro grupo e os outros materiais. */
+function Fechamento({ grupo }: { grupo: string | null }) {
+  return (
+    <div className={s.bloco}>
+      {grupo ? <Cabeca nome="Continua no grupo do WhatsApp"><PillButton href={grupo}>Entrar no grupo</PillButton></Cabeca> : null}
+      <p className={s.texto}><span>Quer mais? <Link href="/materiais">Vê os outros materiais dos vídeos</Link>.</span></p>
+    </div>
+  )
+}
+
+/** 3 blocos ou mais: cada um vira uma seção do pack. Texto sem título
+ *  continua a seção do bloco de cima. Quando os títulos são "Passo 1 · …", o
+ *  menu se divide em Comece aqui, Passos e Extras. */
 export function secoesDo(p: Props): Secao[] {
   const { blocos, card, principal } = montar(p)
-  const partes: { nome: string; peca: ReactNode }[] = blocos.map((b, i) => {
+  const juntos: Bloco[][] = []
+  for (const b of blocos) {
+    if (juntos.length && b.tipo === "text" && !b.titulo && !b.principal) juntos.at(-1)!.push(b)
+    else juntos.push([b])
+  }
+  const partes: { nome: string; peca: ReactNode }[] = juntos.map(([b, ...resto], i) => {
     const nome = nomeDo(b) || (b.principal ? "Comece por aqui" : `Parte ${i + 1}`)
-    // no principal sem título, a etiqueta de cima já diz o nome
-    return { nome, peca: <UmBloco bloco={b} nome={b.principal && !nomeDo(b) ? null : nome} /> }
+    return {
+      nome,
+      peca: (
+        <>
+          {/* no principal sem título, a etiqueta de cima já diz o nome */}
+          <UmBloco bloco={b} nome={b.principal && !nomeDo(b) ? null : nome} baixa={[b, ...resto].find((x) => x.tipo === "text" && x.texto?.trim())} de={p} />
+          {resto.map((x) => <UmBloco key={x.id} bloco={x} solto de={p} />)}
+        </>
+      ),
+    }
   })
   if (p.conteudo.ferramentas.length) partes.push({ nome: FERRAMENTAS, peca: <Ferramentas lista={p.conteudo.ferramentas} /> })
+
+  const lidos = partes.map((x) => lerNome(x.nome))
+  const primeiro = lidos.findIndex((x) => x.numero)
+  const ultimo = lidos.findLastIndex((x) => x.numero)
+  const { antigas = {}, fechamento = false } = AJUSTES[p.material] ?? {}
 
   // no desktop o grupo mora na barra da esquerda, embaixo do menu (Pack)
   const grupo = <div className={s.soCelular}><Grupo link={p.conteudo.grupo} /></div>
@@ -238,15 +322,28 @@ export function secoesDo(p: Props): Secao[] {
     for (let n = 2; usadas.has(ancora); n++) ancora = `${base}-${n}`
     usadas.add(ancora)
     const primeira = i === 0
+    const final = i === partes.length - 1
+    const { numero, curto } = lidos[i]
     return {
       ancora,
+      antigas: Object.keys(antigas).filter((a) => antigas[a] === ancora),
       nome,
+      menu: primeiro < 0
+        ? { grupo: null, numero: String(i + 1), nome, sub: false }
+        : {
+            grupo: i < primeiro ? "Comece aqui" : i <= ultimo ? "Passos" : "Extras",
+            numero,
+            nome: curto,
+            // o segundo bloco do mesmo passo entra embaixo do primeiro
+            sub: numero !== null && lidos[i - 1]?.numero === numero,
+          },
       conteudo: (
         <div className={s.lista}>
           {primeira && !principal ? grupo : null}
           {peca}
           {primeira && principal ? <>{card}{grupo}</> : null}
-          {i === partes.length - 1 ? card : null}
+          {final ? card : null}
+          {final && fechamento ? <Fechamento grupo={p.conteudo.grupo} /> : null}
         </div>
       ),
     }

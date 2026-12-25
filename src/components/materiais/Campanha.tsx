@@ -24,7 +24,7 @@ const ler = () => {
 /**
  * A campanha no canto de baixo (25/12/2026). Nasceu como uma faixa no topo,
  * que o Rodrigo achou forte demais. No desktop é um card à direita; abaixo de
- * 1100, uma barra no pé da tela. O selo, obrigatório, e o X ficam do lado de
+ * 1100, um bloco no fim do conteúdo, antes do anterior e próxima. O selo, obrigatório, e o X ficam do lado de
  * fora, em cima dele. Fechada, não volta na mesma visita.
  */
 export default function Campanha({ oferta: o }: { oferta: Oferta }) {
