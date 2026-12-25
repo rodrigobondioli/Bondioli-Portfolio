@@ -2,12 +2,12 @@ import SiteNav from "@/components/SiteNav"
 import SmoothScroll from "@/components/SmoothScroll"
 import YouTube from "@/components/YouTube"
 import Link from "next/link"
+import Campanha from "@/components/materiais/Campanha"
 import Cadastro from "@/components/materiais/Cadastro"
 import Conteudo, { secoesDo } from "@/components/materiais/Conteudo"
-import Faixa from "@/components/materiais/Faixa"
 import Pack from "@/components/materiais/Pack"
 import RegistrarAcesso from "@/components/materiais/RegistrarAcesso"
-import type { Campanha } from "@/lib/materiais/campanhas"
+import { ofertaDe, type Campanha as DadosDaCampanha } from "@/lib/materiais/campanhas"
 import type { Conteudo as Liberado, Material as Dados } from "@/lib/materiais/dados"
 import { PAISES } from "@/lib/materiais/paises"
 import s from "./material.module.css"
@@ -24,16 +24,16 @@ import s from "./material.module.css"
 export default function Material({
   material: m,
   conteudo,
-  faixa,
+  campanha,
   parceiro,
   vencido,
 }: {
   material: Dados
   conteudo: Liberado | null
-  /** a campanha da faixa do topo, pra todo mundo */
-  faixa: Campanha | null
+  /** a campanha do canto da tela, pra todo mundo */
+  campanha: DadosDaCampanha | null
   /** a do card de dentro do material */
-  parceiro: Campanha | null
+  parceiro: DadosDaCampanha | null
   vencido: boolean
 }) {
   const topo = (
@@ -51,27 +51,25 @@ export default function Material({
   const partes = conteudo && { conteudo, parceiro, material: m.slug }
   return (
     <>
-      <Faixa campanha={faixa} material={m.slug} />
-      <div className={s.tela}>
-        <SmoothScroll />
-        <SiteNav lang="pt" semIdioma semMenu semCargo={pack} />
+      <SmoothScroll />
+      <SiteNav lang="pt" semIdioma semMenu semCargo={pack} />
 
-        <main id="conteudo" tabIndex={-1}>
-          <section className={`section page-top ${s.body}`}>
-            <div className="container">
-              {conteudo ? <RegistrarAcesso slug={m.slug} /> : null}
-              {partes && pack ? (
-                <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} grupo={partes.conteudo.grupo} />
-              ) : (
-                <div className={s.coluna}>
-                  {topo}
-                  {partes ? <Conteudo {...partes} /> : <Cadastro slug={m.slug} paises={PAISES} vencido={vencido} />}
-                </div>
-              )}
-            </div>
-          </section>
-        </main>
-      </div>
+      <main id="conteudo" tabIndex={-1}>
+        <section className={`section page-top ${s.body}`}>
+          <div className="container">
+            {conteudo ? <RegistrarAcesso slug={m.slug} /> : null}
+            {partes && pack ? (
+              <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} grupo={partes.conteudo.grupo} />
+            ) : (
+              <div className={s.coluna}>
+                {topo}
+                {partes ? <Conteudo {...partes} /> : <Cadastro slug={m.slug} paises={PAISES} vencido={vencido} />}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+      {campanha ? <Campanha oferta={ofertaDe(campanha, m.slug)} /> : null}
     </>
   )
 }

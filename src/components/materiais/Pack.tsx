@@ -27,7 +27,7 @@ export default function Pack({ endereco, secoes, topo, grupo }: {
 
   const mostrar = () => {
     if (!inicio.current) return
-    // o espaço que a faixa (desktop) ou a linha das seções (celular) ocupa
+    // o respiro de cima, com a linha das seções no celular
     const folga = parseFloat(getComputedStyle(inicio.current).scrollMarginTop) || 0
     irPara(inicio.current.getBoundingClientRect().top + window.scrollY - folga)
   }

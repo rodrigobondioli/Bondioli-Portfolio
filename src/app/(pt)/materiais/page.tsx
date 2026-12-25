@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Materiais from "@/views/Materiais"
 import { SITE } from "@/i18n"
-import { campanhaDaFaixa } from "@/lib/materiais/campanhas"
+import { campanhaDaPagina } from "@/lib/materiais/campanhas"
 import { ligado, listarMateriais } from "@/lib/materiais/dados"
 
 /* Lê o banco a cada visita (com 1 minuto de cache): o build não depende dele. */
@@ -27,6 +27,6 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   if (!ligado) notFound()
-  const [lista, campanha] = await Promise.all([listarMateriais(), campanhaDaFaixa(null)])
+  const [lista, campanha] = await Promise.all([listarMateriais(), campanhaDaPagina(null)])
   return <Materiais lista={lista} campanha={campanha} />
 }

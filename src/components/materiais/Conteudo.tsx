@@ -32,6 +32,7 @@ function Formatado({ texto, grande = false }: { texto: string; grande?: boolean 
         pre: ({ node, children }) => (
           <Prompt texto={textoDe(node as No).replace(/\n$/, "")} grande={grande}>{children}</Prompt>
         ),
+        table: ({ children }) => <div className={s.tabela}><table>{children}</table></div>,
         a: ({ href, children }) => (
           <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
         ),
@@ -75,25 +76,39 @@ function Ficha({ bloco: b }: { bloco: Bloco }) {
   )
 }
 
+/** O nome do bloco num card horizontal: solto, em cima dos títulos do próprio
+ *  texto, pareciam dois títulos seguidos (25/12, pedido do Rodrigo). */
+function Cabeca({ nome, comece = false, children }: { nome: string | null; comece?: boolean; children?: ReactNode }) {
+  if (!nome && !comece && !children) return null
+  return (
+    <div className={s.cabeca}>
+      <div>
+        {comece ? <p className={s.comece}>Comece por aqui</p> : null}
+        {nome ? <h2 className={s.titulo}>{nome}</h2> : null}
+      </div>
+      {children}
+    </div>
+  )
+}
+
 /** `nome`: no pack toda seção tem título, mesmo a de bloco sem título. */
 function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string | null }) {
-  const titulo = nome ? <h2 className={s.titulo}>{nome}</h2> : null
+  const baixar = b.tipo === "text" && b.texto?.trim()
+    ? <a className={s.baixar} href={`/api/materiais/bloco/${b.id}`} download>Baixar .md</a>
+    : null
+  const cabeca = <Cabeca nome={nome} comece={b.principal}>{baixar}</Cabeca>
   const descricao = b.descricao ? <div className={`${s.texto} ${s.descricao}`}><Formatado texto={b.descricao} /></div> : null
   const passos = <ComoUsar passos={b.passos} />
   const texto = b.texto?.trim()
   return (
     <div className={s.bloco}>
-      {b.principal ? <p className={s.comece}>Comece por aqui</p> : null}
+      {cabeca}
       {b.tipo === "text" && !texto ? (
         // só a explicação: nada pra copiar nem pra baixar
-        <>{titulo}{descricao}{passos}</>
+        <>{descricao}{passos}</>
       ) : b.tipo === "text" ? (
         <>
-          <div className={s.topo}>
-            {titulo}
-            <a className={s.baixar} href={`/api/materiais/bloco/${b.id}`} download>Baixar .md</a>
-            {descricao}
-          </div>
+          {descricao}
           {passos}
           <div className={s.texto}>
             {/* com descrição (ou no principal), o texto é o prompt: sem crases, copia inteiro */}
@@ -106,7 +121,6 @@ function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string |
         </>
       ) : b.tipo === "file" ? (
         <>
-          {titulo}
           <p className={s.nota}>
             {b.titulo ? `${b.arquivo} · ` : null}
             {b.tamanho ? tamanho(b.tamanho) : "Arquivo"}
@@ -118,7 +132,6 @@ function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string |
         </>
       ) : b.link ? (
         <>
-          {titulo}
           {descricao}
           {passos}
           <div><PillButton external href={b.link}>Abrir link</PillButton></div>
@@ -132,13 +145,12 @@ function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string |
 function Grupo({ link }: { link: string | null }) {
   return link ? (
     <div className={s.bloco}>
-      <h2 className={s.titulo}>Grupo do WhatsApp</h2>
-      <div><PillButton href={link}>Entrar no grupo</PillButton></div>
+      <Cabeca nome="Grupo do WhatsApp"><PillButton href={link}>Entrar no grupo</PillButton></Cabeca>
     </div>
   ) : null
 }
 
-/** O card do patrocinador: o mesmo link rastreado da faixa. */
+/** O card do patrocinador: o mesmo link rastreado do card do canto. */
 function Card({ oferta: o, campanha: c, material }: { oferta: Patrocinio; campanha: Campanha; material: string }) {
   return (
     <aside className={s.card} aria-label={`${c.selo}: ${c.marca}`}>
@@ -158,7 +170,7 @@ const FERRAMENTAS = "Ferramentas e links"
 function Ferramentas({ lista }: { lista: Ferramenta[] }) {
   return lista.length ? (
     <div className={s.bloco}>
-      <h2 className={s.titulo}>{FERRAMENTAS}</h2>
+      <Cabeca nome={FERRAMENTAS} />
       <ul className={s.ferramentas}>
         {lista.map((f, i) => (
           <li key={i}>

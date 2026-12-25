@@ -1,0 +1,44 @@
+/* embaixo do menu do celular (100) e por cima do conteúdo */
+.campanha {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+/* o selo e o X, do lado de fora: dois quadradinhos em cima do card */
+.fora { display: flex; justify-content: flex-end; gap: 4px; padding-right: var(--gutter); pointer-events: none; }
+.fora > * { display: grid; place-items: center; height: 28px; background: var(--card); color: var(--ink-60); pointer-events: auto; }
+.selo { padding-inline: var(--s1); }
+.fechar { position: relative; width: 28px; padding: 0; border: 0; cursor: pointer; }
+/* a área de toque passa do desenho: 44 */
+.fechar::after { content: ""; position: absolute; inset: -12px -8px -4px; }
+@media (hover: hover) { .fechar:hover { color: var(--ink); } }
+
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px var(--s2); padding: var(--s2) var(--gutter); background: var(--card); color: var(--ink); }
+.card > :first-child { grid-column: 1 / -1; }
+.logo { width: auto; height: 20px; max-width: 120px; object-fit: contain; object-position: left; }
+.marca { font-weight: 500; }
+.texto { text-wrap: pretty; overflow-wrap: anywhere; }
+.destaque { color: var(--lit); font-weight: 500; }
+.ver { display: inline-flex; align-items: center; gap: 4px; }
+.ver > span { text-decoration: underline; text-underline-offset: 0.2em; }
+.seta { transition: translate var(--fast) var(--ease); }
+@media (hover: hover) { .card:hover .seta { translate: 4px 0; } }
+@media (max-width: 1100px) { .ver > span { display: none; } }
+
+@media (min-width: 1101px) {
+  .campanha {
+    right: var(--gutter);
+    bottom: var(--gutter);
+    left: auto;
+    /* 240, ou o que sobra ao lado da coluna do material (680, no centro ou
+       encostada na barra) quando a janela é estreita */
+    width: min(240px, 100% - max(var(--gutter) + var(--rail) + 680px, 50% + 340px) - var(--gutter) - var(--s2));
+  }
+  .fora { margin-bottom: 4px; padding-right: 0; }
+  .card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); padding: var(--s2); }
+}
+@media (prefers-reduced-motion: reduce) { .card:hover .seta { translate: none; } }

@@ -3,9 +3,9 @@ import { sql, type Material } from "./dados"
 import { srcDoLogo } from "./logos"
 
 /**
- * As campanhas dos patrocinadores (25/12/2026): a faixa do topo e o card
+ * As campanhas dos patrocinadores (25/12/2026): a do canto da tela e o card
  * dentro do material. Quem escreve é o CRM (Campanhas). Uma falha aqui
- * nunca derruba o material: a página sai sem a faixa.
+ * nunca derruba o material: a página sai sem ela.
  */
 
 export type Campanha = {
@@ -73,8 +73,8 @@ async function noAr(): Promise<Campanha[]> {
 export const campanhaNoAr = async (id: number) => (await noAr()).find((c) => c.id === id) ?? null
 export const campanhaPeloSlug = async (slug: string) => (await noAr()).find((c) => c.slug === slug) ?? null
 
-/** A faixa de uma página: a do material, ou a padrão. Sem material, é a vitrine. */
-export async function campanhaDaFaixa(m: Material | null) {
+/** A campanha do canto de uma página: a do material, ou a padrão. Sem material, é a vitrine. */
+export async function campanhaDaPagina(m: Material | null) {
   if (m?.campanhaModo === "nenhuma") return null
   if (m?.campanhaModo === "propria") return m.campanhaId ? campanhaNoAr(m.campanhaId) : null
   return (await noAr()).find((c) => c.padrao) ?? null
@@ -83,3 +83,8 @@ export async function campanhaDaFaixa(m: Material | null) {
 /** O link rastreado, com o material de onde o clique saiu. */
 export const linkRastreado = (c: Campanha, material?: string) =>
   `/go/${c.slug}${material ? `?m=${encodeURIComponent(material)}` : ""}`
+
+/** Só o que o card do canto usa: isto vai pro navegador. */
+export const ofertaDe = (c: Campanha, material?: string) => ({
+  slug: c.slug, href: linkRastreado(c, material), marca: c.marca, logo: c.logo, selo: c.selo, texto: c.texto,
+})

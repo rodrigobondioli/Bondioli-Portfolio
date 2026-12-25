@@ -1,12 +1,10 @@
-/* O material liberado: um bloco embaixo do outro, separados por fio. */
-.lista { display: flex; flex-direction: column; gap: var(--s4); }
+/* O material liberado: um bloco embaixo do outro, cada um aberto pelo card com o nome dele. */
+.lista { display: flex; flex-direction: column; gap: var(--s5); }
 .bloco {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
   min-width: 0;
-  padding-top: var(--s4);
-  border-top: var(--hairline) solid var(--rule);
 }
 .titulo {
   margin: 0;
@@ -19,25 +17,17 @@
   overflow-wrap: anywhere;
 }
 .nota {
-  margin: calc(var(--s1) - var(--s3)) 0 0;
+  margin: 0;
   font-size: var(--t-small);
   line-height: 1.45;
   color: var(--ink-60);
   overflow-wrap: anywhere;
 }
-/* o título do texto e, do lado direito, o "Baixar .md"; a divisória embaixo */
-.topo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s2) var(--s3);
-  padding-bottom: var(--s3);
-  border-bottom: var(--hairline) solid var(--rule);
-}
-.topo .titulo { flex: 1; min-width: 0; }
-/* a explicação do bloco: dentro do topo, ocupa a linha de baixo inteira */
-.descricao { flex: 0 0 100%; }
-.bloco > .descricao { flex: none; }
+/* o nome do bloco à esquerda e o "Baixar .md" à direita, num card */
+.cabeca { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); background: var(--card); }
+.cabeca > div { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cabeca > a { flex: none; }
+@media (max-width: 640px) { .cabeca { gap: var(--s2); padding: var(--s2); } }
 .baixar {
   flex: none;
   margin-left: auto;
@@ -70,7 +60,7 @@
 .selo { color: var(--ink-60); }
 .cardTexto { font-size: var(--t-medium); line-height: 1.5; color: var(--ink-60); }
 /* o fundo do botão no hover é o do card: aqui ele precisa de outro */
-.card a:is(:hover, :focus-visible) { background: var(--ink-10); }
+:is(.card, .cabeca) a:not(.baixar):is(:hover, :focus-visible) { background: var(--ink-10); }
 
 /* ---------- Ferramentas e links ---------- */
 .ferramentas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
@@ -133,5 +123,9 @@
 .promptGrande pre { padding-top: var(--s3); }
 .copiarGrande { align-self: flex-start; min-width: 168px; }
 .texto pre code { padding: 0; background: none; }
-.texto table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--t-small); }
+/* a tabela vai até o fim da coluna, como os fios; no celular, a que não
+   couber rola de lado sem quebrar palavra */
+.tabela { overflow-x: auto; }
+.texto table { width: 100%; border-collapse: collapse; font-size: var(--t-small); overflow-wrap: normal; }
 .texto :is(th, td) { padding: var(--s1) var(--s2) var(--s1) 0; border-bottom: var(--hairline) solid var(--rule); text-align: left; }
+.texto :is(th, td):last-child { padding-right: 0; }
