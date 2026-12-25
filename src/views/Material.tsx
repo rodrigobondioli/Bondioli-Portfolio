@@ -53,14 +53,14 @@ export default function Material({
   return (
     <>
       <SmoothScroll />
-      <SiteNav lang="pt" semIdioma semMenu semCargo={pack} />
+      <SiteNav lang="pt" semIdioma semMenu semCargo={pack} grupo={pack ? conteudo?.grupo : null} />
 
       <main id="conteudo" tabIndex={-1}>
         <section className={`section page-top ${s.body}`}>
           <div className="container">
             {conteudo ? <RegistrarAcesso slug={m.slug} /> : null}
             {partes && pack ? (
-              <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} grupo={partes.conteudo.grupo} publi={publi} />
+              <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} publi={publi} />
             ) : (
               <div className={s.coluna}>
                 {topo}

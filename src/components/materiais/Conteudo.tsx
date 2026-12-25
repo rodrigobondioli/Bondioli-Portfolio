@@ -323,7 +323,7 @@ export function secoesDo(p: Props): Secao[] {
   const ultimo = lidos.findLastIndex((x) => x.numero)
   const { antigas = {}, fechamento = false } = AJUSTES[p.material] ?? {}
 
-  // no desktop o grupo mora na barra da esquerda, embaixo do menu (Pack)
+  // acima de 640 o convite mora no topo, ao lado do sol (SiteNav)
   const grupo = <div className={s.soCelular}><Grupo link={p.conteudo.grupo} /></div>
   const usadas = new Set(["", "conteudo"]) // o id do <main>
   return partes.map(({ nome, peca }, i) => {

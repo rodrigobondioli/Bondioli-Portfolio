@@ -20,6 +20,7 @@ export default function NavRail({
   semIdioma = false,
   semMenu = false,
   semCargo = false,
+  grupo = null,
 }: {
   brandHref: string
   lang: Lang
@@ -35,6 +36,8 @@ export default function NavRail({
   semMenu?: boolean
   /** sem o cargo e a cidade: o menu do pack ocupa o lugar (25/12) */
   semCargo?: boolean
+  /** o convite pro grupo do WhatsApp, ao lado do sol (o pack; 25/12) */
+  grupo?: string | null
 }) {
   const t = dict[lang]
   const pathname = usePathname()
@@ -102,6 +105,7 @@ export default function NavRail({
     setMenu(false)
   }
 
+  const convite = grupo ? <a className={styles.grupo} href={grupo}>Entre no nosso grupo do WhatsApp</a> : null
   return (
     <>
     {/* Pular pro conteúdo (17/10, auditoria de acessibilidade): o primeiro
@@ -125,6 +129,7 @@ export default function NavRail({
         "Services" dos projetos). Abaixo de 1100 quem aparece é o de dentro
         da linha do "Menu". */}
     <div className={styles.prefsPage}>
+      {convite}
       <ThemeToggle lang={lang} semIdioma={semIdioma} />
     </div>
     <header ref={header} className={`${styles.nav} ${menu ? styles.open : ""}`} data-rail="">
@@ -136,6 +141,7 @@ export default function NavRail({
       </Link>
 
       <div className={styles.prefs}>
+        {convite}
         <ThemeToggle lang={lang} semIdioma={semIdioma} />
       </div>
 

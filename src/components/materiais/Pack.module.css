@@ -50,8 +50,6 @@
 .menu .parte:last-child { padding-bottom: var(--s4); }
 .menu .parte > p { padding-bottom: 4px; }
 .menu::-webkit-scrollbar { display: none; }
-.grupo { flex: none; display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: var(--t-small); line-height: 1.3; color: var(--ink-60); }
-.grupo a { align-self: flex-start; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .menu a {
   position: relative;
   display: block;
