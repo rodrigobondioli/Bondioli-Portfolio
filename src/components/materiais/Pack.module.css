@@ -26,7 +26,7 @@
 }
 .menu a {
   display: grid;
-  grid-template-columns: 1.5em minmax(0, 1fr);
+  grid-template-columns: 2em minmax(0, 1fr);
   padding: 6px 0;
   text-wrap: balance;
   overflow-wrap: anywhere;
