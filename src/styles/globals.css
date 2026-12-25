@@ -419,6 +419,9 @@ p, li, figcaption, blockquote, dd { text-wrap: pretty; }
   html:has([data-rail]) { --col-gap: 24px; --gutter: 24px; --rail: 200px; --lead: 0; --trail: 0; }
   /* só a barra do topo, sem a lateral (o media kit, 18/10): as mesmas
      margens de 24, sem o espaço da barra */
+  /* a faixa de campanha (/materiais, 25/12): presa no topo, e a barra
+     lateral começa embaixo dela */
+  html:has([data-faixa]) { --faixa: 44px; }
   html:has([data-topo]) { --col-gap: 24px; --gutter: 24px; --lead: 0; --trail: 0; }
 }
 

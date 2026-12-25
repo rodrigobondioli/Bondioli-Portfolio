@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation"
 import Material from "@/views/Material"
 import { SITE } from "@/i18n"
 import { leadAtual } from "@/lib/materiais/acesso"
+import { campanhaDaFaixa, campanhaNoAr } from "@/lib/materiais/campanhas"
 import { acharMaterial, conteudoDo, ligado } from "@/lib/materiais/dados"
 
 export const dynamic = "force-dynamic"
@@ -48,5 +49,17 @@ export default async function Page({ params, searchParams }: Props) {
   // o conteúdo só é buscado pra quem tem cadastro: bloqueado, ele não chega
   // nem perto do HTML
   const conteudo = (await leadAtual()) ? await conteudoDo(m.id) : null
-  return <Material material={m} conteudo={conteudo} vencido={!conteudo && (await searchParams).acesso === "vencido"} />
+  const [faixa, parceiro] = await Promise.all([
+    campanhaDaFaixa(m),
+    conteudo?.patrocinio ? campanhaNoAr(conteudo.patrocinio.campanhaId) : null,
+  ])
+  return (
+    <Material
+      material={m}
+      conteudo={conteudo}
+      faixa={faixa}
+      parceiro={parceiro}
+      vencido={!conteudo && (await searchParams).acesso === "vencido"}
+    />
+  )
 }

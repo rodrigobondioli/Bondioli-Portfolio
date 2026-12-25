@@ -23,6 +23,8 @@ type Props = {
   type?: "button" | "submit"
   className?: string
   external?: boolean
+  /** link externo de patrocinador: "sponsored noopener" */
+  rel?: string
   disabled?: boolean
   /** ocupado: troca o rótulo, desabilita e avisa o leitor de tela */
   busy?: boolean
@@ -36,6 +38,7 @@ export default function PillButton({
   type = "button",
   className = "",
   external = false,
+  rel = "noopener noreferrer",
   disabled = false,
   busy = false,
   busyLabel,
@@ -51,7 +54,7 @@ export default function PillButton({
           data-roll-host=""
           href={href}
           {...(external || href.startsWith("http")
-            ? { target: "_blank", rel: "noopener noreferrer" }
+            ? { target: "_blank", rel }
             : {})}
         >
           {children}

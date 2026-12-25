@@ -1,5 +1,6 @@
 import "server-only"
 import { neon } from "@neondatabase/serverless"
+import { srcDoLogo } from "./logos"
 
 /**
  * Os materiais dos vídeos (18/12/2026). Quem escreve é o CRM
@@ -30,6 +31,9 @@ export type Material = {
   resumo: string | null
   publicadoEm: string
   tipos: Tipo[]
+  /** a faixa: a campanha padrão, nenhuma, ou a de `campanhaId` */
+  campanhaModo: "padrao" | "nenhuma" | "propria"
+  campanhaId: number | null
 }
 export type Bloco = {
   id: number
@@ -41,6 +45,20 @@ export type Bloco = {
   link: string | null
   arquivo: string | null
   tamanho: number | null
+  /** o "Comece por aqui": no máximo um por material */
+  principal: boolean
+  passos: string[]
+  tempo: string | null
+  observar: string | null
+  aviso: string | null
+}
+export type Patrocinio = { campanhaId: number; titulo: string; texto: string | null; botao: string }
+export type Ferramenta = { nome: string; descricao: string; link: string; logo: string | null }
+export type Conteudo = {
+  grupo: string | null
+  blocos: Bloco[]
+  patrocinio: Patrocinio | null
+  ferramentas: Ferramenta[]
 }
 
 const formar = (l: Record<string, any>): Material => ({
@@ -53,6 +71,8 @@ const formar = (l: Record<string, any>): Material => ({
   resumo: l.summary,
   publicadoEm: new Date(l.published_at).toISOString(),
   tipos: l.tipos,
+  campanhaModo: l.campaign_mode,
+  campanhaId: l.campaign_id,
 })
 
 /* A parte pública fica 1 minuto na memória: um vídeo que estoura não vira
@@ -92,14 +112,23 @@ export async function acharMaterial(slug: string) {
 }
 
 /** Só chamar depois de conferir o cadastro. */
-export async function conteudoDo(materialId: number): Promise<{ grupo: string | null; blocos: Bloco[] }> {
+export async function conteudoDo(materialId: number): Promise<Conteudo> {
   const [linhas, [m]] = await Promise.all([
-    sql`select id, type, title, description, content, url, file_name, file_size from material_blocks
-        where material_id = ${materialId} order by position, id`,
-    sql`select whatsapp_group_url from materials where id = ${materialId}`,
+    sql`select * from material_blocks where material_id = ${materialId} order by position, id`,
+    sql`select whatsapp_group_url, sponsor_campaign_id, sponsor_title, sponsor_text, sponsor_button, tools from materials where id = ${materialId}`,
   ])
   return {
     grupo: m?.whatsapp_group_url ?? null,
+    patrocinio:
+      m?.sponsor_campaign_id && m.sponsor_title
+        ? { campanhaId: m.sponsor_campaign_id, titulo: m.sponsor_title, texto: m.sponsor_text, botao: m.sponsor_button || "Conhecer" }
+        : null,
+    ferramentas: (m?.tools ?? []).map((f: Record<string, string>) => ({
+      nome: f.name,
+      descricao: f.description,
+      link: f.url,
+      logo: f.logo ? srcDoLogo(f.logo) : null,
+    })),
     blocos: linhas.map((b) => ({
       id: b.id,
       tipo: b.type,
@@ -109,6 +138,11 @@ export async function conteudoDo(materialId: number): Promise<{ grupo: string | 
       link: b.url,
       arquivo: b.file_name,
       tamanho: b.file_size,
+      principal: b.is_main,
+      passos: b.steps,
+      tempo: b.time_estimate,
+      observar: b.watch_for,
+      aviso: b.warning,
     })),
   }
 }
