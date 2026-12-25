@@ -82,7 +82,7 @@ function UmBloco({ bloco: b, nome = nomeDo(b) }: { bloco: Bloco; nome?: string |
   const passos = <ComoUsar passos={b.passos} />
   const texto = b.texto?.trim()
   return (
-    <div className={`${s.bloco} ${b.principal ? s.principal : ""}`}>
+    <div className={s.bloco}>
       {b.principal ? <p className={s.comece}>Comece por aqui</p> : null}
       {b.tipo === "text" && !texto ? (
         // só a explicação: nada pra copiar nem pra baixar
@@ -217,6 +217,8 @@ export function secoesDo(p: Props): Secao[] {
   })
   if (p.conteudo.ferramentas.length) partes.push({ nome: FERRAMENTAS, peca: <Ferramentas lista={p.conteudo.ferramentas} /> })
 
+  // no desktop o grupo mora na barra da esquerda, embaixo do menu (Pack)
+  const grupo = <div className={s.soCelular}><Grupo link={p.conteudo.grupo} /></div>
   const usadas = new Set(["", "conteudo"]) // o id do <main>
   return partes.map(({ nome, peca }, i) => {
     const base = ancorar(nome) || "parte"
@@ -229,9 +231,9 @@ export function secoesDo(p: Props): Secao[] {
       nome,
       conteudo: (
         <div className={s.lista}>
-          {primeira && !principal ? <Grupo link={p.conteudo.grupo} /> : null}
+          {primeira && !principal ? grupo : null}
           {peca}
-          {primeira && principal ? <>{card}<Grupo link={p.conteudo.grupo} /></> : null}
+          {primeira && principal ? <>{card}{grupo}</> : null}
           {i === partes.length - 1 ? card : null}
         </div>
       ),

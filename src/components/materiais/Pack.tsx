@@ -8,14 +8,21 @@ export type Secao = { ancora: string; nome: string; conteudo: ReactNode }
 
 /**
  * O material com 3 blocos ou mais: uma seção aberta por vez. No desktop, o
- * menu numerado ao lado; abaixo de 1100, a linha que rola de lado e fica
+ * menu numerado mora na barra da esquerda, no lugar do cargo, com o grupo do
+ * WhatsApp embaixo; abaixo de 1100, a linha que rola de lado e fica
  * presa no topo. A seção aberta mora no endereço (#nome-da-secao), então dá
  * pra mandar o link de uma parte e o "voltar" do navegador funciona.
  */
-export default function Pack({ endereco, secoes, topo }: { endereco: string; secoes: Secao[]; topo: ReactNode }) {
+export default function Pack({ endereco, secoes, topo, grupo }: {
+  endereco: string
+  secoes: Secao[]
+  topo: ReactNode
+  grupo: string | null
+}) {
   const [aberta, setAberta] = useState(0)
   const inicio = useRef<HTMLDivElement>(null)
   const linha = useRef<HTMLElement>(null)
+  const menu = useRef<HTMLElement>(null)
   const ancoras = secoes.map((x) => x.ancora).join()
 
   const mostrar = () => {
@@ -40,11 +47,14 @@ export default function Pack({ endereco, secoes, topo }: { endereco: string; sec
     }
   }, [ancoras])
 
-  // no celular, a seção aberta fica sempre à vista na linha
+  // a seção aberta fica sempre à vista: na linha (celular) e no menu
   useEffect(() => {
     const l = linha.current
     const item = l?.querySelector<HTMLElement>("[aria-current]")
     if (l && item) l.scrollTo({ left: item.offsetLeft - (l.clientWidth - item.offsetWidth) / 2 })
+    const m = menu.current
+    const atual = m?.querySelector<HTMLElement>("[aria-current]")
+    if (m && atual) m.scrollTo({ top: atual.offsetTop - (m.clientHeight - atual.offsetHeight) / 2 })
   }, [aberta])
 
   const ir = (i: number) => ({
@@ -72,7 +82,16 @@ export default function Pack({ endereco, secoes, topo }: { endereco: string; sec
 
   return (
     <div className={s.pack}>
-      <nav className={s.menu} aria-label="Seções do material"><ol>{itens}</ol></nav>
+      <div className={s.lado}>
+        {/* data-lenis-prevent: a roda do mouse rola a lista, não a página */}
+        <nav ref={menu} className={s.menu} aria-label="Seções do material" data-lenis-prevent=""><ol>{itens}</ol></nav>
+        {grupo ? (
+          <p className={s.grupo}>
+            <span>Grupo do WhatsApp</span>
+            <a href={grupo}>Entrar no grupo</a>
+          </p>
+        ) : null}
+      </div>
       <div className={s.coluna}>
         {topo}
         <nav ref={linha} className={s.linha} aria-label="Seções do material"><ol>{itens}</ol></nav>

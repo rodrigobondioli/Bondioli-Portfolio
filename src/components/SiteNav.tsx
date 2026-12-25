@@ -24,7 +24,11 @@ export default function SiteNav({
   simples = false,
   semIdioma = false,
   semMenu = false,
+  semCargo = false,
 }: {
+  /** sem o cargo e a cidade: o menu do pack ocupa o lugar deles
+   *  (/materiais/[slug]; 25/12) */
+  semCargo?: boolean
   /** a barra sem os itens do menu (/founders, /privacidade; 30/11) */
   semMenu?: boolean
   /** a barra inteira, mas sem o EN / BR (página que só existe numa
@@ -43,5 +47,5 @@ export default function SiteNav({
     // quem tem case vai pra página dele; os outros, pro projeto na /work
     caso: COM_CASE.has(p.slug),
   }))
-  return <NavRail brandHref={brandHref} lang={lang} projects={projects} simples={simples} semIdioma={semIdioma} semMenu={semMenu} />
+  return <NavRail brandHref={brandHref} lang={lang} projects={projects} simples={simples} semIdioma={semIdioma} semMenu={semMenu} semCargo={semCargo} />
 }
