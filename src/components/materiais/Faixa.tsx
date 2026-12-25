@@ -7,7 +7,7 @@ import s from "./Faixa.module.css"
 export default function Faixa({ campanha: c, material }: { campanha: Campanha | null; material?: string }) {
   if (!c) return null
   return (
-    <aside className={s.faixa} data-faixa="" aria-label={`${c.selo}: ${c.marca}`}>
+    <aside className={`on-accent ${s.faixa}`} data-faixa="" aria-label={`${c.selo}: ${c.marca}`}>
       <a className={`no-underline ${s.link}`} href={linkRastreado(c, material)} target="_blank" rel="sponsored noopener">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {c.logo ? <img className={s.logo} src={c.logo} alt={c.marca} /> : <span className={s.marca}>{c.marca}</span>}

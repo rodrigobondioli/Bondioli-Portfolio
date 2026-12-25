@@ -47,20 +47,21 @@ export default function Material({
       </div>
     </>
   )
+  const pack = (conteudo?.blocos.length ?? 0) > 2
   const partes = conteudo && { conteudo, parceiro, material: m.slug }
   return (
     <>
       <Faixa campanha={faixa} material={m.slug} />
       <div className={s.tela}>
         <SmoothScroll />
-        <SiteNav lang="pt" semIdioma semMenu />
+        <SiteNav lang="pt" semIdioma semMenu semCargo={pack} />
 
         <main id="conteudo" tabIndex={-1}>
           <section className={`section page-top ${s.body}`}>
             <div className="container">
               {conteudo ? <RegistrarAcesso slug={m.slug} /> : null}
-              {partes && partes.conteudo.blocos.length > 2 ? (
-                <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} />
+              {partes && pack ? (
+                <Pack endereco={`/materiais/${m.slug}`} secoes={secoesDo(partes)} topo={topo} grupo={partes.conteudo.grupo} />
               ) : (
                 <div className={s.coluna}>
                   {topo}

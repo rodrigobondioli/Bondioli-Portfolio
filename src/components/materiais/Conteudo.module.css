@@ -48,10 +48,9 @@
 }
 
 /* ---------- Comece por aqui ---------- */
-.principal { padding: var(--s3); border: var(--hairline) solid var(--lit); }
+/* sem contorno (25/12, o Rodrigo não gostou do amarelo): só a etiqueta */
 .comece { margin: 0; font-size: var(--t-small); font-weight: 500; line-height: 1.3; color: var(--lit); }
-.principal + * { border-top: 0; }
-@media (max-width: 640px) { .principal { padding: var(--s2); } }
+@media (min-width: 1101px) { .soCelular { display: none; } }
 
 /* ---------- Como usar e a ficha rápida ---------- */
 .passos { display: flex; flex-direction: column; gap: var(--s1); font-size: var(--t-medium); line-height: 1.5; }

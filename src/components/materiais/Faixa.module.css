@@ -1,8 +1,9 @@
 .faixa {
   position: relative;
   z-index: 101; /* acima da barra lateral */
-  background: var(--card);
-  color: var(--ink);
+  /* rosa com texto preto e o destaque no amarelo, nos dois temas (25/12,
+     pedido do Rodrigo) */
+  background: var(--accent-pink);
   font-size: var(--t-small);
   line-height: 1.3;
 }
@@ -16,16 +17,18 @@
 }
 .logo { width: auto; height: 20px; max-width: 96px; object-fit: contain; }
 .marca { font-weight: 500; }
-.texto { text-wrap: balance; }
-.destaque { color: var(--lit); font-weight: 500; }
+.texto { text-align: center; text-wrap: balance; }
+.destaque { color: var(--accent); font-weight: 600; }
 .seta { display: inline-block; vertical-align: -0.2em; transition: translate var(--fast) var(--ease); }
-.selo { color: var(--ink-60); }
+.selo { justify-self: end; }
 @media (hover: hover) { .link:hover .seta { translate: 4px 0; } }
 .link:focus-visible { outline-offset: -3px; }
 
 @media (min-width: 1101px) {
   .faixa { position: sticky; top: 0; }
-  .link { height: var(--faixa); padding-block: 0; }
+  /* a marca e o texto juntos no meio da tela, o selo na ponta */
+  .link { height: var(--faixa); padding-block: 0; grid-template-columns: 1fr auto minmax(0, auto) 1fr; }
+  .link > :first-child { grid-column: 2; }
   .texto { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) { .link:hover .seta { translate: none; } }

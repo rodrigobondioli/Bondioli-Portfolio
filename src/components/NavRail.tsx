@@ -19,6 +19,7 @@ export default function NavRail({
   simples = false,
   semIdioma = false,
   semMenu = false,
+  semCargo = false,
 }: {
   brandHref: string
   lang: Lang
@@ -32,6 +33,8 @@ export default function NavRail({
    *  (Projetos, Info, Playground, Contato) nem o botão "Menu" do celular
    *  (/founders, /privacidade; 30/11, pedido do Rodrigo) */
   semMenu?: boolean
+  /** sem o cargo e a cidade: o menu do pack ocupa o lugar (25/12) */
+  semCargo?: boolean
 }) {
   const t = dict[lang]
   const pathname = usePathname()
@@ -150,10 +153,12 @@ export default function NavRail({
       )}
 
       <div id="site-menu" className={styles.panel}>
+        {semCargo ? null : (
         <p className={styles.group}>
           <span>{t.role}</span>
           <span>{t.place}</span>
         </p>
+        )}
 
         <nav aria-label="Menu" className={styles.menu}>
           {semMenu ? null : (
