@@ -179,7 +179,8 @@
 /* a foto ocupa a primeira das três colunas, e o texto começa na segunda */
 .quem { display: grid; grid-template-columns: calc((100% - 2 * var(--col-gap)) / 3) 1fr; gap: var(--col-gap); }
 /* abre em faixas, como as fotos do case da Tattoaria (StripReveal) */
-.foto { max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); }
+/* a largura da coluna: a mesma do primeiro card de número */
+.foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
 /* como na /info: frase no topo da foto, texto na base dela */
 .bio { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); }
@@ -250,7 +251,6 @@
   .item, .oferta, .garantia { grid-template-columns: 1fr; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }
-  .quem { grid-template-columns: 280px 1fr; gap: var(--s4); }
 }
 @media (max-width: 640px) {
   .passo { display: block; }
