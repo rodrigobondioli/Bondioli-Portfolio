@@ -74,10 +74,10 @@ export const PILHAS = {
     titulo: "Estrutura de Presença Local",
     legenda: "Cinco peças pensadas pra funcionar juntas",
     // de cima pra baixo: a base é o diagnóstico, o anúncio vem por último
-    blocos: ["Anúncio no bairro", "WhatsApp", "Instagram", "Google", "Diagnóstico nas IAs"],
+    blocos: ["Campanha para o bairro", "Link da bio que vende", "Vitrine no Instagram", "Google Meu Negócio otimizado", "Diagnóstico nas IAs"],
     itens: [
       "Você paga uma vez",
-      "Google, Instagram, WhatsApp e anúncio juntos",
+      "Google, Instagram, link da bio e anúncio juntos",
       "Fala direto comigo",
       "Um resumo simples do que foi feito",
     ],
@@ -173,17 +173,6 @@ export const ITENS: Entrega[] = [
       { icone: "imagem", texto: "Até 3 criativos com seu material" },
     ],
   },
-  {
-    titulo: "WhatsApp pronto pra atender",
-    chamada: "Pra quem chama ser bem recebido.",
-    texto: "Eu configuro o seu WhatsApp Business. Quem responde é você.",
-    itens: [
-      { icone: "perfil", texto: "Perfil comercial completo" },
-      { icone: "conversa", texto: "Mensagem de saudação automática" },
-      { icone: "horario", texto: "Aviso de ausência fora do horário" },
-      { icone: "certo", texto: "Testado antes de o anúncio rodar" },
-    ],
-  },
 ]
 
 export const PUBLICO = [
@@ -210,10 +199,10 @@ export const FOTOS_ROUPA = [
 
 export const INCLUSO = [
   "Diagnóstico nas IAs (ChatGPT, Gemini e Google), com ajustes",
-  "Google, com perfil completo",
+  "Google Meu Negócio, com perfil completo",
   "Instagram, com bio e destaques novos",
-  "WhatsApp, configurado e testado",
-  "Anúncio no bairro, na sua conta",
+  "Link da bio, no lugar do Linktree",
+  "Campanha para o bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]
 
