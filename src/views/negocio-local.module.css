@@ -86,6 +86,12 @@
 @keyframes pulsa { 40% { transform: scale(1.35); } }
 @keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
+/* --- O caso: a faixa de projeto da /work, inteira clicável --- */
+.caso { position: relative; }
+.caso h2 { margin: 0 0 var(--s4); font-size: var(--t-small); font-weight: 400; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--ink-60); }
+.caso .verCaso::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.caso .verCaso:active { transform: none; }
+
 /* --- As duas pilhas: os blocos caem um a um --- */
 .pilhas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
 .pilhas h3 { font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
@@ -208,8 +214,6 @@
 /* a linha do convite da /work: título de um lado, ações do outro */
 .fecho .coluna { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4) var(--s5); }
 .fecho .botoes { margin-top: 0; }
-.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); padding-inline: max(var(--gutter), calc((100% - 1280px) / 2)); font-size: var(--t-small); color: var(--ink-60); }
-.rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 
 @media (max-width: 1100px) {
   .linha { grid-template-columns: 1fr; }

@@ -9,6 +9,10 @@ import ConviteContato from "@/components/ConviteContato"
 import { imageSize } from "@/lib/imageSize"
 import { caseTattoaria, type Chapter, type Media } from "@/content/cases/tattoaria"
 import { dict, type Lang } from "@/i18n"
+import Link from "next/link"
+import PillButton from "@/components/PillButton"
+import RodapeLocal from "@/components/local/RodapeLocal"
+import { CAMINHO, CASO, contato } from "@/content/negocio-local"
 import s from "./case.module.css"
 
 /**
@@ -145,7 +149,12 @@ function ChapterSection({ ch, lang }: { ch: Chapter; lang: Lang }) {
   )
 }
 
-export default function Tattoaria({ lang }: { lang: Lang }) {
+/**
+ * `local`: a cópia em /negocio-local/tattoaria (27/12, pedido do Rodrigo).
+ * O mesmo case, com o cabeçalho, o rodapé e a largura da página de vendas,
+ * a volta pra ela e, no fecho, o botão do WhatsApp no lugar do contato.
+ */
+export default function Tattoaria({ lang, local = false }: { lang: Lang; local?: boolean }) {
   const t = dict[lang]
   const { place, title, summary, film, objective, facts, numbers, chapters, result, closing, credits } =
     caseTattoaria(lang)
@@ -154,15 +163,16 @@ export default function Tattoaria({ lang }: { lang: Lang }) {
     <>
       <SmoothScroll />
       <HoverZoom />
-      <SiteNav brandHref="/work" lang={lang} />
+      <SiteNav brandHref={local ? CAMINHO : "/work"} lang={lang} simples={local} />
 
-      <main id="conteudo" tabIndex={-1} className={`on-project ${s.page}`}>
+      <main id="conteudo" tabIndex={-1} className={local ? `on-project ${s.page} ${s.local}` : `on-project ${s.page}`}>
         <div className={`section page-top ${s.pageTop}`}>
           <div className="container">
             {/* ---------- Abertura ---------- */}
             <section className={`grid ${s.head}`} aria-labelledby="case-title">
               <div className={`${s.small} ${s.top}`}>
                 <span>{place}</span>
+                {local ? <Link href={CAMINHO} className={`no-underline ${s.back}`}>Voltar para a página</Link> : null}
                 {/* o "All projects" saiu (16/10): na linha da barra ele batia
                     no EN / BR, e o menu da lateral já leva aos projetos */}
               </div>
@@ -241,7 +251,14 @@ export default function Tattoaria({ lang }: { lang: Lang }) {
                 <p>{closing.text}</p>
                 {/* o convite pro contato logo depois do "flash book" — o melhor
                     argumento do case, e o fim da leitura (17/10, auditoria) */}
-                <ConviteContato lang={lang} soAcao />
+                {local ? (
+                  <div className={s.acoes}>
+                    <PillButton href={contato(CASO)}>Quero essa estrutura</PillButton>
+                    <Link href={`${CAMINHO}#preco`} className={s.oferta}>Ver a oferta</Link>
+                  </div>
+                ) : (
+                  <ConviteContato lang={lang} soAcao />
+                )}
               </div>
 
               {/* Créditos ao lado do texto do fecho (16/10): sozinhos numa
@@ -264,6 +281,7 @@ export default function Tattoaria({ lang }: { lang: Lang }) {
           </div>
         </div>
 
+        {local ? <RodapeLocal /> : null}
       </main>
     </>
   )

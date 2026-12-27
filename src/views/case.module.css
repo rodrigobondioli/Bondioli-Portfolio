@@ -695,3 +695,14 @@
   .mudancaAntes { grid-column: 7 / 15; }
   .mudancaDepois { grid-column: 15 / 25; }
 }
+
+/* --- A cópia em /negocio-local/tattoaria: a largura e o topo da página de
+   vendas, sem a barra lateral --- */
+.local {
+  --gutter-l: max(var(--gutter), (var(--page-w) - 1280px) / 2);
+  --gutter-r: var(--gutter-l);
+  --col: calc((min(var(--page-w) - 2 * var(--gutter), 1280px) + var(--col-gap)) / var(--cols));
+}
+.local .pageTop { padding-top: calc(var(--gutter) + 32px + var(--s5)); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block-start: var(--s4); }
+.oferta { font-size: var(--t-small); }

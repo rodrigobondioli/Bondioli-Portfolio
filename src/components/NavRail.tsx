@@ -90,7 +90,7 @@ export default function NavRail({
   if (simples)
     return (
       <header className={styles.topo} data-topo="">
-        <Link href={href(lang, brandHref)} className={`no-underline ${styles.brand}`} data-roll-host="">
+        <Link href={brandHref === "/work" ? work : brandHref} className={`no-underline ${styles.brand}`} data-roll-host="">
           <SpinningLogo size={32} className={styles.logoTopo} />
           <TextRoll text="Rodrigo Bondioli" underline={false} />
         </Link>

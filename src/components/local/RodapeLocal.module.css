@@ -1,0 +1,2 @@
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); padding-inline: max(var(--gutter), calc((100% - 1280px) / 2)); font-size: var(--t-small); color: var(--ink-60); }
+.rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
