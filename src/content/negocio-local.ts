@@ -43,9 +43,9 @@ export const CASO = "Oi, Rodrigo! Vi o caso da Tattoaria e quero a Estrutura de 
 export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local e tenho uma dúvida: "
 
 export const FICHA = [
-  { rotulo: "Estratégia", valor: "Diagnóstico e posicionamento pro seu negócio fazer sentido pra quem já quer comprar." },
-  { rotulo: "Estrutura", valor: "Google, Instagram e WhatsApp alinhados, das buscas e IAs até o primeiro contato." },
-  { rotulo: "Formato", valor: "Você participa de uma conversa e aprova o que vai ao ar. Entrego tudo pronto em 7 dias." },
+  { rotulo: "O que eu faço", valor: "Google, Instagram, WhatsApp, anúncio e teste nas IAs." },
+  { rotulo: "O que você faz", valor: "Uma conversa de 40 minutos e as aprovações." },
+  { rotulo: "Depois", valor: "Fica tudo seu, sem mensalidade." },
 ]
 
 export const DORES = [
@@ -64,30 +64,30 @@ export const PILHAS = {
     legenda: "Uma ação solta pra resolver tudo",
     blocos: ["Só postar no Instagram", "Post impulsionado"],
     itens: [
-      "Ninguém olhando pro que o Google e as IAs respondem",
-      "Cada canal falando uma coisa, com informação desencontrada",
-      "Anúncio jogado pra fora sem WhatsApp preparado pra receber",
-      "Mensalidade eterna sem nada concreto entregue",
+      "Mensalidade todo mês",
+      "Só cuida do anúncio",
+      "Cada hora fala com um",
+      "Relatório que ninguém entende",
     ],
   },
   pacote: {
     titulo: "Estrutura de Presença Local",
     legenda: "Cinco peças pensadas pra funcionar juntas",
-    // de cima pra baixo: a base é o diagnóstico, a campanha vem por último
-    blocos: ["Campanha para o bairro", "WhatsApp preparado", "Instagram vitrine", "Google otimizado", "Diagnóstico nas IAs"],
+    // de cima pra baixo: a base é o teste, o anúncio vem por último
+    blocos: ["Anúncio no bairro", "WhatsApp", "Instagram", "Google", "Teste no ChatGPT"],
     itens: [
-      "Diagnóstico do que o Google e as IAs dizem sobre você",
-      "Todos os canais alinhados sob a mesma lógica e informação",
-      "Campanha local apontada pra onde o cliente decide",
-      "Preço fechado, tudo no ar em 7 dias e sem mensalidade",
+      "Você paga uma vez",
+      "Google, Instagram, WhatsApp e anúncio juntos",
+      "Fala direto comigo",
+      "Um resumo simples do que foi feito",
     ],
   },
 }
 
 export const PASSOS = [
   {
-    titulo: "Alinhamento e diagnóstico",
-    texto: "Conversa rápida de alinhamento, liberação de acessos e diagnóstico em até 24h.",
+    titulo: "Conversa e teste",
+    texto: "A gente conversa, você libera os acessos e, em até 24h, recebe o teste no ChatGPT.",
     quando: "Dia 1",
   },
   {
@@ -107,11 +107,11 @@ type Entrega = { titulo: string; chamada: string; itens: { icone: NomeRisco; tex
 /* Nome, uma linha e quatro rótulos curtos: a clareza da página do Estêvão,
    pedido do Rodrigo (27/12). Os limites ("até 10", "até 3") são do escopo. */
 export const DESTAQUE: Entrega = {
-  titulo: "Diagnóstico nas IAs",
+  titulo: "Teste no ChatGPT",
   chamada: "O que a IA responde quando o cliente pede indicação.",
   itens: [
-    { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
-    { icone: "lupa", texto: "Teste na busca do Google" },
+    { icone: "conversa", texto: "No ChatGPT e no Gemini" },
+    { icone: "lupa", texto: "Na busca do Google" },
     { icone: "alvo", texto: "Quem aparece no seu lugar" },
     { icone: "ajuste", texto: "Ajuste das informações (GEO)" },
   ],
@@ -119,7 +119,7 @@ export const DESTAQUE: Entrega = {
 
 export const ITENS: Entrega[] = [
   {
-    titulo: "Google otimizado",
+    titulo: "Google",
     chamada: "Pra quem pesquisa encontrar tudo certo.",
     itens: [
       { icone: "perfil", texto: "Perfil completo, com SEO local" },
@@ -129,7 +129,7 @@ export const ITENS: Entrega[] = [
     ],
   },
   {
-    titulo: "Instagram vitrine",
+    titulo: "Instagram",
     chamada: "Pra quem entra entender em 10 segundos.",
     itens: [
       { icone: "lapis", texto: "Bio reescrita" },
@@ -139,7 +139,7 @@ export const ITENS: Entrega[] = [
     ],
   },
   {
-    titulo: "WhatsApp preparado",
+    titulo: "WhatsApp",
     chamada: "Pra ninguém encontrar silêncio.",
     itens: [
       { icone: "catalogo", texto: "Catálogo com até 10 serviços" },
@@ -149,23 +149,15 @@ export const ITENS: Entrega[] = [
     ],
   },
   {
-    titulo: "Campanha para o bairro",
+    titulo: "Anúncio no bairro",
     chamada: "Pra quem está perto te conhecer.",
     itens: [
-      { icone: "megafone", texto: "Uma campanha no Meta Ads" },
+      { icone: "megafone", texto: "No Instagram e no Facebook" },
       { icone: "conversa", texto: "Foco em conversa, não curtida" },
       { icone: "local", texto: "Só seu bairro e arredores" },
       { icone: "imagem", texto: "Até 3 criativos com seu material" },
     ],
   },
-]
-
-/* O depois, sem prometer venda: só o que a entrega deixa funcionando
-   (documento de método, dias 2 a 5). */
-export const DEPOIS = [
-  { titulo: "Quem procura, acha certo", texto: "Horário, fotos e rota certos no Google, e a mesma informação no Instagram.", pecas: "Diagnóstico nas IAs e Google" },
-  { titulo: "Quem se interessa, te chama", texto: "Um toque no seu Instagram ou no anúncio e a conversa abre no WhatsApp.", pecas: "Instagram e campanha" },
-  { titulo: "Quem chama, tem resposta", texto: "Mesmo de porta fechada, o WhatsApp recebe a pessoa por você.", pecas: "WhatsApp" },
 ]
 
 export const PUBLICO = [
@@ -191,28 +183,26 @@ export const FOTOS_ROUPA = [
 ]
 
 export const INCLUSO = [
-  "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
-  "Google otimizado",
-  "Instagram vitrine",
-  "WhatsApp preparado e testado",
-  "Campanha para o bairro, na sua conta",
+  "Teste no ChatGPT, com os ajustes",
+  "Google, com perfil completo",
+  "Instagram, com bio e destaques novos",
+  "WhatsApp, configurado e testado",
+  "Anúncio no bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]
 
 export const EXTRAS = [
   { titulo: "Site novo", texto: "Um site completo pro seu negócio, com projeto e prazo próprios.", preco: "Sob consulta", quando: "Projeto à parte" },
   { titulo: "Vídeos UGC com IA", texto: "Conteúdo todo mês sem você precisar gravar. Eu crio com apresentador de IA e você aprova antes.", preco: "Sob consulta", quando: "Adicional mensal" },
-  { titulo: "Acompanhamento mensal", texto: "Todo mês: campanha ajustada, Google atualizado e novo teste nas IAs.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
+  { titulo: "Acompanhamento mensal", texto: "Todo mês: anúncio ajustado, Google atualizado e novo teste nas IAs.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
 ]
 
 export const PERGUNTAS = [
-  { p: "Em quanto tempo fica tudo pronto?", r: "7 dias, contados da nossa conversa de alinhamento e dos acessos liberados. A confirmação do pagamento sai em minutos e o diagnóstico, nas primeiras 24h. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
+  { p: "Em quanto tempo fica tudo pronto?", r: "7 dias, contados da nossa conversa de alinhamento e dos acessos liberados. A confirmação do pagamento sai em minutos e o teste no ChatGPT, nas primeiras 24h. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
   { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Primeiro a gente conversa e você tira as dúvidas. Depois do pagamento, você preenche um formulário de 5 minutos, libera os acessos, faz a conversa de alinhamento comigo, de uns 40 minutos, e aprova o que vai ao ar. A montagem é toda minha. Depois da entrega, reserve cerca de 10 minutos por dia pra organizar os contatos. O atendimento continua com você." },
-  { p: "Serve pro meu tipo de negócio?", r: "Se o seu cliente é da cidade ou do bairro, serve. Vale pra quem atende com hora marcada, recebe cliente na porta ou presta serviço na região." },
-  { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
+  { p: "Como funciona o teste no ChatGPT?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "Isso é SEO ou GEO?", r: "É a base dos dois. SEO é organizar seu negócio pra ser encontrado no Google. GEO é o mesmo cuidado pras respostas das IAs, como ChatGPT e Gemini. Aqui eu arrumo as informações que os dois leem. A posição, quem decide são eles." },
-  { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está inclusa a campanha montada, com até 3 criativos feitos com o seu material." },
-  { p: "Preciso pagar mensalidade depois?", r: "Não. A estrutura tem pagamento único. O acompanhamento mensal (a partir de R$ 1.397/mês) é opcional e só começa no mês 2." },
+  { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está incluso o anúncio montado, com até 3 criativos feitos com o seu material." },
   { p: "Como funciona a garantia?", r: "Se em 7 dias não estiver tudo pronto por atraso meu, devolvo seu dinheiro. O prazo começa depois da nossa conversa de alinhamento e dos acessos liberados. Se faltar material ou aprovação sua, ele anda junto. O que depende do Google ou da Meta segue o tempo deles. E isso não tira nenhum direito que a lei já te dá." },
   { p: "Quem vai me atender?", r: "Eu mesmo, Rodrigo Bondioli. Sou especialista em negócio local e respondo pela entrega do começo ao fim." },
 ]
