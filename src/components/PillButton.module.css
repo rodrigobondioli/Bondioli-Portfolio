@@ -27,6 +27,12 @@
   background: var(--card);
   color: var(--ink);
 }
+/* O secundário (27/12, pedido do Rodrigo): sem borda, com o fundo na cor
+   que era a da borda. No hover anda mais um passo na direção do texto:
+   clareia no escuro, escurece no claro. */
+.secundario { background: var(--ink-25); color: var(--ink); }
+.secundario:hover,
+.secundario:focus-visible { background: color-mix(in srgb, var(--ink) 35%, transparent); }
 /* O clique tem que ter resposta física, senão o botão parece uma imagem. */
 .pill:active { transform: scale(0.98); }
 

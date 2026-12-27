@@ -29,6 +29,8 @@ type Props = {
   /** ocupado: troca o rótulo, desabilita e avisa o leitor de tela */
   busy?: boolean
   busyLabel?: string
+  /** o botão de apoio, ao lado do principal: cinza cheio, sem borda */
+  secundario?: boolean
   onClick?: () => void
 }
 
@@ -42,9 +44,10 @@ export default function PillButton({
   disabled = false,
   busy = false,
   busyLabel,
+  secundario = false,
   onClick,
 }: Props) {
-  const cls = `no-underline ${styles.pill} ${className}`
+  const cls = `no-underline ${styles.pill} ${secundario ? styles.secundario : ""} ${className}`
 
   if (href) {
     if (external || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("#")) {

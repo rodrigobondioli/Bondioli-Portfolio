@@ -62,7 +62,7 @@ export default function NegocioLocal() {
             </p>
             <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
-              <PillButton href="#passos" className={s.contorno}>Ver como funciona</PillButton>
+              <PillButton href="#passos" secundario>Ver como funciona</PillButton>
             </Botoes>
             <div className={s.video}><VagaVideo /></div>
             <dl className={s.ficha}>
@@ -216,7 +216,7 @@ export default function NegocioLocal() {
               {NUMEROS.map((n) => <div key={n.valor}><dd>{n.valor}</dd><dt>{n.rotulo}</dt></div>)}
             </dl>
             <Brands label="Marcas com que já trabalhei" />
-            <Botoes><PillButton href={contato(CONHECER)} className={s.contorno}>Falar direto comigo</PillButton></Botoes>
+            <Botoes><PillButton href={contato(CONHECER)} secundario>Falar direto comigo</PillButton></Botoes>
           </div>
         </section>
 
@@ -275,7 +275,7 @@ export default function NegocioLocal() {
             <h2 id="fecho" className="h3">Seu concorrente já aparece. Falta você.</h2>
             <Botoes>
               <PillButton href={comprar}>Quero essa estrutura</PillButton>
-              <PillButton href={contato(DUVIDA)} className={s.contorno}>Tirar uma dúvida comigo</PillButton>
+              <PillButton href={contato(DUVIDA)} secundario>Tirar uma dúvida comigo</PillButton>
             </Botoes>
           </div>
         </section>
