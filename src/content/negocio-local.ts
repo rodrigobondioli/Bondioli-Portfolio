@@ -156,7 +156,7 @@ export const FOTOS_ROUPA = [
 ]
 
 export const INCLUSO = [
-  "Diagnóstico 5D, com teste no Google e nas IAs",
+  "Diagnóstico 5D, com teste e ajustes no Google e nas IAs",
   "Google Meu Negócio, com perfil completo",
   "Instagram, com bio e destaques novos",
   "Link da bio, com espaço pra vídeo",
