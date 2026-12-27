@@ -229,7 +229,7 @@
   /* aqui parte das linhas quebra em duas: todas com a mesma altura */
   .pares li { min-height: calc(2.8em + 25px); }
   .destaque .rotulos { grid-template-columns: 1fr 1fr; }
-  .item { grid-template-columns: 2fr 3fr; }
+  .item { grid-template-columns: 1fr 2fr; }
   .cartoes { grid-auto-flow: row; gap: var(--s2); }
 }
 @media (max-width: 900px) {
