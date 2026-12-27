@@ -11,6 +11,7 @@ import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import RodapeLocal from "@/components/local/RodapeLocal"
 import ProjectShowcase from "@/components/ProjectShowcase"
+import StripReveal from "@/components/StripReveal"
 import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { SHOWCASE } from "@/content/showcase"
 import {
@@ -201,10 +202,10 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="quem">
           <div className={s.coluna}>
             <Cena className={s.quem}>
-              <div className={s.foto}>
+              <StripReveal className={s.foto}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/rodrigo-palestra.webp" alt="Rodrigo Bondioli dando uma palestra" width={760} height={950} loading="lazy" />
-              </div>
+              </StripReveal>
               <div className={s.bio}>
                 <header>
                   <h2 id="quem" className="h3"><q>Minha estratégia trabalhando pelo&nbsp;seu&nbsp;negócio.</q></h2>

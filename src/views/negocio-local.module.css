@@ -171,10 +171,9 @@
 /* --- Quem faz --- */
 /* a foto ocupa a primeira das três colunas, e o texto começa na segunda */
 .quem { display: grid; grid-template-columns: calc((100% - 2 * var(--col-gap)) / 3) 1fr; gap: var(--col-gap); }
-.foto { max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); transition: clip-path 1s var(--ease); clip-path: inset(0); }
-.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-[data-cena="espera"] .foto { clip-path: inset(0 0 100% 0); }
-[data-cena="espera"] .foto img { transform: scale(1.08); }
+/* abre em faixas, como as fotos do case da Tattoaria (StripReveal) */
+.foto { max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
 /* como na /info: frase no topo da foto, texto na base dela */
 .bio { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); }
 .bio h2 { max-width: 40rem; }
