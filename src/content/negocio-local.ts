@@ -33,9 +33,9 @@ export const QUERO = "Oi! Quero o pacote Cliente Local no Automático pro meu ne
 export const DUVIDA = "Oi! Quero saber mais sobre o pacote Cliente Local no Automático."
 
 export const FICHA = [
-  { rotulo: "O que eu faço", valor: "Arrumo os lugares onde o cliente te procura" },
-  { rotulo: "Onde", valor: "IAs, Google, Instagram, sua página, WhatsApp e anúncio" },
-  { rotulo: "Prazo", valor: "Pronto em 7 dias" },
+  { rotulo: "Estratégia", valor: "Diagnóstico e posicionamento pro seu negócio fazer sentido pra quem já quer comprar." },
+  { rotulo: "Estrutura", valor: "Sua presença inteira alinhada sob a mesma lógica — nas buscas, nas IAs e até o primeiro contato." },
+  { rotulo: "Formato", valor: "Você participa de uma conversa e aprova o que vai ao ar. Eu entrego tudo pronto em 7 dias, sem mensalidade amarrada." },
 ]
 
 export const DORES = [

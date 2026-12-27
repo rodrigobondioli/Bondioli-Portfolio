@@ -32,6 +32,9 @@
 /* preço e convite só na oferta, depois de a página explicar o serviço
    (pedido do Rodrigo, 26/12) */
 .abertura .ficha { margin-top: var(--s4); }
+/* aqui o rótulo é o título do card e o valor é uma frase */
+.abertura .ficha dt { font-size: var(--t-medium); font-weight: 500; color: var(--ink); }
+.abertura .ficha dd { font-weight: 400; line-height: 1.4; color: var(--ink-60); }
 
 .ficha { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid var(--rule); text-align: left; }
 .ficha > div { padding: var(--s3); }
