@@ -185,7 +185,7 @@ export const NAO_E_PRA_VOCE = [
 ]
 
 export const INCLUSO = [
-  "Teste de indicação no ChatGPT e no Gemini, com diagnóstico e ajustes",
+  "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
   "Google Meu Negócio otimizado",
   "Vitrine no Instagram pronta",
   "Link da bio que vende, com 12 meses de hospedagem",
@@ -197,14 +197,14 @@ export const INCLUSO = [
 export const EXTRAS = [
   { titulo: "Vídeos UGC com IA", texto: "Pack mensal estilo depoimento, gerado com IA. Sem filmar ninguém.", preco: "Adicional mensal, sob consulta" },
   { titulo: "Site novo", texto: "Simples e rápido, pra transformar visita em chamada.", preco: "Projeto à parte, orçamento fechado antes de começar" },
-  { titulo: "Manutenção mensal", texto: "Campanha ajustada, Google atualizado e um novo teste de indicação aos 30 dias.", preco: "A partir de R$ 497/mês, só a partir do mês 2" },
+  { titulo: "Manutenção mensal", texto: "Campanha ajustada, Google atualizado e um novo diagnóstico nas IAs aos 30 dias.", preco: "A partir de R$ 497/mês, só a partir do mês 2" },
 ]
 
 export const PERGUNTAS = [
   { p: "Em quanto tempo fica tudo pronto?", r: "7 dias, contados da nossa conversa inicial e da liberação dos acessos. A confirmação do pagamento sai em minutos e o diagnóstico em 24h depois desse começo. Se faltar material ou aprovação sua, o prazo anda junto. E o que depende de liberação do Google ou da Meta segue o tempo deles: eu comprovo o que foi feito e te aviso." },
   { p: "Eu preciso fazer alguma coisa?", r: "Pouco: um formulário de 5 minutos, liberar os acessos, uma conversa de uns 40 minutos e aprovar o que vai ao ar. Sem aula. A montagem é toda minha. Depois da entrega, reserve cerca de 10 minutos por dia pra responder quem chamar." },
   { p: "Serve pro meu tipo de negócio?", r: "Se seu cliente é da cidade ou do bairro, serve. Clínica, barbearia, bar, restaurante, loja, prestador." },
-  { p: "Como funciona o teste de indicação pela IA?", r: "Pergunto ao ChatGPT e ao Gemini o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
+  { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT e ao Gemini o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Incluso: a campanha montada e os criativos prontos." },
   { p: "Preciso pagar mensalidade depois?", r: "Não. O pacote é pagamento único. A manutenção (a partir de R$ 497/mês) é opcional e só começa no mês 2. A hospedagem da sua página está inclusa por 12 meses; depois disso, sem manutenção, eu te entrego os arquivos." },
   { p: "Como funciona a garantia?", r: "Garanto os seis itens executados e conferidos em até 7 dias, contados da conversa inicial e dos acessos liberados. Se eu não fizer a minha parte nesse prazo, devolvo o valor. Isso não tira nenhum direito que a lei já te dá." },
