@@ -1,6 +1,6 @@
 /**
  * O conteúdo da /negocio-local (26/12/2026): a página de vendas do pacote
- * "Cliente Local no Automático". Só em português.
+ * "Estrutura de Presença Local". Só em português.
  *
  * O texto vem da página feita no Muse. Onde ela prometia mais do que o
  * pacote entrega, vale o documento de método (documentos/metodo-e-
@@ -26,11 +26,11 @@ export const PRECO = "R$ 2.997"
 export function contato(mensagem: string) {
   return WHATSAPP
     ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`
-    : `mailto:hello@rodrigobondioli.com?subject=${encodeURIComponent("Cliente Local no Automático")}&body=${encodeURIComponent(mensagem)}`
+    : `mailto:hello@rodrigobondioli.com?subject=${encodeURIComponent("Estrutura de Presença Local")}&body=${encodeURIComponent(mensagem)}`
 }
 
-export const QUERO = "Oi! Quero o pacote Cliente Local no Automático pro meu negócio."
-export const DUVIDA = "Oi! Quero saber mais sobre o pacote Cliente Local no Automático."
+export const QUERO = "Oi! Quero a Estrutura de Presença Local pro meu negócio."
+export const DUVIDA = "Oi! Quero saber mais sobre a Estrutura de Presença Local."
 
 export const FICHA = [
   { rotulo: "Estratégia", valor: "Diagnóstico e posicionamento pro seu negócio fazer sentido pra quem já quer comprar." },

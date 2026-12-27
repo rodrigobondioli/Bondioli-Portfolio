@@ -7,7 +7,7 @@ import s from "./VagaVideo.module.css"
 /** O vídeo da abertura. Com VIDEO_ID, o player do site; sem, a vaga dele:
  *  a foto escurecida e o play, que se inclina na direção do mouse. */
 export default function VagaVideo() {
-  if (VIDEO_ID) return <YouTube id={VIDEO_ID} title="Cliente Local no Automático, por Rodrigo Bondioli" lang="pt" hideLabel />
+  if (VIDEO_ID) return <YouTube id={VIDEO_ID} title="Estrutura de Presença Local, por Rodrigo Bondioli" lang="pt" hideLabel />
   return (
     <div
       className={s.vaga}

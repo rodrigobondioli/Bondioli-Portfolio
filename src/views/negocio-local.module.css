@@ -10,6 +10,7 @@
 .grande { font-size: var(--t-large); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
 
 .cabeca { max-width: 40rem; margin: 0 auto var(--s5); text-align: center; }
+.cabeca[data-larga] { max-width: 52rem; }
 .cabeca p { margin-top: var(--s2); color: var(--ink-60); text-wrap: balance; }
 .cabeca em { font-style: normal; color: var(--lit); }
 

@@ -603,7 +603,7 @@ decidido na revisão da /info (16/10). Não misturar com o americano.
 
 Comentário de código e mensagem de commit seguem em português.
 
-## A página do Cliente Local no Automático (26/12/2026)
+## A página da Estrutura de Presença Local (26/12/2026)
 
 `/negocio-local` é página de venda, só em português: o cliente é dono de
 negócio local no Brasil. É a exceção à regra das duas versões. Textos,

@@ -3,11 +3,11 @@ import NegocioLocal from "@/views/NegocioLocal"
 import { SITE } from "@/i18n"
 import { CAMINHO, NO_AR } from "@/content/negocio-local"
 
-/* /negocio-local (26/12/2026): a página de vendas do Cliente Local no
-   Automático. Só em português, como a /founders: layout raiz do (pt), fora
+/* /negocio-local (26/12/2026): a página de vendas da Estrutura de Presença
+   Local. Só em português, como a /founders: layout raiz do (pt), fora
    de /pt, sem hreflang. Enquanto não houver WhatsApp, fica fora do Google. */
 
-const TITULO = "Cliente Local no Automático · Rodrigo Bondioli"
+const TITULO = "Estrutura de Presença Local · Rodrigo Bondioli"
 const DESCRICAO =
   "Google, Instagram, página própria, WhatsApp e campanha de bairro: a presença do seu negócio local montada em 7 dias. Pacote fechado, preço fechado."
 

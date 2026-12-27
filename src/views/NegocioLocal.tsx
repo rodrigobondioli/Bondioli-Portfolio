@@ -16,8 +16,8 @@ import {
 import s from "./negocio-local.module.css"
 
 /**
- * /negocio-local (26/12/2026): a página de vendas do Cliente Local no
- * Automático. A ordem das seções é a da página do Estêvão Soares, que o
+ * /negocio-local (26/12/2026): a página de vendas da Estrutura de Presença
+ * Local. A ordem das seções é a da página do Estêvão Soares, que o
  * Rodrigo escolheu pela clareza da oferta: abertura com vídeo, desafios,
  * comparação, passos, conteúdo, pra quem é, quem faz, oferta, perguntas e
  * fecho. Peças, tokens e tema são os do site; as microinterações seguem o
@@ -28,9 +28,9 @@ import s from "./negocio-local.module.css"
 
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties
 
-function Cabeca({ id, titulo, children }: { id: string; titulo: string; children?: React.ReactNode }) {
+function Cabeca({ id, titulo, larga, children }: { id: string; titulo: string; larga?: boolean; children?: React.ReactNode }) {
   return (
-    <header className={s.cabeca}>
+    <header className={s.cabeca} data-larga={larga || undefined}>
       <h2 id={id} className="h2">{titulo}</h2>
       {children ? <p>{children}</p> : null}
     </header>
@@ -85,7 +85,7 @@ export default function NegocioLocal() {
         {/* A comparação */}
         <section className="section" aria-labelledby="diferenca">
           <div className={s.coluna}>
-            <Cabeca id="diferenca" titulo={"Não\u00a0é\u00a0agência. Não\u00a0é\u00a0curso. É\u00a0estrutura\u00a0pronta."}>
+            <Cabeca id="diferenca" larga titulo={"Não\u00a0é\u00a0agência. Não\u00a0é\u00a0curso. É\u00a0estrutura\u00a0pronta."}>
               Curso te deixa sozinho com a aula. Agência te prende em mensalidade sem fim. <em>Aqui você tem uma entrega fechada, com começo, meio, fim — e alguém de verdade respondendo por ela.</em>
             </Cabeca>
             <Cena className={s.pilhas}>
@@ -216,7 +216,7 @@ export default function NegocioLocal() {
         {/* A oferta */}
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
-            <Cabeca id="oferta" titulo="Tudo isso, pronto em 7 dias. Um preço só." />
+            <Cabeca id="oferta" larga titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em 7\u00a0dias. Um\u00a0preço\u00a0só."} />
             <Cena className={`on-accent ${s.oferta}`} data-convite="">
               <div>
                 <h3>O que está incluso</h3>
@@ -264,7 +264,7 @@ export default function NegocioLocal() {
         </section>
 
         <footer className={`section ${s.rodape}`}>
-          <span>Cliente Local no Automático, por Rodrigo Bondioli</span>
+          <span>Estrutura de Presença Local, por Rodrigo Bondioli</span>
           <span><a href="mailto:hello@rodrigobondioli.com">hello@rodrigobondioli.com</a> <a href="/privacidade">Política de privacidade</a></span>
         </footer>
       </main>
