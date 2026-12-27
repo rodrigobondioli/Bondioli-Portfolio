@@ -188,7 +188,7 @@ export const INCLUSO = [
 export const EXTRAS = [
   { titulo: "Vídeos UGC com IA", texto: "Pack mensal estilo depoimento, gerado com IA. Sem filmar ninguém.", preco: "Sob consulta", quando: "Adicional mensal" },
   { titulo: "Site novo", texto: "Simples e rápido, pra transformar a visita de quem chega em chamada.", preco: "Orçamento fechado", quando: "Projeto à parte, combinado antes de começar" },
-  { titulo: "Manutenção mensal", texto: "Campanha ajustada, Google atualizado e novo diagnóstico nas IAs aos 30 dias.", preco: "A partir de R$ 497/mês", quando: "Só a partir do mês 2" },
+  { titulo: "Acompanhamento mensal", texto: "Campanha ajustada, Google atualizado e novo diagnóstico nas IAs aos 30 dias.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
 ]
 
 export const PERGUNTAS = [
@@ -197,7 +197,7 @@ export const PERGUNTAS = [
   { p: "Serve pro meu tipo de negócio?", r: "Se o seu cliente é da cidade ou do bairro, serve. Vale pra quem atende com hora marcada, recebe cliente na porta ou presta serviço na região." },
   { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está inclusa a campanha montada, com até 3 criativos feitos com o seu material." },
-  { p: "Preciso pagar mensalidade depois?", r: "Não. A estrutura tem pagamento único. A manutenção (a partir de R$ 497/mês) é opcional e só começa no mês 2. A hospedagem da sua página está inclusa por 12 meses; depois disso, sem manutenção, eu te entrego os arquivos." },
+  { p: "Preciso pagar mensalidade depois?", r: "Não. A estrutura tem pagamento único. O acompanhamento mensal (a partir de R$ 1.397/mês) é opcional e só começa no mês 2. A hospedagem da sua página está inclusa por 12 meses; depois disso, sem acompanhamento, eu te entrego os arquivos." },
   { p: "Como funciona a garantia?", r: "Garanto os seis itens executados e conferidos em até 7 dias, contados da conversa de alinhamento e dos acessos liberados. Se eu não fizer a minha parte nesse prazo, devolvo o valor. Isso não tira nenhum direito que a lei já te dá." },
   { p: "Quem vai me atender?", r: "Eu mesmo, Rodrigo Bondioli. Sou especialista em negócio local e respondo pela entrega do começo ao fim." },
 ]
