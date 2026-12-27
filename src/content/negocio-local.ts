@@ -40,7 +40,7 @@ export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local
 
 export const FICHA = [
   { rotulo: "Estratégia", valor: "Diagnóstico e posicionamento pro seu negócio fazer sentido pra quem já quer comprar." },
-  { rotulo: "Estrutura", valor: "Google, Instagram, página e WhatsApp alinhados sob a mesma lógica, das buscas e IAs até o primeiro contato." },
+  { rotulo: "Estrutura", valor: "Google, Instagram, página e WhatsApp alinhados, das buscas e IAs até o primeiro contato." },
   { rotulo: "Formato", valor: "Você participa de uma conversa e aprova o que vai ao ar. Entrego tudo pronto em 7 dias." },
 ]
 
