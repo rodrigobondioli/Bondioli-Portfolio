@@ -70,9 +70,9 @@ export default function NegocioLocal() {
             <Cabeca id="desafios" titulo="Seu serviço é bom. O cliente é que não te encontra.">
               Isso não se resolve postando mais. <em>Se resolve arrumando onde o cliente procura.</em>
             </Cabeca>
-            <Cena luz className={s.dores}>
+            <Cena className={s.dores}>
               {DORES.map((d, n) => (
-                <div key={d.titulo} className={s.dor} data-luz="" data-anima="" style={i(n)}>
+                <div key={d.titulo} className={s.dor} data-anima="" style={i(n)}>
                   <Icone nome={d.icone} />
                   <h3>{d.titulo}</h3>
                   <p>{d.texto}</p>
@@ -171,9 +171,9 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="publico">
           <div className={s.coluna}>
             <Cabeca id="publico" titulo="Feito pro dono. Não pra aluno." />
-            <Cena luz className={s.publico}>
+            <Cena className={s.publico}>
               {PUBLICO.map((p, n) => (
-                <div key={p.titulo} className={s.dor} data-luz="" data-anima="" style={i(n)}>
+                <div key={p.titulo} className={s.dor} data-anima="" style={i(n)}>
                   <Icone nome={p.icone} tamanho={48} />
                   <h3>{p.titulo}</h3>
                   <p>{p.texto}</p>

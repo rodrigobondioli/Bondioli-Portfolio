@@ -7,11 +7,8 @@ import { useEffect, useRef, type HTMLAttributes } from "react"
  * só o que ainda está abaixo da tela recebe data-cena="espera", e vira
  * "visto" ao entrar (uma vez). data-perto liga e desliga os laços: nada
  * anima fora da tela. Sem JS ou com movimento reduzido, tudo já está lá.
- *
- * `luz`: publica a posição do mouse (--mx/--my) em cada filho com
- * data-luz, pro brilho que segue o cursor.
  */
-export default function Cena({ luz = false, ...props }: HTMLAttributes<HTMLDivElement> & { luz?: boolean }) {
+export default function Cena(props: HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -29,21 +26,5 @@ export default function Cena({ luz = false, ...props }: HTMLAttributes<HTMLDivEl
     return () => io.disconnect()
   }, [])
 
-  return (
-    <div
-      ref={ref}
-      onPointerMove={
-        luz
-          ? (e) => {
-              for (const f of e.currentTarget.querySelectorAll<HTMLElement>("[data-luz]")) {
-                const r = f.getBoundingClientRect()
-                f.style.setProperty("--mx", `${e.clientX - r.left}px`)
-                f.style.setProperty("--my", `${e.clientY - r.top}px`)
-              }
-            }
-          : undefined
-      }
-      {...props}
-    />
-  )
+  return <div ref={ref} {...props} />
 }

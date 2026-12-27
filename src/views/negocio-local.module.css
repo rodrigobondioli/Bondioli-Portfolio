@@ -42,19 +42,16 @@
 .ficha dt { font-size: var(--t-small); line-height: 1.3; color: var(--ink-60); }
 .ficha dd { margin: var(--s1) 0 0; font-weight: 500; line-height: 1.3; }
 
-/* --- Células com a luz que segue o mouse --- */
+/* --- Células: no hover, só o ícone se mexe (o brilho que seguia o mouse
+   saiu a pedido do Rodrigo, 26/12) --- */
 .dores, .publico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--rule); }
-.dor { --mx: -300px; --my: -300px; position: relative; padding: var(--s3); background: var(--bg); isolation: isolate; }
-/* o fio em volta acende perto do cursor; o miolo ganha um brilho leve */
-.dor::before { content: ""; position: absolute; inset: -1px; z-index: -2; background: radial-gradient(220px circle at var(--mx) var(--my), var(--lit), transparent 70%); opacity: 0; transition: opacity var(--slow) var(--ease); }
-.dor::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(280px circle at var(--mx) var(--my), var(--ink-10), transparent 70%), var(--bg); }
+.dor { padding: var(--s3); background: var(--bg); }
 .dor h3 { margin: var(--s4) 0 var(--s1); font-size: var(--t-medium); font-weight: 500; line-height: 1.3; }
 .dor p { color: var(--ink-60); line-height: 1.4; }
 .dor svg { color: var(--lit); overflow: visible; }
 .dor > * { transition: opacity 700ms var(--ease) calc(var(--i) * 70ms), transform 700ms var(--ease) calc(var(--i) * 70ms); }
 [data-cena="espera"] .dor > * { opacity: 0; transform: translateY(16px); }
 @media (hover: hover) {
-  .dores:hover .dor::before, .publico:hover .dor::before { opacity: 1; }
   .dor [data-m] { transform-box: fill-box; transform-origin: center; }
   .dor:hover [data-m="gira"] { animation: gira 900ms var(--ease); }
   .dor:hover [data-m="pisca"] { animation: pisca 900ms steps(2) 1; }
