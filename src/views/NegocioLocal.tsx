@@ -52,11 +52,10 @@ export default function NegocioLocal() {
               <ellipse cx="48" cy="76" rx="14" ry="5" /><ellipse cx="48" cy="76" rx="28" ry="10" /><ellipse cx="48" cy="76" rx="42" ry="15" />
               <g><path d="M48 76C32 56 26 48 26 36a22 22 0 0 1 44 0c0 12-6 20-22 40z" /><circle cx="48" cy="36" r="8" /></g>
             </svg>
-            <p className={s.rotulo}>Cliente Local no Automático</p>
-            <h1 className="h2">Quando alguém pede uma indicação pro ChatGPT, ele indica o seu negócio?</h1>
+            <p className={s.rotulo}>Presença digital para negócios locais · Pronto em 7 dias</p>
+            <h1 className="h2">Se alguém procurar pelo seu serviço no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
-              Hoje o cliente pergunta no Google, no Instagram e nas IAs. Eu organizo sua presença pra ele encontrar você,
-              com a informação certa. A montagem é toda minha e fica pronta em 7 dias.
+              Hoje quem quer comprar pergunta nas buscas e nas IAs e escolhe outro no seu lugar. Eu faço seu negócio ser encontrado por quem já está procurando — pronto em 7 dias.
             </p>
             <div className={s.video}><VagaVideo /></div>
             <dl className={s.ficha}>
