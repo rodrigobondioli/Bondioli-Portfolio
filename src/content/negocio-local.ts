@@ -42,7 +42,7 @@ export const CASO = "Oi, Rodrigo! Vi o caso da Tattoaria e quero a Estrutura de 
 export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local e tenho uma dúvida: "
 
 export const FICHA = [
-  { rotulo: "O que eu faço", valor: "Estratégia, diagnóstico nas buscas e IAs e sua presença toda alinhada." },
+  { rotulo: "O que eu faço", valor: "Diagnóstico 5D, estratégia e sua presença toda alinhada." },
   { rotulo: "O que você faz", valor: "Duas conversas de 1 hora comigo e a aprovação do que vai ao ar." },
   { rotulo: "Depois", valor: "Tudo no ar em 15 dias. Seu único trabalho é responder quem chamar." },
 ]

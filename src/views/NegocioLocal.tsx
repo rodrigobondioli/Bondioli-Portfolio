@@ -146,7 +146,7 @@ export default function NegocioLocal() {
         {/* Os passos */}
         <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
-            <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."} apoio="terceira">
+            <Cabeca id="passos" titulo={"Primeiro\u00a0eu\u00a0entendo. Depois\u00a0eu\u00a0coloco\u00a0no\u00a0ar."} apoio="terceira">
               Antes de mexer em qualquer coisa, eu entendo o negócio. <em>Tudo funcionando em 15 dias.</em>
             </Cabeca>
             <div className={s.passos}>
