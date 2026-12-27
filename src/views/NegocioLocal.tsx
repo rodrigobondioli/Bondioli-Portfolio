@@ -156,7 +156,7 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="publico">
           <div className={s.coluna}>
             <Cabeca id="publico" titulo="Para quem é">
-              Para quem tem um negócio local e um serviço bom, <em>mas ainda é pouco encontrado por quem está por perto.</em>
+              Negócios que já funcionam bem no boca a boca, <em>mas não querem mais depender só da sorte ou do movimento da rua.</em>
             </Cabeca>
             <Cena className={s.publico}>
               {PUBLICO.map((p, n) => (

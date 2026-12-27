@@ -163,8 +163,8 @@ export const ITENS: Entrega[] = [
 
 export const PUBLICO = [
   { desenho: "agenda", titulo: "Atende com hora marcada", texto: "Clínica, estética, salão, barbearia, estúdio de tatuagem." },
-  { desenho: "porta", titulo: "Recebe cliente na porta", texto: "Bar, restaurante, loja de bairro, pet\u00a0shop, padaria." },
-  { desenho: "rota", titulo: "Presta serviço na região", texto: "Oficina, assistência técnica, reforma, manutenção." },
+  { desenho: "porta", titulo: "Recebe cliente na porta", texto: "Bar, restaurante, loja de bairro, pet\u00a0shop, oficina." },
+  { desenho: "rota", titulo: "Presta serviço na região", texto: "Reforma, manutenção, instalação, atendimento em domicílio." },
 ] as const
 
 /* Os dois primeiros são do Rodrigo (27/12). O da Tattoaria é o do case
