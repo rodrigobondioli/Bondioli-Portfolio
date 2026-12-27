@@ -67,6 +67,11 @@ const nextConfig = {
       // a página "Info" (16/10) atende pelos dois nomes; o endereço é /info
       { source: "/about", destination: "/info", statusCode: 301 },
       { source: "/pt/about", destination: "/pt/info", statusCode: 301 },
+      // a página de vendas (26/12) responde também com acento e no plural;
+      // 307, porque o endereço ainda pode mudar
+      { source: "/neg%C3%B3cio-local", destination: "/negocio-local", statusCode: 307 },
+      { source: "/negócio-local", destination: "/negocio-local", statusCode: 307 },
+      { source: "/negocios-locais", destination: "/negocio-local", statusCode: 307 },
     ]
   },
 }

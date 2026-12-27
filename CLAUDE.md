@@ -603,6 +603,23 @@ decidido na revisão da /info (16/10). Não misturar com o americano.
 
 Comentário de código e mensagem de commit seguem em português.
 
+## A página do Cliente Local no Automático (26/12/2026)
+
+`/negocio-local` é página de venda, só em português: o cliente é dono de
+negócio local no Brasil. É a exceção à regra das duas versões. Textos,
+preço, WhatsApp e id do vídeo moram em `src/content/negocio-local.ts`;
+a página em `src/views/NegocioLocal.tsx`; as cenas em
+`src/components/local/`.
+
+- **Enquanto `WHATSAPP` estiver vazio**, os botões abrem um e-mail, a página
+  é noindex e fica fora do sitemap. Preencheu, ela entra no Google sozinha.
+- **Enquanto `VIDEO_ID` estiver vazio**, a vaga mostra a foto com
+  "Vídeo em breve".
+- A copy segue o documento do método: não prometer indicação da IA nem
+  número de clientes, e nunca chamar a operação de agência.
+- As demonstrações são ilustrativas e usam negócio fictício. Não trocar por
+  "depois" com resultado sem um caso real.
+
 ## Onde vai cada arquivo
 
 | o quê | pasta |

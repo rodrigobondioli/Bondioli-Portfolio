@@ -1,0 +1,15 @@
+.fixo {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(16px);
+  visibility: hidden;
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), visibility 0s var(--slow);
+}
+.fixo[data-aberto] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+@media (max-width: 640px) {
+  .fixo { left: var(--gutter); bottom: max(var(--gutter), env(safe-area-inset-bottom)); }
+  .fixo > * { width: 100%; }
+}
