@@ -6,10 +6,9 @@ import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
 import Icone, { Certo, Errado } from "@/components/local/Icone"
 import VagaVideo from "@/components/local/VagaVideo"
-import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
-import ExemploBio from "@/components/local/ExemploBio"
+import Entrega from "@/components/local/Entrega"
 import RodapeLocal from "@/components/local/RodapeLocal"
 import ProjectShowcase from "@/components/ProjectShowcase"
 import StripReveal from "@/components/StripReveal"
@@ -127,16 +126,15 @@ export default function NegocioLocal() {
             <Cabeca id="pacote" titulo="O que você recebe, item por item" />
             <ol className={s.entregas}>
               {ITENS.map((item, n) => (
-                <li key={item.titulo}>
-                  <Cena className={`${s.item} ${item.marca ? `on-accent ${s.destaque}` : ""} ${item.exemplo ? s.comExemplo : ""}`}>
-                    <span className={s.numero} aria-hidden="true">{n + 1}</span>
-                    <div>
-                      <h3>{item.titulo}{item.marca ? <span className={s.marca}>{item.marca}</span> : null}</h3>
-                      <p className={s.chamada}>{item.chamada}</p>
-                      <p className={s.explica}>{item.texto}</p>
-                      <ul className={s.rotulos}>{item.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
+                <li key={item.titulo} style={{ "--n": n } as React.CSSProperties}>
+                  <Cena className={`${s.entrega} ${n === 0 ? "on-accent" : ""}`}>
+                    <div className={s.entregaTexto}>
+                      <span aria-hidden="true">{n + 1}</span>
+                      <h3>{item.titulo}</h3>
+                      <p>{item.chamada}</p>
+                      <ul>{item.itens.map((x) => <li key={x}><Certo />{x}</li>)}</ul>
                     </div>
-                    {item.exemplo ? <ExemploBio /> : null}
+                    <div className={s.entregaCena}><Entrega item={n} /></div>
                   </Cena>
                 </li>
               ))}

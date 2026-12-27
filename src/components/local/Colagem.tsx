@@ -9,7 +9,7 @@ import s from "./Colagem.module.css"
  * 400 × 372 e acompanha a largura do cartão. Entram na ordem de --o, com
  * o gatilho do Cena. Decorativas: quem usa põe aria-hidden.
  */
-const pos = (o: number, x: number, y: number, w: number, h?: number) =>
+export const pos = (o: number, x: number, y: number, w: number, h?: number) =>
   ({ "--o": o, "--x": x, "--y": y, "--w": w, ...(h ? { "--h": h } : {}) }) as React.CSSProperties
 
 function Lista({ itens, feitos = itens.length }: { itens: string[]; feitos?: number }) {
@@ -20,15 +20,15 @@ function Lista({ itens, feitos = itens.length }: { itens: string[]; feitos?: num
   ))
 }
 
-function Seta({ d, ponta, style }: { d: string; ponta: string; style: React.CSSProperties }) {
+export function Seta({ d, ponta, style }: { d: string; ponta: string; style: React.CSSProperties }) {
   return <svg className={s.seta} viewBox="0 0 60 60" fill="none" style={style}><path d={d} pathLength={1} /><path d={ponta} /></svg>
 }
 
-function Recado({ de, children, style }: { de: string; children: ReactNode; style: React.CSSProperties }) {
+export function Recado({ de, children, style }: { de: string; children: ReactNode; style: React.CSSProperties }) {
   return <div className={`${s.peca} ${s.recado}`} style={style}><i>{de[0]}</i><div><b>{de} · agora</b>{children}</div></div>
 }
 
-function Foto({ nome, legenda, style }: { nome: string; legenda?: string; style: React.CSSProperties }) {
+export function Foto({ nome, legenda, style }: { nome: string; legenda?: string; style: React.CSSProperties }) {
   return (
     <figure className={`${s.peca} ${s.foto}`} style={style}>
       <img src={`/images/exemplo-${nome}.webp`} alt="" loading="lazy" decoding="async" />
