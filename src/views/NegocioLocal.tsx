@@ -98,8 +98,8 @@ export default function NegocioLocal() {
                   </ul>
                   <h3>{PILHAS[k].titulo}</h3>
                   <p>{PILHAS[k].legenda}</p>
-                  <ul className={s.lista}>
-                    {PILHAS[k].itens.map((t) => <li key={t}>{k === "pacote" ? <Certo /> : <i aria-hidden="true" />}{t}</li>)}
+                  <ul className={s.pares}>
+                    {PILHAS[k].itens.map((t) => <li key={t}>{t}</li>)}
                   </ul>
                 </div>
               ))}
