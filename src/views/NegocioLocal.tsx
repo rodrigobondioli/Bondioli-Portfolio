@@ -54,10 +54,10 @@ export default function NegocioLocal() {
         {/* Abertura */}
         <section className={`section ${s.abertura}`}>
           <div className={s.coluna}>
-            <p className={s.rotulo}>Presença digital para negócios locais · Pronto em 7 dias</p>
+            <p className={s.rotulo}><span>Presença digital para negócios locais</span> <span>Pronto em 7 dias</span></p>
             <h1 className="h2">Se alguém procurar pelo seu serviço no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
-              Hoje quem quer comprar pergunta nas buscas e nas IAs e escolhe outro no seu lugar. Eu deixo seu negócio fácil de achar por quem já está procurando.
+              Hoje quem quer comprar pergunta nas buscas e nas IAs e escolhe outro no seu lugar. Eu deixo seu negócio fácil de achar, pra essa venda ser sua.
             </p>
             <Botoes>
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
@@ -216,7 +216,7 @@ export default function NegocioLocal() {
               <div>
                 <p className={s.miudo}>Valor fechado</p>
                 <p className={s.valor}>{PRECO}</p>
-                <p>à vista no Pix, ou <b>3x de R$ 1.097</b> no cartão</p>
+                <p>à vista no Pix, ou <b>3x de R$ 1.097</b> no cartão (total de R$ 3.291)</p>
                 <PillButton href={comprar}>Quero essa estrutura</PillButton>
                 {/* sem o número, o botão abre um e-mail: não prometer o WhatsApp */}
                 <p>{WHATSAPP ? "Abre o WhatsApp. " : ""}A gente conversa antes de você pagar.</p>
