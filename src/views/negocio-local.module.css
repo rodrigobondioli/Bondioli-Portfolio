@@ -29,9 +29,9 @@
 .abertura h1 { margin: var(--s2) auto var(--s3); }
 .apoio { max-width: 52rem; margin-inline: auto; color: var(--ink-60); text-wrap: balance; }
 .video { margin-top: var(--s5); }
-.compra { display: flex; flex-direction: column; align-items: center; gap: var(--s2); margin-block: var(--s4) var(--s5); }
-.preco { font-size: var(--t-large); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-.preco small { font-size: var(--t-small); font-weight: 400; letter-spacing: 0; color: var(--ink-60); }
+/* preço e convite só na oferta, depois de a página explicar o serviço
+   (pedido do Rodrigo, 26/12) */
+.abertura .ficha { margin-top: var(--s4); }
 
 .ficha { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid var(--rule); text-align: left; }
 .ficha > div { padding: var(--s3); }

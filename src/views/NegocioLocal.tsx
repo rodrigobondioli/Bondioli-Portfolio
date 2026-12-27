@@ -59,11 +59,6 @@ export default function NegocioLocal() {
               com a informação certa. A montagem é toda minha e fica pronta em 7 dias.
             </p>
             <div className={s.video}><VagaVideo /></div>
-            <div className={s.compra} data-convite="">
-              <p className={s.preco}>{PRECO} <small>no Pix</small></p>
-              <PillButton href={comprar}>Quero o pacote</PillButton>
-              <p className={s.miudo}>Ou 3x de R$ 1.097 no cartão. Sem mensalidade obrigatória. Garantia de entrega em 7 dias.</p>
-            </div>
             <dl className={s.ficha}>
               {FICHA.map((f) => <div key={f.rotulo}><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}
             </dl>

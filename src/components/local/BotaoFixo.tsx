@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import PillButton from "@/components/PillButton"
 import s from "./BotaoFixo.module.css"
 
-/** O convite que acompanha a rolagem. Aparece quando o botão da abertura
- *  sai por cima e some onde já há outro à vista (data-convite). */
+/** O convite que acompanha a rolagem. Aparece só depois que a oferta (o
+ *  primeiro data-convite) sai por cima e some onde já há outro à vista (data-convite). */
 export default function BotaoFixo({ href, children }: { href: string; children: string }) {
   const [aberto, setAberto] = useState(false)
   useEffect(() => {
