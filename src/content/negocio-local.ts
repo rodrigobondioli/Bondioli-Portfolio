@@ -124,7 +124,7 @@ export const ITENS = [
   {
     titulo: "Link da bio que vende",
     chamada: "Pra transformar visita em conversa, no lugar do Linktree.",
-    itens: ["Espaço pra vídeo de apresentação", "Serviços, preços e rotas", "WhatsApp com a mensagem pronta", "Suas melhores avaliações do Google"],
+    itens: ["Vídeo curto opcional", "Serviços, preços e rotas", "WhatsApp com a mensagem pronta", "Suas melhores avaliações do Google"],
   },
   {
     titulo: "Campanha para o bairro",
@@ -159,7 +159,7 @@ export const INCLUSO = [
   "Diagnóstico 5D, com teste e ajustes no Google e nas IAs",
   "Google Meu Negócio, com perfil completo",
   "Instagram, com bio e destaques novos",
-  "Link da bio, com espaço pra vídeo",
+  "Link da bio, com vídeo curto opcional",
   "Campanha para o bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]
@@ -172,7 +172,7 @@ export const EXTRAS = [
 
 export const PERGUNTAS = [
   { p: "Em quanto tempo fica tudo pronto?", r: "Em 15 dias, contados da nossa primeira conversa e dos acessos liberados. Os 7 primeiros são do Diagnóstico 5D, antes de eu mexer em qualquer coisa. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
-  { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Você preenche um formulário de 5 minutos, libera os acessos, tem duas conversas de 1 hora comigo e aprova o que vai ao ar. A montagem é toda minha. Depois, seu trabalho é responder quem chamar." },
+  { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Você preenche um formulário de uns 20 minutos, libera os acessos, tem duas conversas de 1 hora comigo e aprova o que vai ao ar. A montagem é toda minha. Depois, seu trabalho é responder quem chamar." },
   { p: "Como funciona o Diagnóstico 5D?", r: "Olho as cinco dimensões do seu negócio: audiência, produto, distribuição, vendas e margem. Cada uma ganha uma nota de 1 a 5, e você recebe a ordem do que resolver. O teste nas IAs faz parte: pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece e quem é indicado. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "Isso é SEO ou GEO?", r: "É a base dos dois. SEO é organizar seu negócio pra ser encontrado no Google. GEO é o mesmo cuidado pras respostas das IAs, como ChatGPT e Gemini. Aqui eu arrumo as informações que os dois leem. A posição, quem decide são eles." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está incluso o anúncio montado, com até 3 criativos feitos com o seu material." },
