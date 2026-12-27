@@ -163,7 +163,8 @@
 
 /* --- Pra quem é: só texto, fio e respiro (os desenhos saíram em 27/12) --- */
 .publico > div { transition: opacity 600ms var(--ease) calc(var(--i) * 110ms), transform 800ms var(--ease) calc(var(--i) * 110ms); }
-.publico h3 { margin-bottom: var(--s2); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.publico h3 { display: flex; align-items: center; gap: 10px; margin-bottom: var(--s2); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.publico h3 svg { flex: none; width: 20px; height: 20px; margin-left: -3px; color: var(--lit); }
 .publico p { max-width: 300px; color: var(--ink-60); line-height: 1.4; }
 [data-cena="espera"].publico > div { opacity: 0; transform: translateY(24px); transition: none; }
 /* as peças do pacote por trás de cada coluna, na mesma altura */
