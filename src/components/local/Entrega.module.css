@@ -1,0 +1,160 @@
+/* O quadro é o da Colagem (mesmas peças), em 600 × 430. Aqui o movimento é
+   seco: sem o repique dos passos, cada peça no atraso --d. */
+.moldura { height: 100%; }
+.quadro.quadro { --u: calc(100cqw / 600); height: 100%; margin-left: calc(34 * var(--u)); font-size: max(12px, calc(13 * var(--u))); }
+.quadro.quadro > * { --quando: var(--d, 0ms); transition: opacity 220ms linear var(--quando), transform 460ms var(--ease) var(--quando); }
+.quadro img { display: block; object-fit: cover; }
+.quadro svg { display: block; width: 1.1em; height: 1.1em; }
+[data-cena="espera"] .quadro.quadro > * { transform: translateY(calc(14 * var(--u))); }
+/* a base chega pronta com o cartão */
+[data-cena] .quadro.quadro > .base { opacity: 1; transform: none; }
+
+.entra { transition: opacity 220ms linear var(--d), transform 420ms var(--ease) var(--d); }
+[data-cena="espera"] .entra { opacity: 0; transform: translateY(6px); }
+.palavra { white-space: nowrap; }
+.letra, .some { position: relative; transition: opacity 40ms linear var(--d); }
+.some { opacity: 0; }
+[data-cena="espera"] .letra { opacity: 0; }
+[data-cena="espera"] .some { opacity: 1; }
+.letra::after { content: ""; position: absolute; top: 0.05em; right: -3px; width: 1.5px; height: 1.1em; background: currentColor; opacity: 0; }
+[data-cena="visto"] .letra::after { animation: cursor var(--p) steps(1) var(--d); }
+@keyframes cursor { 0%, 99% { opacity: 1; } }
+
+.toque { position: relative; }
+.toque::after { content: ""; position: absolute; top: 50%; left: 50%; width: calc(28 * var(--u)); aspect-ratio: 1; margin: calc(-14 * var(--u)); border-radius: 50%; background: #8a8a84; opacity: 0; }
+[data-cena="visto"] .toque { animation: aperta 380ms var(--ease) calc(var(--d) + 160ms); }
+[data-cena="visto"] .toque::after { animation: dedo 560ms var(--ease) var(--d); }
+@keyframes aperta { 35% { transform: scale(0.94); filter: brightness(0.88); } }
+@keyframes dedo { 0% { opacity: 0; transform: scale(1.6); } 40%, 60% { opacity: 0.45; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+
+/* a etiqueta: o tique se desenha depois que ela pousa */
+.selo.selo { display: flex; align-items: center; gap: calc(6 * var(--u)); white-space: nowrap; }
+.linha { display: flex; gap: calc(12 * var(--u)); padding-block: calc(9 * var(--u)); border-top: 1px solid #deded8; }
+
+/* 1. a pergunta é digitada e enviada, a IA pensa e responde, entra o diagnóstico */
+.conversaIa.conversaIa { display: flex; flex-direction: column; min-height: calc(330 * var(--u)); }
+.fala { align-self: flex-start; max-width: calc(204 * var(--u)); margin-top: calc(14 * var(--u)); padding: calc(10 * var(--u)) calc(14 * var(--u)); border-radius: calc(14 * var(--u)); background: #dcdcd6; }
+[data-cena="espera"] .fala { transform: translateY(calc(60 * var(--u))); }
+.resposta { position: relative; display: block; margin-top: calc(34 * var(--u)); }
+.resposta > .entra { display: block; }
+.resposta > .linha { display: flex; }
+.resposta > .linha:nth-of-type(3) { margin-top: calc(10 * var(--u)); }
+.pensando { position: absolute; top: calc(6 * var(--u)); left: 0; display: flex; gap: 5px; opacity: 0; }
+.pensando i { width: 6px; height: 6px; border-radius: 50%; background: #8a8a84; }
+[data-cena="visto"] .pensando { animation: pensa 480ms linear 1230ms; }
+[data-cena="visto"] .pensando i { animation: ponto 240ms linear 1230ms 2; }
+.pensando i:nth-child(2) { animation-delay: 1310ms !important; }
+.pensando i:nth-child(3) { animation-delay: 1390ms !important; }
+@keyframes pensa { 12%, 88% { opacity: 1; } }
+@keyframes ponto { 50% { opacity: 0.25; } }
+.campo { position: relative; display: block; margin-top: auto; padding: calc(11 * var(--u)) calc(16 * var(--u)); border-radius: 99px; background: #e2e2dc; white-space: nowrap; }
+.digitada { position: absolute; opacity: 0; transition: opacity 80ms linear 1020ms; }
+[data-cena="espera"] .digitada { opacity: 1; }
+.dica { color: #5c5c57; transition: opacity 200ms linear 1150ms; }
+[data-cena="espera"] .dica { opacity: 0; }
+.enviar { position: absolute; top: 50%; right: calc(6 * var(--u)); display: grid; place-items: center; width: calc(28 * var(--u)); height: calc(28 * var(--u)); margin-top: calc(-14 * var(--u)); border-radius: 50%; background: #141413; color: #f4f4f0; }
+.par { display: flex; justify-content: space-between; gap: 8px; margin-top: calc(6 * var(--u)); padding-top: calc(6 * var(--u)); border-top: 1px solid rgb(16 16 16 / 0.15); white-space: nowrap; }
+
+/* 2. a foto sobe, os campos se preenchem, a barra fecha e alguém pede a rota */
+.tela.tela { padding: 0; overflow: hidden; }
+.tela > div:not(.sobe) { padding: calc(14 * var(--u)) calc(16 * var(--u)); }
+.capa { display: block; background: #deded8; }
+.capa img { width: 100%; height: calc(136 * var(--u)); transition: clip-path 620ms var(--ease) 200ms, transform 900ms var(--ease) 200ms; clip-path: inset(0); }
+[data-cena="espera"] .capa img { clip-path: inset(100% 0 0); }
+.completo { display: block; height: 3px; background: #deded8; }
+.completo i { display: block; height: 100%; background: #141413; transform-origin: left; }
+[data-cena="espera"] .completo i { transform: scaleX(0.2); }
+[data-cena="visto"] .completo i { animation: completa 1500ms var(--ease) 200ms backwards; }
+@keyframes completa { 0% { transform: scaleX(0.2); } 28%, 42% { transform: scaleX(0.5); } 58%, 70% { transform: scaleX(0.75); } }
+.botoes { display: flex; gap: calc(8 * var(--u)); margin-block: calc(12 * var(--u)); }
+.botoes > *, .destaques > * { padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: 99px; background: #e2e2dc; font-style: normal; }
+.botoes > :first-child { background: #141413; color: #f4f4f0; }
+/* o cinza é o campo vazio; o texto entra por cima dele */
+.preenche { position: relative; }
+.preenche::after { content: ""; position: absolute; inset: 0.1em 0; border-radius: 4px; background: #e2e2dc; transform: scaleX(0); transform-origin: right; transition: transform 420ms var(--ease) var(--d); }
+[data-cena="espera"] .preenche::after { transform: none; }
+
+/* 3. a bio se apaga e se reescreve; os três melhores posts trocam de lugar com os de cima */
+.avatar { flex: none; width: calc(56 * var(--u)); aspect-ratio: 1; border-radius: 50%; }
+.topo { display: flex; align-items: center; gap: calc(12 * var(--u)); line-height: 1.35; }
+.perfil.perfil { display: flex; flex-direction: column; gap: calc(14 * var(--u)); padding-bottom: 0; overflow: hidden; }
+.bio { position: relative; display: block; }
+.antiga { position: absolute; inset: 0 auto auto 0; }
+.destaques { display: flex; gap: calc(6 * var(--u)); white-space: nowrap; }
+.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-inline: calc(-16 * var(--u)); overflow: hidden; }
+.fotos > span { position: relative; transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1) var(--d); }
+.fotos img { width: 100%; aspect-ratio: 1 / 0.94; }
+.fixado { z-index: 1; }
+.fixado i { position: absolute; top: calc(6 * var(--u)); left: calc(6 * var(--u)); padding: 2px 7px; border-radius: 99px; background: #141413; color: #f4f4f0; font-size: 12px; font-style: normal; transition: opacity 180ms linear calc(var(--d) + 560ms), transform 320ms var(--ease) calc(var(--d) + 560ms); }
+[data-cena="espera"] .fixado { transform: translateY(calc(100% + 3px)); }
+[data-cena="espera"] .fixado i { opacity: 0; transform: scale(0.8); }
+[data-cena="espera"] .comum { transform: translateY(calc(-100% - 3px)); }
+
+/* 4. a página abre no vídeo: ele toca, a legenda corre, a pessoa toca no serviço e no horário, e o WhatsApp vem com a mensagem pronta */
+.celular.celular { height: auto; padding: 0; overflow: hidden; border: calc(6 * var(--u)) solid #3d3d39; border-radius: calc(32 * var(--u)); }
+.video { position: relative; display: block; overflow: hidden; background: #2a2723; color: #fff; }
+.video > img { width: 100%; height: calc(150 * var(--u)); object-position: 50% 8%; transition: transform 3200ms linear 550ms; transform: scale(1.06); }
+[data-cena="espera"] .video > img { transform: none; }
+.video::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(16 14 12 / 0.75)); }
+.tocar { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 180ms linear 640ms; }
+[data-cena="espera"] .tocar { opacity: 1; }
+.tocar .toque { display: grid; place-items: center; width: calc(46 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: #f4f4f0; color: #141413; }
+.tocar svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.legenda { position: absolute; z-index: 1; inset: auto calc(12 * var(--u)) calc(16 * var(--u)); display: grid; align-items: end; font-weight: 500; line-height: 1.25; text-align: center; text-wrap: balance; }
+.legenda > * { grid-area: 1 / 1; }
+.sai { opacity: 0; transition: opacity 100ms linear var(--d); }
+.sai > .entra { display: block; }
+[data-cena="espera"] .sai { opacity: 1; }
+.tempo { position: absolute; z-index: 1; inset: auto 0 0; height: 3px; background: rgb(255 255 255 / 0.3); }
+.tempo i { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(0.6); transform-origin: left; transition: transform 3000ms linear 640ms; }
+[data-cena="espera"] .tempo i { transform: scaleX(0); }
+.pagina { display: block; padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)); white-space: nowrap; }
+.pagina > span, .servicos > span { display: block; }
+.servicos { margin-top: calc(9 * var(--u)); }
+.servicos > .linha { display: flex; justify-content: space-between; margin-inline: calc(-14 * var(--u)); padding: calc(7 * var(--u)) calc(14 * var(--u)); }
+.servicos > .linha b { font-weight: 400; }
+/* escolhido: a cor fica depois do toque */
+.escolhe { background: var(--accent); transition: background-color 200ms linear calc(var(--d) + 200ms); }
+[data-cena="espera"] .servicos .escolhe { background: transparent; }
+.servicos > .horarios { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 380ms var(--ease) 2100ms; }
+.horarios > span { display: flex; gap: calc(6 * var(--u)); min-height: 0; overflow: hidden; }
+[data-cena="espera"] .servicos > .horarios { grid-template-rows: 0fr; }
+.horarios > span > * { flex: 1; margin-block: calc(8 * var(--u)); padding: calc(5 * var(--u)) 0; border-radius: 99px; box-shadow: inset 0 0 0 1px #cfcfc8; font-style: normal; text-align: center; }
+.pagina > .acoes { display: flex; gap: calc(6 * var(--u)); margin-top: calc(4 * var(--u)); }
+.acoes > * { flex: 1; padding: calc(8 * var(--u)) 0; border-radius: 99px; background: #e2e2dc; font-style: normal; font-weight: 500; text-align: center; }
+.acoes > :first-child { background: #141413; color: #f4f4f0; }
+.rascunho { position: relative; display: block; margin-top: calc(8 * var(--u)); padding: calc(9 * var(--u)) calc(36 * var(--u)) calc(9 * var(--u)) calc(12 * var(--u)); border-radius: calc(12 * var(--u)); background: #dcdcd6; }
+.rascunho .enviar { top: auto; bottom: calc(6 * var(--u)); }
+
+/* 5. o anúncio sobe no feed, o botão é tocado e o cliente chama */
+.anuncio .topo { padding: calc(10 * var(--u)) calc(14 * var(--u)); }
+.anuncio .avatar { width: calc(34 * var(--u)); }
+.sobe { position: relative; background: #f4f4f0; transition: transform 800ms var(--ease) 200ms; }
+[data-cena="espera"] .sobe { transform: translateY(100%); }
+.sobe > img { width: 100%; height: calc(236 * var(--u)); }
+.chamar { display: block; padding: calc(14 * var(--u)) calc(16 * var(--u)); background: #141413; color: #f4f4f0; font-weight: 500; }
+/* de borda a borda, encolher mostraria o fundo: só a cor responde */
+[data-cena="visto"] .chamar { animation-name: acende; }
+@keyframes acende { 35% { background: #3d3d39; } }
+.vazio { position: absolute; inset: 0; display: flex; flex-direction: column; gap: calc(12 * var(--u)); padding: calc(14 * var(--u)); }
+.vazio i { height: calc(26 * var(--u)); border-radius: 8px; background: #deded8; }
+.vazio i:first-child { width: 55%; }
+.vazio i:nth-child(2) { flex: 1; }
+
+/* no celular, só o miolo do quadro e fotos mais baixas: a ação inteira cabe */
+@media (max-width: 640px) {
+  .quadro.quadro { --u: calc(100cqw / 440); width: calc(520 * var(--u)); margin-left: calc(-42 * var(--u)); }
+  .capa img { height: calc(84 * var(--u)); }
+  .sobe > img { height: calc(164 * var(--u)); }
+  .perfil + * { --y: 108 !important; }
+  .botoes { margin-block: calc(9 * var(--u)); }
+  .linha { padding-block: calc(7 * var(--u)); }
+  .conversaIa.conversaIa { min-height: calc(296 * var(--u)); }
+  .conversaIa + * { --x: 258 !important; --w: 214 !important; }
+  .fala { max-width: calc(176 * var(--u)); margin-top: calc(8 * var(--u)); }
+  .resposta { margin-top: calc(20 * var(--u)); }
+  .conversa > :nth-child(2) { --y: 72 !important; }
+  .conversa > :last-child { --y: 236 !important; }
+}
+/* sem movimento, o vídeo aparece parado, com o botão de tocar */
+@media (prefers-reduced-motion: reduce) { .tocar.tocar { opacity: 1; } .video > img { transform: none; } }

@@ -9,7 +9,6 @@
  * clientes. Mudou a oferta lá, muda aqui. Site, página e hospedagem não
  * fazem parte do pacote: site é projeto à parte (Rodrigo, 27/12).
  */
-import type { NomeRisco } from "@/components/local/Risco"
 
 /** O WhatsApp que recebe os botões: só dígitos, com 55 e DDD.
  *  Vazio, os botões abrem um e-mail e a página fica fora do Google. */
@@ -74,10 +73,10 @@ export const PILHAS = {
     titulo: "Estrutura de Presença Local",
     legenda: "Cinco peças pensadas pra funcionar juntas",
     // de cima pra baixo: a base é o diagnóstico, o anúncio vem por último
-    blocos: ["Anúncio no bairro", "WhatsApp", "Instagram", "Google", "Diagnóstico nas IAs"],
+    blocos: ["Campanha para o bairro", "Link da bio que vende", "Vitrine no Instagram", "Google Meu Negócio otimizado", "Diagnóstico nas IAs"],
     itens: [
       "Você paga uma vez",
-      "Google, Instagram, WhatsApp e anúncio juntos",
+      "Google, Instagram, link da bio e anúncio juntos",
       "Fala direto comigo",
       "Um resumo simples do que foi feito",
     ],
@@ -102,61 +101,35 @@ export const PASSOS = [
   },
 ]
 
-type Entrega = { titulo: string; chamada: string; itens: { icone: NomeRisco; texto: string }[] }
-
-/* Nome, uma linha e quatro rótulos curtos: a clareza da página do Estêvão,
-   pedido do Rodrigo (27/12). Os limites ("até 10", "até 3") são do escopo. */
-export const DESTAQUE: Entrega = {
-  titulo: "Diagnóstico nas IAs",
-  chamada: "O que a IA responde quando o cliente pede indicação.",
-  itens: [
-    { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
-    { icone: "lupa", texto: "Teste na busca do Google" },
-    { icone: "alvo", texto: "Quem aparece no seu lugar" },
-    { icone: "ajuste", texto: "Ajuste das informações (GEO)" },
-  ],
-}
-
-export const ITENS: Entrega[] = [
+/* Os cinco cartões que empilham: nome, uma frase "Pra…" e quatro entregas.
+   A cena de cada um é a de mesmo índice em components/local/Entrega. Os
+   limites ("até 10", "até 3") são do escopo. O link da bio não é site: não
+   chamar de página própria nem falar em hospedagem. */
+export const ITENS = [
   {
-    titulo: "Google",
-    chamada: "Pra quem pesquisa encontrar tudo certo.",
-    itens: [
-      { icone: "perfil", texto: "Perfil completo, com SEO local" },
-      { icone: "horario", texto: "Fotos, horário e rotas" },
-      { icone: "estrela", texto: "Até 10 avaliações respondidas" },
-      { icone: "qr", texto: "QR code pra pedir avaliação" },
-    ],
+    titulo: "Diagnóstico nas IAs",
+    chamada: "Pra você saber quem a IA indica quando o cliente pergunta.",
+    itens: ["Teste no ChatGPT e no Gemini", "Teste na busca do Google", "Quem aparece no seu lugar", "Ajuste das informações (GEO)"],
   },
   {
-    titulo: "Instagram",
-    chamada: "Pra quem entra entender em 10 segundos.",
-    itens: [
-      { icone: "lapis", texto: "Bio reescrita" },
-      { icone: "grade", texto: "Destaques organizados" },
-      { icone: "alfinete", texto: "Até 3 posts fixados no topo" },
-      { icone: "elo", texto: "Link direto pro WhatsApp" },
-    ],
+    titulo: "Google Meu Negócio otimizado",
+    chamada: "Pra quem pesquisa achar você com tudo certo.",
+    itens: ["Perfil completo, com SEO local", "Fotos, horário e rotas", "Até 10 avaliações respondidas", "QR code pra pedir avaliação"],
   },
   {
-    titulo: "WhatsApp",
-    chamada: "Pra ninguém encontrar silêncio.",
-    itens: [
-      { icone: "perfil", texto: "Perfil comercial completo" },
-      { icone: "horario", texto: "Saudação e mensagem de ausência" },
-      { icone: "ia", texto: "IA do WhatsApp, quando disponível" },
-      { icone: "certo", texto: "Testado antes de o anúncio rodar" },
-    ],
+    titulo: "Vitrine no Instagram",
+    chamada: "Pra quem entra entender tudo em 10 segundos.",
+    itens: ["Bio reescrita", "Destaques organizados", "Até 3 posts fixados no topo", "Link da bio apontando pro item 4"],
   },
   {
-    titulo: "Anúncio no bairro",
-    chamada: "Pra quem está perto te conhecer.",
-    itens: [
-      { icone: "megafone", texto: "No Instagram e no Facebook" },
-      { icone: "conversa", texto: "Foco em conversa, não curtida" },
-      { icone: "local", texto: "Só seu bairro e arredores" },
-      { icone: "imagem", texto: "Até 3 criativos com seu material" },
-    ],
+    titulo: "Link da bio que vende",
+    chamada: "Pra transformar visita em conversa, no lugar do Linktree.",
+    itens: ["Espaço pra vídeo de apresentação", "Serviços, preços e rotas", "WhatsApp com a mensagem pronta", "Suas melhores avaliações do Google"],
+  },
+  {
+    titulo: "Campanha para o bairro",
+    chamada: "Pra quem está perto te conhecer e chamar.",
+    itens: ["No Instagram e no Facebook", "Foco em conversa, não curtida", "Só seu bairro e arredores", "Até 3 criativos com seu material"],
   },
 ]
 
@@ -184,10 +157,10 @@ export const FOTOS_ROUPA = [
 
 export const INCLUSO = [
   "Diagnóstico nas IAs (ChatGPT, Gemini e Google), com ajustes",
-  "Google, com perfil completo",
+  "Google Meu Negócio, com perfil completo",
   "Instagram, com bio e destaques novos",
-  "WhatsApp, configurado e testado",
-  "Anúncio no bairro, na sua conta",
+  "Link da bio, com espaço pra vídeo",
+  "Campanha para o bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]
 

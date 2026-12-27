@@ -6,16 +6,16 @@ import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
 import Icone, { Certo, Errado } from "@/components/local/Icone"
 import VagaVideo from "@/components/local/VagaVideo"
-import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
+import Entrega from "@/components/local/Entrega"
 import RodapeLocal from "@/components/local/RodapeLocal"
 import ProjectShowcase from "@/components/ProjectShowcase"
 import StripReveal from "@/components/StripReveal"
 import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { SHOWCASE } from "@/content/showcase"
 import {
-  CAMINHO, CONHECER, contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
+  CAMINHO, CONHECER, contato, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
   FOTOS_ROUPA, ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
@@ -124,20 +124,21 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="pacote">
           <div className={s.coluna}>
             <Cabeca id="pacote" titulo="O que você recebe, item por item" />
-            <Cena className={`on-accent ${s.destaque}`}>
-              <h3>{DESTAQUE.titulo}</h3>
-              <p>{DESTAQUE.chamada}</p>
-              <ul className={s.rotulos}>{DESTAQUE.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
-            </Cena>
-            {ITENS.map((item) => (
-              <Cena key={item.titulo} className={s.item}>
-                <div>
-                  <h3>{item.titulo}</h3>
-                  <p>{item.chamada}</p>
-                </div>
-                <ul className={s.rotulos}>{item.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
-              </Cena>
-            ))}
+            <ol className={s.entregas}>
+              {ITENS.map((item, n) => (
+                <li key={item.titulo} style={{ "--n": n } as React.CSSProperties}>
+                  <Cena quando={0.95} className={s.entrega}>
+                    <div className={s.entregaTexto}>
+                      <span aria-hidden="true">{n + 1}</span>
+                      <h3>{item.titulo}</h3>
+                      <p>{item.chamada}</p>
+                      <ul>{item.itens.map((x) => <li key={x}><Certo />{x}</li>)}</ul>
+                    </div>
+                    <div className={s.entregaCena}><Entrega item={n} /></div>
+                  </Cena>
+                </li>
+              ))}
+            </ol>
             <Botoes><PillButton href={contato(ITENS_VISTOS)}>Quero essa estrutura</PillButton></Botoes>
           </div>
         </section>
