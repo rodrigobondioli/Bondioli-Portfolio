@@ -16,6 +16,11 @@
 .cabeca h2, .fecho h2, .bio h2 { margin: 0; text-transform: none; text-wrap: balance; scroll-margin-top: var(--s6); }
 .cabeca p { padding-top: 6px; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .cabeca em { font-style: normal; color: var(--ink); }
+/* três colunas embaixo: o apoio começa na borda da terceira, na base da
+   primeira linha do título (27/12, pedido do Rodrigo) */
+.terceira { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: first baseline; }
+.terceira h2 { grid-column: span 2; max-width: 628px; }
+.terceira p { padding-top: 0; }
 /* o apoio numa linha só, na base do título, terminando na borda da última
    coluna (27/12, pedido do Rodrigo) */
 .linha { grid-template-columns: auto 1fr; align-items: baseline; }
@@ -25,7 +30,7 @@
 .botoes { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
 .botoes .contorno { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-25); }
 @media (hover: hover) {
-  .botoes .contorno:hover { background: transparent; color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); }
+  .botoes .contorno:hover { background: var(--ink-10); box-shadow: inset 0 0 0 1px var(--ink-60); }
 }
 
 /* --- Abertura --- */
@@ -38,7 +43,8 @@
    Rodrigo). 1640 é a largura em que a linha maior cabe sem encostar no título */
 @media (min-width: 1640px) {
   .abertura .coluna { padding-top: calc(var(--gutter) + 32px + var(--s5)); }
-  .rotulo { position: fixed; top: calc(var(--gutter) + 32px + var(--s5)); left: var(--gutter); z-index: 100; margin: 0; }
+  .rotulo { position: fixed; top: calc(var(--gutter) + 32px + var(--s5) + 7px); left: var(--gutter); z-index: 100; margin: 0; }
+  /* os 7px põem o topo das letras na linha do topo das maiúsculas do título */
   .rotulo b { display: block; }
   html:has(.rotulo) :global([data-topo]) { position: fixed; pointer-events: none; }
 }
@@ -107,11 +113,13 @@
 .lista svg { flex: none; margin-top: 3px; color: var(--lit); }
 .lista li > i { flex: none; width: 10px; height: 1.5px; margin: 11px 3px 0; background: var(--ink-25); }
 :global(.on-accent) .lista svg { color: #101010; }
-/* as linhas da comparação: sem tique nem traço,
+/* as linhas da comparação: o tique ou o x na borda da coluna,
    com o fio na mesma altura dos dois lados pra cada par ler junto. O fio
    tracejado repete a pilha solta */
-.pares li { padding-block: 12px; border-top: 1px solid var(--rule); line-height: 1.4; }
+.pares li { display: flex; align-items: flex-start; gap: 12px; padding-block: 12px; border-top: 1px solid var(--rule); line-height: 1.4; }
+.pares svg { flex: none; margin: 3px 0 0 -3px; color: var(--lit); }
 .comum .pares li { border-top-style: dashed; color: var(--ink-60); }
+.comum .pares svg { color: inherit; }
 
 /* --- Os passos: cartões com colagem (components/local/Colagem) --- */
 .passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
@@ -224,6 +232,7 @@
   .cabeca, .publico { grid-template-columns: 1fr; }
   .cabeca { margin-bottom: var(--s4); }
   .cabeca p { padding-top: 0; }
+  .terceira h2 { grid-column: auto; max-width: none; }
   .publico p { max-width: none; }
   .item, .oferta, .garantia { grid-template-columns: 1fr; }
   .garantia { gap: 0; }

@@ -4,7 +4,7 @@ import SmoothScroll from "@/components/SmoothScroll"
 import PillButton from "@/components/PillButton"
 import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
-import Icone, { Certo } from "@/components/local/Icone"
+import Icone, { Certo, Errado } from "@/components/local/Icone"
 import VagaVideo from "@/components/local/VagaVideo"
 import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
@@ -29,18 +29,19 @@ import s from "./negocio-local.module.css"
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties
 
 /** Título à esquerda e apoio à direita, como as linhas de projeto da /work. */
-function Cabeca({ id, titulo, linha, children }: { id: string; titulo: string; linha?: boolean; children?: React.ReactNode }) {
+function Cabeca({ id, titulo, apoio, children }: { id: string; titulo: string; apoio?: "linha" | "terceira"; children?: React.ReactNode }) {
   return (
-    <header className={linha ? `${s.cabeca} ${s.linha}` : s.cabeca}>
+    <header className={apoio ? `${s.cabeca} ${s[apoio]}` : s.cabeca}>
       <h2 id={id} className="h3">{titulo}</h2>
       {children ? <p>{children}</p> : null}
     </header>
   )
 }
 
-/** Uma linha de ação. O data-convite avisa o BotaoFixo pra sair da frente. */
-function Botoes({ children }: { children: React.ReactNode }) {
-  return <div className={s.botoes} data-convite="">{children}</div>
+/** Uma linha de ação. Os ids "convite-topo" e "convite-fim" são o começo e o
+ *  fim do trecho do BotaoFixo. */
+function Botoes({ id, children }: { id?: string; children: React.ReactNode }) {
+  return <div id={id} className={s.botoes}>{children}</div>
 }
 
 export default function NegocioLocal() {
@@ -59,7 +60,7 @@ export default function NegocioLocal() {
             <p className={s.apoio}>
               Hoje quem quer comprar pergunta nas buscas e nas IAs e escolhe outro no seu lugar. Eu deixo seu negócio fácil de achar, pra essa venda ser sua.
             </p>
-            <Botoes>
+            <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
               <PillButton href="#passos" className={s.contorno}>Ver como funciona</PillButton>
             </Botoes>
@@ -73,7 +74,7 @@ export default function NegocioLocal() {
         {/* Os desafios */}
         <section className="section" aria-labelledby="desafios">
           <div className={s.coluna}>
-            <Cabeca id="desafios" titulo="Seu serviço é bom. O cliente é que não te encontra.">
+            <Cabeca id="desafios" titulo="Seu serviço é bom. O cliente é que não te encontra." apoio="terceira">
               Isso não se resolve postando mais. <em>Se resolve com a informação certa onde o cliente já está procurando.</em>
             </Cabeca>
             <Cena className={s.dores}>
@@ -105,7 +106,7 @@ export default function NegocioLocal() {
                   <h3>{PILHAS[k].titulo}</h3>
                   <p>{PILHAS[k].legenda}</p>
                   <ul className={s.pares}>
-                    {PILHAS[k].itens.map((t) => <li key={t}>{t}</li>)}
+                    {PILHAS[k].itens.map((t) => <li key={t}>{k === "pacote" ? <Certo /> : <Errado />}{t}</li>)}
                   </ul>
                 </div>
               ))}
@@ -116,7 +117,7 @@ export default function NegocioLocal() {
         {/* Os passos */}
         <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
-            <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
+            <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."} apoio="terceira">
               Confirmação em minutos, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
             <div className={s.passos}>
@@ -176,7 +177,7 @@ export default function NegocioLocal() {
         {/* Pra quem é */}
         <section className="section" aria-labelledby="publico">
           <div className={s.coluna}>
-            <Cabeca id="publico" titulo="Para quem é" linha>
+            <Cabeca id="publico" titulo="Para quem é" apoio="linha">
               Negócios que já funcionam bem no boca a boca, <em>mas não querem mais depender só da sorte ou do movimento da rua.</em>
             </Cabeca>
             <Cena className={s.publico}>
@@ -223,7 +224,7 @@ export default function NegocioLocal() {
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
             <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em 7\u00a0dias. Um\u00a0preço\u00a0só."} />
-            <Cena className={`on-accent ${s.oferta}`} data-convite="">
+            <Cena className={`on-accent ${s.oferta}`}>
               <div>
                 <h3>O que está incluso</h3>
                 <ul className={s.lista}>{INCLUSO.map((t, n) => <li key={t} style={i(n)}><Certo />{t}</li>)}</ul>
@@ -269,7 +270,7 @@ export default function NegocioLocal() {
         </section>
 
         {/* Fecho */}
-        <section className={`section ${s.fecho}`} aria-labelledby="fecho">
+        <section id="convite-fim" className={`section ${s.fecho}`} aria-labelledby="fecho">
           <div className={s.coluna}>
             <h2 id="fecho" className="h3">Seu concorrente já aparece. Falta você.</h2>
             <Botoes>
