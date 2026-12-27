@@ -182,7 +182,7 @@ export default function NegocioLocal() {
               </div>
               <div className={s.bio}>
                 <h2 id="quem" className="h2">Quem faz sou eu.</h2>
-                <p className={s.grande}>Você não compra curso, nem contrata agência. Recebe a solução pronta e sabe quem responde por ela.</p>
+                <p className={s.grande}>Você recebe a solução pronta e sabe quem responde por ela.</p>
                 <p>
                   Sou Rodrigo Bondioli, diretor criativo, com mais de 20 anos de marcas e campanhas que vendem. Fui head de design da
                   Americanas.com, do Shoptime e da Netshoes. Também criei o canal Fala Bondioli, sobre IA aplicada a negócios. Quem fala com você sou eu.
