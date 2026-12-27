@@ -24,9 +24,10 @@
 .pino g circle { fill: var(--bg); }
 @keyframes cai { from { transform: translateY(-64px) scale(0.8); opacity: 0; } }
 @keyframes onda { 0% { opacity: 0; transform: scale(0.7); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.1); } }
-.rotulo { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.3; color: var(--ink-60); }
-.abertura h1 { max-width: 15em; margin: var(--s2) auto var(--s3); }
-.apoio { max-width: 38rem; margin-inline: auto; color: var(--ink-60); text-wrap: balance; }
+.rotulo { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.3; color: var(--lit); }
+/* título e apoio em duas linhas cada no computador (pedido do Rodrigo, 26/12) */
+.abertura h1 { margin: var(--s2) auto var(--s3); }
+.apoio { max-width: 52rem; margin-inline: auto; color: var(--ink-60); text-wrap: balance; }
 .video { margin-top: var(--s5); }
 .compra { display: flex; flex-direction: column; align-items: center; gap: var(--s2); margin-block: var(--s4) var(--s5); }
 .preco { font-size: var(--t-large); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
