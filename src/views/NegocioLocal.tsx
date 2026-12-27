@@ -6,12 +6,13 @@ import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
 import Icone, { Certo } from "@/components/local/Icone"
 import VagaVideo from "@/components/local/VagaVideo"
+import Desenho from "@/components/local/Desenho"
 import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import {
-  contato, DESTAQUE, DORES, DUVIDA, E_PRA_VOCE, EXTRAS, FICHA, INCLUSO, ITENS,
-  NAO_E_PRA_VOCE, PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
+  contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FICHA, INCLUSO, ITENS,
+  PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
 
@@ -85,8 +86,8 @@ export default function NegocioLocal() {
         {/* A comparação */}
         <section className="section" aria-labelledby="diferenca">
           <div className={s.coluna}>
-            <Cabeca id="diferenca" larga titulo={"Não\u00a0é\u00a0agência. Não\u00a0é\u00a0curso. É\u00a0estrutura\u00a0pronta."}>
-              Curso te deixa sozinho com a aula. Agência te prende em mensalidade sem fim. <em>Aqui você tem uma entrega fechada, com começo, meio, fim — e alguém de verdade respondendo por ela.</em>
+            <Cabeca id="diferenca" larga titulo={"Não\u00a0é mais uma agência de\u00a0marketing. É\u00a0estrutura\u00a0pronta."}>
+              Agência genérica atende todo mundo do mesmo jeito. <em>Eu sou especialista em negócio local: entrega fechada, com começo, meio, fim e alguém de verdade respondendo por ela.</em>
             </Cabeca>
             <Cena className={s.pilhas}>
               {(["comum", "pacote"] as const).map((k) => (
@@ -154,20 +155,20 @@ export default function NegocioLocal() {
         {/* Pra quem é */}
         <section className="section" aria-labelledby="publico">
           <div className={s.coluna}>
-            <Cabeca id="publico" titulo="Feito pro dono. Não pra aluno." />
+            <Cabeca id="publico" titulo="Para quem é">
+              Para quem tem um negócio local e um serviço bom, <em>mas ainda é pouco encontrado por quem está por perto.</em>
+            </Cabeca>
             <Cena className={s.publico}>
               {PUBLICO.map((p, n) => (
-                <div key={p.titulo} className={s.dor} data-anima="" style={i(n)}>
-                  <Icone nome={p.icone} tamanho={48} />
-                  <h3>{p.titulo}</h3>
-                  <p>{p.texto}</p>
+                <div key={p.titulo} style={i(n)}>
+                  <Desenho nome={p.desenho} />
+                  <div>
+                    <h3>{p.titulo}</h3>
+                    <p>{p.texto}</p>
+                  </div>
                 </div>
               ))}
             </Cena>
-            <div className={s.simnao}>
-              <div><h3>É pra você se</h3><ul className={s.lista}>{E_PRA_VOCE.map((t) => <li key={t}><Certo />{t}</li>)}</ul></div>
-              <div className={s.cinza}><h3>Não é pra você se</h3><ul className={s.lista}>{NAO_E_PRA_VOCE.map((t) => <li key={t}><i aria-hidden="true" />{t}</li>)}</ul></div>
-            </div>
           </div>
         </section>
 

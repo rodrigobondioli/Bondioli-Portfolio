@@ -7,7 +7,6 @@
    texto corrido e subtítulo têm a medida de leitura deles, centralizados */
 .coluna { width: 100%; max-width: 1280px; margin-inline: auto; }
 .abertura h1 { max-width: 1040px; margin-inline: auto; }
-.cinza { color: var(--ink-60); }
 .miudo { font-size: var(--t-small); line-height: 1.5; color: var(--ink-60); }
 .grande { font-size: var(--t-large); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
 
@@ -48,7 +47,7 @@
 
 /* --- Células: no hover, só o ícone se mexe (o brilho que seguia o mouse
    saiu a pedido do Rodrigo, 26/12) --- */
-.dores, .publico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--rule); }
+.dores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--rule); }
 .dor { padding: var(--s3); background: var(--bg); }
 .dor h3 { margin: var(--s4) 0 var(--s1); font-size: var(--t-medium); font-weight: 500; line-height: 1.3; }
 .dor p { color: var(--ink-60); line-height: 1.4; }
@@ -61,8 +60,6 @@
   .dor:hover [data-m="gira"] { animation: gira 900ms var(--ease); }
   .dor:hover [data-m="pisca"] { animation: pisca 900ms steps(2) 1; }
   .dor:hover [data-m="pulsa"] { animation: pulsa 700ms var(--ease); }
-  .dor:hover [data-m="sobe"] { animation: sobe 900ms var(--ease); }
-  .dor:hover [data-m="balanca"] { animation: balanca 700ms var(--ease); }
   .dor [data-m="encaixa"] { transition: transform 500ms var(--ease); }
   .dor:hover [data-m="encaixa"] { transform: translate(-3px, -2px); }
   .dor:hover [data-m="traca"] { stroke-dasharray: 1; animation: traca 900ms var(--ease); }
@@ -72,8 +69,6 @@
 @keyframes gira { to { transform: rotate(360deg); } }
 @keyframes pisca { 50% { opacity: 0; } }
 @keyframes pulsa { 40% { transform: scale(1.35); } }
-@keyframes sobe { 0% { transform: translateY(2px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-3px); } }
-@keyframes balanca { 30% { transform: skewX(-8deg); } 65% { transform: skewX(6deg); } }
 @keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* --- As duas pilhas: os blocos caem um a um --- */
@@ -140,8 +135,27 @@
 [data-cena="espera"] .lista [data-certo] { stroke-dashoffset: 1; }
 
 /* --- Pra quem é --- */
-.simnao { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin-top: var(--s5); }
-.simnao h3, .garantia h3, .extras h3 { margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.publico { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.publico > div { padding: var(--s5) var(--s4) var(--s4); border-radius: 24px; background: var(--card); transition: opacity 600ms var(--ease) calc(var(--i) * 110ms), transform 800ms var(--ease) calc(var(--i) * 110ms); }
+.publico svg { display: block; width: 192px; max-width: 100%; margin: 0 auto var(--s5); overflow: visible; color: var(--lit); }
+.publico h3 { margin-bottom: var(--s1); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.publico p { max-width: 300px; color: var(--ink-60); line-height: 1.4; }
+.publico [data-traco] { stroke-dasharray: 1; transition: stroke-dashoffset 1.3s var(--ease) calc(250ms + var(--i) * 180ms); }
+[data-cena="espera"].publico > div { opacity: 0; transform: translateY(24px); transition: none; }
+[data-cena="espera"].publico [data-traco] { stroke-dashoffset: 1; transition: none; }
+.publico [data-d] { transform-box: fill-box; transition: transform 700ms var(--ease); }
+@media (hover: hover) {
+  .publico > div:hover [data-d="ponteiro"] { transform: rotate(360deg); }
+  .publico > div:hover [data-d="certo"] path, .publico > div:hover path[data-d="certo"] { animation: traca 700ms var(--ease); }
+  .publico > div:hover [data-d="porta"] { transform: scaleX(0.45); }
+  .publico > div:hover [data-d="toldo"] { transform: translateY(-3px); }
+  .publico > div:hover [data-d="carro"] { transform: translateX(10px); }
+  .publico > div:hover [data-d="pino"] { transform: translateY(-6px); }
+}
+/* o ponteiro gira no centro do relógio; a porta abre pela dobradiça */
+.publico [data-d="ponteiro"] { transform-origin: 0 71%; }
+.publico [data-d="porta"] { transform-origin: 0 50%; }
+.garantia h3, .extras h3 { margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* --- Quem faz --- */
 .quem { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; }
@@ -183,10 +197,14 @@
   /* aqui parte das linhas quebra em duas: todas com a mesma altura */
   .pares li { min-height: calc(2.8em + 25px); }
   .destaque .rotulos { grid-template-columns: 1fr 1fr; }
+  .publico { grid-template-columns: 1fr; gap: var(--s2); }
+  .publico > div { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: var(--s4); padding: var(--s4); }
+  .publico svg { margin: 0; }
+  .publico p { max-width: none; }
 }
 @media (max-width: 900px) {
   .dores { grid-template-columns: 1fr 1fr; }
-  .publico, .item, .simnao, .oferta, .garantia { grid-template-columns: 1fr; }
+  .item, .oferta, .garantia { grid-template-columns: 1fr; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }
   .quem { align-items: start; }
@@ -204,6 +222,8 @@
   .dor h3 { margin-top: var(--s2); }
   .destaque { padding: var(--s3); }
   .rotulos { row-gap: var(--s2); }
+  .publico > div { display: block; padding: var(--s4) var(--s3) var(--s3); }
+  .publico svg { width: 144px; margin: 0 auto var(--s4); }
   .oferta > div { padding: var(--s3) var(--s2); }
   .extras li { grid-template-columns: 1fr; gap: 4px; }
 }

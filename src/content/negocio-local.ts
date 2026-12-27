@@ -162,23 +162,10 @@ export const ITENS: Entrega[] = [
 ]
 
 export const PUBLICO = [
-  { icone: "clinica", titulo: "Clínica ou estética", texto: "Agenda com buraco. Paciente que pesquisa e escolhe quem aparece melhor." },
-  { icone: "balcao", titulo: "Barbearia, bar ou restaurante", texto: "Você vive do bairro conhecer, indicar e lembrar de você." },
-  { icone: "loja", titulo: "Loja ou serviço local", texto: "Loja de bairro, oficina, pet shop, prestador. Se o cliente é daqui, serve." },
+  { desenho: "agenda", titulo: "Atende com hora marcada", texto: "Clínica, estética, salão, barbearia, estúdio de tatuagem." },
+  { desenho: "porta", titulo: "Recebe cliente na porta", texto: "Bar, restaurante, loja de bairro, pet\u00a0shop, padaria." },
+  { desenho: "rota", titulo: "Presta serviço na região", texto: "Oficina, assistência técnica, reforma, manutenção." },
 ] as const
-
-export const E_PRA_VOCE = [
-  "Seu serviço é bom e falta o cliente te encontrar",
-  "Você não tem tempo (nem vontade) de virar marqueteiro",
-  "Quer tudo pronto, com prazo e preço fechados",
-  "Topa investir R$ 30/dia de verba na sua própria conta",
-]
-export const NAO_E_PRA_VOCE = [
-  "Você procura uma fórmula mágica de ficar rico rápido",
-  "Quer aprender marketing e fazer tudo sozinho",
-  "Espera garantia de número de clientes",
-  "Seu negócio não atende cliente local",
-]
 
 export const INCLUSO = [
   "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
