@@ -45,7 +45,7 @@ export default function Colagem({ passo }: { passo: number }) {
           <Foto nome="tigela" style={pos(0, 252, 0, 190, 196)} />
           <Recado de="Rodrigo" style={pos(1, 18, 10, 214)}>Oi! Vamos começar?</Recado>
           <Seta d="M8 2C8 24 20 34 40 38" ponta="M34 32l7 6.5-8.500 3" style={pos(2, 92, 82, 60)} />
-          <div className={`${s.peca} ${s.verde}`} style={pos(3, 160, 114, 196)}><b>Diagnóstico nas IAs</b>Você aparece?</div>
+          <div className={`${s.peca} ${s.verde}`} style={pos(3, 160, 114, 196)}><b>Diagnóstico 5D</b>Por onde começar.</div>
           <div className={s.peca} style={pos(4, 18, 204, 196)}><b>Acessos</b><Lista itens={["Google", "Instagram", "Anúncios"]} feitos={2} /></div>
         </>
       ) : passo === 1 ? (
@@ -60,7 +60,7 @@ export default function Colagem({ passo }: { passo: number }) {
       ) : (
         <>
           <Foto nome="vasos" style={pos(0, 244, 0, 200, 168)} />
-          <div className={s.peca} style={pos(1, 18, 10, 206)}><b>Cinco itens no ar</b><Lista itens={["Diagnóstico nas IAs", "Google", "Instagram", "Link da bio", "Campanha"]} /></div>
+          <div className={s.peca} style={pos(1, 18, 10, 206)}><b>Cinco itens no ar</b><Lista itens={["Diagnóstico 5D", "Google", "Instagram", "Link da bio", "Campanha"]} /></div>
           <Seta d="M8 2C8 24 20 34 40 38" ponta="M34 32l7 6.5-8.500 3" style={pos(6, 142, 236, 60)} />
           <div className={`${s.peca} ${s.verde}`} style={pos(7, 194, 262, 188)}><b>Seu resumo</b>Com a prova de cada item, pra guardar.</div>
         </>

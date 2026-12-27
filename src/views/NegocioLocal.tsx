@@ -64,7 +64,7 @@ export default function NegocioLocal() {
             <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span></p>
             <h1 className="h2">Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
-              Eu deixo negócios locais fáceis de achar, de entender e de chamar. {"O\u00a0seu fica pronto em\u00a07\u00a0dias."}
+              Eu deixo negócios locais fáceis de achar, de entender e de chamar. {"O\u00a0seu fica pronto em\u00a015\u00a0dias."}
             </p>
             <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
@@ -147,7 +147,7 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
             <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."} apoio="terceira">
-              Confirmação em minutos, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
+              Antes de mexer em qualquer coisa, eu entendo o negócio. <em>Tudo funcionando em 15 dias.</em>
             </Cabeca>
             <div className={s.passos}>
               {PASSOS.map((p, n) => (
@@ -237,7 +237,7 @@ export default function NegocioLocal() {
         {/* A oferta */}
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
-            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em\u00a07\u00a0dias."} />
+            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em\u00a015\u00a0dias."} />
             <Cena className={`on-accent ${s.oferta}`}>
               <div>
                 <h3>O que está incluso</h3>
@@ -252,9 +252,9 @@ export default function NegocioLocal() {
               </div>
             </Cena>
             <div className={s.garantia}>
-              <h3>Garantia de entrega em 7 dias</h3>
+              <h3>Garantia de entrega em 15 dias</h3>
               <p>
-                Em 7 dias, tudo pronto. Se eu atrasar, devolvo seu dinheiro. O prazo começa depois da nossa conversa e dos acessos liberados. Só não prometo número de clientes: isso ninguém honesto garante.
+                Em 15 dias, tudo pronto. Se eu atrasar, devolvo seu dinheiro. O prazo começa depois da nossa primeira conversa e dos acessos liberados. Só não prometo número de clientes: isso ninguém honesto garante.
               </p>
             </div>
             <div className={s.extras}>
