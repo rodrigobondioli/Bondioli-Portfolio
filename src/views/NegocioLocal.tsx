@@ -16,7 +16,7 @@ import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { SHOWCASE } from "@/content/showcase"
 import {
   CAMINHO, CONHECER, contato, DEPOIS, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
-  ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
+  FOTOS_ROUPA, ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
 
@@ -239,6 +239,7 @@ export default function NegocioLocal() {
                 linked
                 destino={`${CAMINHO}/tattoaria`}
                 chamada="Ver o caso"
+                altsFlip={FOTOS_ROUPA}
                 lang="pt"
               />
               <Botoes><PillButton href={`${CAMINHO}/tattoaria`} secundario className={s.verCaso}>Ver o caso</PillButton></Botoes>

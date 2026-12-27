@@ -191,6 +191,14 @@ export const NUMEROS = [
   { valor: "R$ 400 mil", rotulo: "de faturamento médio por mês na Tattoaria" },
 ]
 
+/** O texto alternativo das fotos de roupa da Tattoaria, na ordem do flipbook. */
+export const FOTOS_ROUPA = [
+  "Mulher tatuada com camiseta preta da Tattoaria, com o logo em letra cursiva",
+  "Homem de braços tatuados desenha sob uma luminária, com camiseta da Tattoaria",
+  "Tatuador com boné da Tattoaria e máscara, trabalhando em uma tatuagem",
+  "Mulher sentada com moletom claro da Tattoaria e capuz na cabeça",
+]
+
 export const INCLUSO = [
   "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
   "Google otimizado",
