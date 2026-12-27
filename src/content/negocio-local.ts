@@ -34,7 +34,7 @@ export const DUVIDA = "Oi! Quero saber mais sobre o pacote Cliente Local no Auto
 
 export const FICHA = [
   { rotulo: "Estratégia", valor: "Diagnóstico e posicionamento pro seu negócio fazer sentido pra quem já quer comprar." },
-  { rotulo: "Estrutura", valor: "Sua presença inteira alinhada sob a mesma lógica — nas buscas, nas IAs e até o primeiro contato." },
+  { rotulo: "Estrutura", valor: "Google, Instagram, página e WhatsApp alinhados sob a mesma lógica, das buscas e IAs até o primeiro contato." },
   { rotulo: "Formato", valor: "Você participa de uma conversa e aprova o que vai ao ar. Eu entrego tudo pronto em 7 dias, sem mensalidade amarrada." },
 ]
 
