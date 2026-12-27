@@ -121,7 +121,7 @@
 .destaque .rotulos { grid-template-columns: repeat(4, 1fr); }
 .item { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); padding-block: var(--s4); border-bottom: var(--hairline) solid var(--rule); }
 .item p { color: var(--ink-60); }
-.rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--col-gap); margin: 0; padding: 0; list-style: none; }
+.rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--col-gap); margin: 0; padding: 0; list-style: none; }
 .rotulos li { display: flex; align-items: center; gap: 12px; line-height: 1.3; transition: opacity 500ms var(--ease) calc(var(--i) * 90ms), transform 600ms var(--ease) calc(var(--i) * 90ms); }
 .rotulos svg { flex: none; overflow: visible; }
 .item .rotulos svg { transition: color var(--fast) var(--ease); }
@@ -228,7 +228,7 @@
   .dor { padding: var(--s2); }
   .dor h3 { margin-top: var(--s2); }
   .destaque { padding: var(--s3); }
-  .rotulos { row-gap: var(--s2); }
+  .rotulos { row-gap: 12px; }
   .botoes { flex-direction: column; width: 100%; }
   /* sem lugar ao lado da marca: volta para cima do título */
   .rotulo { position: static; margin-bottom: var(--s2); }

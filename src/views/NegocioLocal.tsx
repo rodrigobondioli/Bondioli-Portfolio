@@ -10,7 +10,7 @@ import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import {
-  CONHECER, contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
+  CONHECER, contato, DEPOIS, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
   ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
@@ -131,6 +131,21 @@ export default function NegocioLocal() {
                 </Cena>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* O depois */}
+        <section className="section" aria-labelledby="depois">
+          <div className={s.coluna}>
+            <Cabeca id="depois" titulo={"No dia 8, o caminho até\u00a0você está\u00a0pronto."} />
+            <Cena className={s.publico}>
+              {DEPOIS.map((d, n) => (
+                <div key={d.titulo} style={i(n)}>
+                  <h3>{d.titulo}</h3>
+                  <p>{d.texto}</p>
+                </div>
+              ))}
+            </Cena>
           </div>
         </section>
 

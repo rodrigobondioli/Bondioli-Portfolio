@@ -165,6 +165,14 @@ export const ITENS: Entrega[] = [
   },
 ]
 
+/* O depois, sem prometer venda: só o que a entrega deixa funcionando
+   (documento de método, dias 2 a 5). */
+export const DEPOIS = [
+  { titulo: "Quem procura, acha certo", texto: "Horário, fotos e rota certos no Google, e a mesma informação no Instagram." },
+  { titulo: "Quem se interessa, te chama", texto: "Um toque na sua página e a conversa abre no WhatsApp." },
+  { titulo: "Quem chama, tem resposta", texto: "Mesmo de porta fechada, o WhatsApp recebe a pessoa por você." },
+]
+
 export const PUBLICO = [
   { titulo: "Atende com hora marcada", texto: "Clínica, estética, salão, barbearia, estúdio de tatuagem." },
   { titulo: "Recebe cliente na porta", texto: "Bar, restaurante, loja de bairro, pet\u00a0shop, oficina." },
@@ -190,7 +198,7 @@ export const INCLUSO = [
 ]
 
 export const EXTRAS = [
-  { titulo: "Vídeos UGC com IA", texto: "Pack mensal estilo depoimento, gerado com IA. Sem filmar ninguém.", preco: "Sob consulta", quando: "Adicional mensal" },
+  { titulo: "Vídeos UGC com IA", texto: "Pack mensal de vídeos curtos com apresentador de IA. Sem filmar ninguém.", preco: "Sob consulta", quando: "Adicional mensal" },
   { titulo: "Site novo", texto: "Simples e rápido, pra transformar a visita de quem chega em chamada.", preco: "Orçamento fechado", quando: "Projeto à parte, combinado antes de começar" },
   { titulo: "Acompanhamento mensal", texto: "Todo mês: campanha ajustada, Google atualizado e novo teste nas IAs.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
 ]
