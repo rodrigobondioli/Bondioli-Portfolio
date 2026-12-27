@@ -1,5 +1,6 @@
 "use client"
 
+import StripReveal from "@/components/StripReveal"
 import YouTube from "@/components/YouTube"
 import { VIDEO_ID } from "@/content/negocio-local"
 import s from "./VagaVideo.module.css"
@@ -21,8 +22,11 @@ export default function VagaVideo() {
         e.currentTarget.style.setProperty("--y", "0")
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/rodrigo-contato.webp" alt="Rodrigo Bondioli trabalhando no computador" fetchPriority="high" />
+      {/* só a foto abre em faixas: o play e o aviso ficam à vista desde o começo */}
+      <StripReveal className={s.foto}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/rodrigo-contato.webp" alt="Rodrigo Bondioli trabalhando no computador" fetchPriority="high" />
+      </StripReveal>
       <span className={s.play} aria-hidden="true">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
       </span>

@@ -7,6 +7,13 @@
   background: #101010;
   color: #f1f1f1;
 }
+.foto { position: absolute; inset: 0; }
+/* sem piscar: a foto espera o StripReveal, que escreve o style, pra não aparecer
+   e sumir antes das faixas. Se ele não vier (sem JS), aparece em 0,8s. */
+@media (prefers-reduced-motion: no-preference) {
+  .foto:not([style]) { animation: espera 1ms 800ms backwards; }
+}
+@keyframes espera { from { visibility: hidden; } }
 .vaga img {
   width: 100%;
   height: 100%;
