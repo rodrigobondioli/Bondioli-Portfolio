@@ -61,7 +61,7 @@ export default function NegocioLocal() {
         {/* Abertura */}
         <section className={`section ${s.abertura}`}>
           <div className={s.coluna}>
-            <p className={s.rotulo}>Presença digital para negócios locais</p>
+            <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span></p>
             <h1 className="h2">Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
               Eu deixo negócios locais fáceis de achar, de entender e de chamar. {"O\u00a0seu fica pronto em\u00a07\u00a0dias."}
