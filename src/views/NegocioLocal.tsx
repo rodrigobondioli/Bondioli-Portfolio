@@ -85,8 +85,8 @@ export default function NegocioLocal() {
         {/* A comparação */}
         <section className="section" aria-labelledby="diferenca">
           <div className={s.coluna}>
-            <Cabeca id="diferenca" titulo="Não é agência. Não é curso. É produto pronto.">
-              Curso vende aula pra você executar sozinho. Aqui <em>eu respondo pelo trabalho e você recebe cada peça pronta.</em>
+            <Cabeca id="diferenca" titulo={"Não\u00a0é\u00a0agência. Não\u00a0é\u00a0curso. É\u00a0estrutura\u00a0pronta."}>
+              Curso te deixa sozinho com a aula. Agência te prende em mensalidade sem fim. <em>Aqui você tem uma entrega fechada, com começo, meio, fim — e alguém de verdade respondendo por ela.</em>
             </Cabeca>
             <Cena className={s.pilhas}>
               {(["comum", "pacote"] as const).map((k) => (

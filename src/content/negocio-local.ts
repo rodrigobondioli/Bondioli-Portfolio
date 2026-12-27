@@ -48,27 +48,28 @@ export const DORES = [
 ] as const
 
 export const PILHAS = {
+  // as listas se respondem linha por linha: manter a mesma ordem nas duas
   comum: {
     titulo: "Do jeito comum",
-    legenda: "Uma coisa solta pra resolver tudo",
+    legenda: "Uma ação solta pra resolver tudo",
     blocos: ["Torcida", "Post impulsionado"],
     itens: [
-      "Anúncio sem página boa pra receber o cliente",
-      "Google abandonado, com informação errada",
+      "Ninguém olhando pro que o Google e as IAs respondem",
+      "Cada canal falando uma coisa, com informação desencontrada",
+      "Anúncio jogado pra fora sem página preparada pra receber",
       "Mensalidade eterna sem nada concreto entregue",
-      "Ninguém olhando o que a IA responde",
     ],
   },
   pacote: {
-    titulo: "Cliente Local no Automático",
-    legenda: "Um produto, peça por peça",
-    // de cima pra baixo: a base é o teste, a campanha vem por último
-    blocos: ["Campanha para o bairro", "WhatsApp que responde", "Página que vende", "Instagram vitrine", "Google otimizado", "Teste de indicação pela IA"],
+    titulo: "Estrutura de Presença Local",
+    legenda: "Seis peças pensadas pra funcionar juntas",
+    // de cima pra baixo: a base é o diagnóstico, a campanha vem por último
+    blocos: ["Campanha para o bairro", "WhatsApp preparado", "Página própria", "Instagram vitrine", "Google otimizado", "Diagnóstico nas IAs"],
     itens: [
-      "Teste do que o ChatGPT e o Gemini respondem hoje",
-      "Google e Instagram arrumados pra receber quem chega",
-      "Campanha pro bairro com destino certo: seu WhatsApp",
-      "WhatsApp configurado antes de o anúncio rodar",
+      "Diagnóstico do que o Google e as IAs dizem sobre você",
+      "Todos os canais alinhados sob a mesma lógica e informação",
+      "Campanha local apontada pra onde o cliente decide",
+      "Preço fechado, tudo no ar em 7 dias e sem mensalidade",
     ],
   },
 }
