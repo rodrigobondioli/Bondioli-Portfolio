@@ -48,6 +48,7 @@ export default function ProjectShowcase({
   linked = false,
   destino,
   chamada,
+  altsFlip,
   lang = "en",
 }: {
   lang?: Lang
@@ -64,6 +65,8 @@ export default function ProjectShowcase({
   destino?: string
   /** o texto sobre a foto no hover, no lugar do padrão */
   chamada?: string
+  /** o texto de cada foto do flipbook */
+  altsFlip?: string[]
 }) {
   const t = dict[lang].showcase
   const href = destino ?? hrefLang(lang, `/projects/${slug}`)
@@ -110,7 +113,7 @@ export default function ProjectShowcase({
     const midia = spin ? (
       <WindSpinMark src={spin.spin} bg={spin.bg} tamanho={spin.tamanho} />
     ) : flip ? (
-      <Flipbook srcs={flip} label={alt} />
+      <Flipbook srcs={flip} label={alt} alts={altsFlip} />
     ) : framed ? (
       // o print pequeno, centralizado num fundo claro, com respiro em volta
       <span className={styles.frame}>

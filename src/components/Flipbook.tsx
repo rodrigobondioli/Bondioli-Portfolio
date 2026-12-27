@@ -12,8 +12,9 @@ import { useEffect, useRef, useState } from "react"
  * Só roda com a vaga na tela (fora dela, para). Com movimento reduzido,
  * fica na primeira foto.
  */
-/** `label`: o texto alternativo do conjunto (um só pras fotos todas) */
-export default function Flipbook({ srcs, intervalo = 700, label }: { srcs: string[]; intervalo?: number; label?: string }) {
+/** `label`: o texto alternativo do conjunto (um só pras fotos todas).
+ *  `alts`: um por foto, pros buscadores (/negocio-local) */
+export default function Flipbook({ srcs, intervalo = 700, label, alts }: { srcs: string[]; intervalo?: number; label?: string; alts?: string[] }) {
   const [vez, setVez] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -40,7 +41,7 @@ export default function Flipbook({ srcs, intervalo = 700, label }: { srcs: strin
         <img
           key={src}
           src={src}
-          alt=""
+          alt={alts?.[i] ?? ""}
           loading="lazy"
           width={720}
           height={720}
