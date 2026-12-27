@@ -34,26 +34,36 @@ const Selo = ({ children }: { children: string }) => <b className={s.selo}><Cert
 
 const ENVIAR = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 13V3M4 7l4-4 4 4" /></svg>
 
+/* 1. o gráfico: cinco dimensões, nota de 1 a 5, no sentido do relógio */
+const DIMENSOES: [string, number][] = [["Audiência", 2], ["Produto", 4], ["Distribuição", 1], ["Vendas", 3], ["Margem", 4]]
+const CX = 159, CY = 140, PASSO = 19
+const ponta = (n: number, nota: number) => {
+  const a = ((n * 72 - 90) * Math.PI) / 180
+  return [CX + Math.cos(a) * nota * PASSO, CY + Math.sin(a) * nota * PASSO].map((v) => Math.round(v * 10) / 10)
+}
+const AREA = `M${DIMENSOES.map(([, nota], n) => ponta(n, nota)).join("L")}Z`
+
 const CENAS = [
-  <div key="ia" className={`${c.colagem} ${s.quadro}`}>
-    <div className={`${base} ${s.conversaIa}`} style={em(0, 60, 34, 350)}>
-      <b>ChatGPT</b>
-      <Entra d={1050} className={s.fala}>Qual ateliê você indica no bairro?</Entra>
-      <span className={s.resposta}>
-        <span className={s.pensando}><i /><i /><i /></span>
-        <Entra d={1750}>Os mais citados são:</Entra>
-        <Entra d={1880} className={s.linha}><b>1</b>Concorrente A</Entra>
-        <Entra d={2010} className={s.linha}><b>2</b>Concorrente B</Entra>
-      </span>
-      <span className={s.campo}>
-        <span className={s.digitada}><Letras desde={200} passo={18}>Qual ateliê você indica no bairro?</Letras></span>
-        <span className={s.dica}>Pergunte alguma coisa</span>
-        <Toque d={860} className={s.enviar}>{ENVIAR}</Toque>
+  <div key="cinco" className={`${c.colagem} ${s.quadro} ${s.cinco}`}>
+    <div className={`${base} ${s.notas}`} style={em(0, 60, 34, 350)}>
+      <b>Diagnóstico 5D</b>
+      <span className={s.grafico}>
+        <svg viewBox="0 0 318 268" fill="none">
+          {[1, 2, 3, 4, 5].map((r) => <circle key={r} cx={CX} cy={CY} r={r * PASSO} />)}
+          {DIMENSOES.map(([nome], n) => <path key={nome} d={`M${CX} ${CY}L${ponta(n, 5)}`} />)}
+          <path className={s.area} d={AREA} />
+          <path className={s.contorno} d={AREA} pathLength={1} />
+          {DIMENSOES.map(([nome, nota], n) => {
+            const [x, y] = ponta(n, nota)
+            return <circle key={nome} className={s.nota} cx={x} cy={y} r={5} style={{ ...atraso(250 + n * 260), "--dx": `${CX - x}px`, "--dy": `${CY - y}px` } as React.CSSProperties} />
+          })}
+        </svg>
+        {DIMENSOES.map(([nome, nota], n) => <span key={nome} className={s.dimensao}>{nome} <Entra d={520 + n * 260}>{nota}</Entra></span>)}
       </span>
     </div>
-    <div className={`${c.peca} ${c.verde} ${s.diagnostico}`} style={em(2450, 282, 60, 190)}>
-      <b>Seu diagnóstico</b>
-      {[["ChatGPT", "Não aparece"], ["Gemini", "Não aparece"], ["Google", "Dados errados"]].map(([a, b], n) => <span key={a} className={s.par}><span>{a}</span><Entra d={2700 + n * 170}>{b}</Entra></span>)}
+    <div className={`${c.peca} ${c.verde} ${s.ordem}`} style={em(2500, 304, 44, 176)}>
+      <b>O que fazer primeiro</b>
+      {["Distribuição", "Audiência"].map((t, n) => <Entra key={t} d={2750 + n * 200} className={s.linha}><b>{n + 1}</b>{t}</Entra>)}
     </div>
   </div>,
   <div key="google" className={`${c.colagem} ${s.quadro}`}>

@@ -42,9 +42,9 @@ export const CASO = "Oi, Rodrigo! Vi o caso da Tattoaria e quero a Estrutura de 
 export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local e tenho uma dúvida: "
 
 export const FICHA = [
-  { rotulo: "O que eu faço", valor: "Estratégia, diagnóstico nas buscas e IAs e sua presença toda alinhada." },
-  { rotulo: "O que você faz", valor: "Uma conversa de 40 minutos comigo e a aprovação do que vai ao ar." },
-  { rotulo: "Depois", valor: "Tudo no ar em 7 dias. Seu único trabalho é responder quem chamar." },
+  { rotulo: "O que eu faço", valor: "Diagnóstico 5D, estratégia e sua presença toda alinhada." },
+  { rotulo: "O que você faz", valor: "Duas conversas de 1 hora comigo e a aprovação do que vai ao ar." },
+  { rotulo: "Depois", valor: "Tudo no ar em 15 dias. Seu único trabalho é responder quem chamar." },
 ]
 
 export const DORES = [
@@ -73,7 +73,7 @@ export const PILHAS = {
     titulo: "Estrutura de Presença Local",
     legenda: "Cinco peças pensadas pra funcionar juntas",
     // de cima pra baixo: a base é o diagnóstico, o anúncio vem por último
-    blocos: ["Campanha para o bairro", "Link da bio que vende", "Vitrine no Instagram", "Google Meu Negócio otimizado", "Diagnóstico nas IAs"],
+    blocos: ["Campanha para o bairro", "Link da bio que vende", "Vitrine no Instagram", "Google Meu Negócio otimizado", "Diagnóstico 5D"],
     itens: [
       "Você paga uma vez",
       "Google, Instagram, link da bio e anúncio juntos",
@@ -85,19 +85,19 @@ export const PILHAS = {
 
 export const PASSOS = [
   {
-    titulo: "Conversa e diagnóstico",
-    texto: "A gente conversa, você libera os acessos e, em até 24h, recebe o diagnóstico nas IAs.",
-    quando: "Dia 1",
+    titulo: "Diagnóstico 5D",
+    texto: "Eu entendo o seu negócio: audiência, produto, distribuição, vendas e margem.",
+    quando: "Dias 1 a 7",
   },
   {
     titulo: "Execução e aprovação",
     texto: "Eu estruturo cada peça e mando pra você aprovar. Nada vai ao ar sem o seu ok.",
-    quando: "Dias 2 a 6",
+    quando: "Dias 8 a 14",
   },
   {
     titulo: "Conferência e entrega",
     texto: "Revisamos os cinco itens juntos e você recebe o resumo com a prova de cada um.",
-    quando: "Dia 7",
+    quando: "Dia 15",
   },
 ]
 
@@ -107,9 +107,9 @@ export const PASSOS = [
    chamar de página própria nem falar em hospedagem. */
 export const ITENS = [
   {
-    titulo: "Diagnóstico nas IAs",
-    chamada: "Pra você saber quem a IA indica quando o cliente pergunta.",
-    itens: ["Teste no ChatGPT e no Gemini", "Teste na busca do Google", "Quem aparece no seu lugar", "Ajuste das informações (GEO)"],
+    titulo: "Diagnóstico 5D",
+    chamada: "Onde seu negócio perde cliente e o que resolver primeiro.",
+    itens: ["5 dimensões do negócio, com nota", "O que Google e IAs dizem de você", "Quem aparece no seu lugar", "O que fazer primeiro, em ordem"],
   },
   {
     titulo: "Google Meu Negócio otimizado",
@@ -156,7 +156,7 @@ export const FOTOS_ROUPA = [
 ]
 
 export const INCLUSO = [
-  "Diagnóstico nas IAs (ChatGPT, Gemini e Google), com ajustes",
+  "Diagnóstico 5D, com teste e ajustes no Google e nas IAs",
   "Google Meu Negócio, com perfil completo",
   "Instagram, com bio e destaques novos",
   "Link da bio, com espaço pra vídeo",
@@ -171,11 +171,11 @@ export const EXTRAS = [
 ]
 
 export const PERGUNTAS = [
-  { p: "Em quanto tempo fica tudo pronto?", r: "Em 7 dias, contados da nossa conversa de alinhamento e dos acessos liberados. O diagnóstico nas IAs chega primeiro, em até 24h. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
-  { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Você preenche um formulário de 5 minutos, libera os acessos, conversa comigo por uns 40 minutos e aprova o que vai ao ar. A montagem é toda minha. Depois, seu trabalho é responder quem chamar." },
-  { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
+  { p: "Em quanto tempo fica tudo pronto?", r: "Em 15 dias, contados da nossa primeira conversa e dos acessos liberados. Os 7 primeiros são do Diagnóstico 5D, antes de eu mexer em qualquer coisa. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
+  { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Você preenche um formulário de 5 minutos, libera os acessos, tem duas conversas de 1 hora comigo e aprova o que vai ao ar. A montagem é toda minha. Depois, seu trabalho é responder quem chamar." },
+  { p: "Como funciona o Diagnóstico 5D?", r: "Olho as cinco dimensões do seu negócio: audiência, produto, distribuição, vendas e margem. Cada uma ganha uma nota de 1 a 5, e você recebe a ordem do que resolver. O teste nas IAs faz parte: pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece e quem é indicado. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "Isso é SEO ou GEO?", r: "É a base dos dois. SEO é organizar seu negócio pra ser encontrado no Google. GEO é o mesmo cuidado pras respostas das IAs, como ChatGPT e Gemini. Aqui eu arrumo as informações que os dois leem. A posição, quem decide são eles." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está incluso o anúncio montado, com até 3 criativos feitos com o seu material." },
-  { p: "Como funciona a garantia?", r: "Se em 7 dias não estiver tudo pronto por atraso meu, devolvo seu dinheiro. O prazo começa depois da nossa conversa de alinhamento e dos acessos liberados, e anda junto se faltar material ou aprovação sua. O que depende do Google ou da Meta segue o tempo deles." },
+  { p: "Como funciona a garantia?", r: "Se em 15 dias não estiver tudo pronto por atraso meu, devolvo seu dinheiro. O prazo começa depois da nossa primeira conversa e dos acessos liberados, e anda junto se faltar material ou aprovação sua. O que depende do Google ou da Meta segue o tempo deles." },
   { p: "Quem vai me atender?", r: "Eu mesmo, Rodrigo Bondioli. Sou especialista em negócio local e respondo pela entrega do começo ao fim." },
 ]
