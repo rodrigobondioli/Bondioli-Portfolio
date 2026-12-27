@@ -136,6 +136,7 @@
 .publico h3 { margin-bottom: var(--s2); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .publico p { max-width: 300px; color: var(--ink-60); line-height: 1.4; }
 [data-cena="espera"].publico > div { opacity: 0; transform: translateY(24px); transition: none; }
+.online { margin-top: var(--s5); }
 .garantia h3, .extras h3 { margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* --- Quem faz --- */

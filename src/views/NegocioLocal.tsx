@@ -172,6 +172,7 @@ export default function NegocioLocal() {
                 </div>
               ))}
             </Cena>
+            <p className={s.online}>Atendimento 100% online, em todo o Brasil.</p>
           </div>
         </section>
 
