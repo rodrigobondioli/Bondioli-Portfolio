@@ -39,11 +39,11 @@ export const FICHA = [
 ]
 
 export const DORES = [
-  { icone: "relogio", titulo: "Cliente sem constância", texto: "Uma semana enche. Na outra, some." },
-  { icone: "casas", titulo: "O bairro não te conhece", texto: "Quem mora a três ruas daqui nunca ouviu falar de você." },
-  { icone: "conversa", titulo: "Boca a boca fraco", texto: "Hoje a pergunta vai pro Google. E pra IA." },
-  { icone: "brilho", titulo: "A IA indica o concorrente", texto: "O cliente pede recomendação pro ChatGPT e ouve outro nome." },
-  { icone: "foto", titulo: "Instagram não vira cliente", texto: "Bio confusa, link perdido. A pessoa olha e fecha." },
+  { icone: "relogio", titulo: "Cliente sem constância", texto: "Uma semana enche. Na outra, some. Você fica refém do movimento da rua." },
+  { icone: "casas", titulo: "O bairro não te conhece", texto: "Quem mora a três ruas da sua porta nunca ouviu falar de você." },
+  { icone: "desencontro", titulo: "Informação desencontrada", texto: "Horário errado no Google, preço sumido. O cliente desiste antes de chamar." },
+  { icone: "brilho", titulo: "A indicação vai pro concorrente", texto: "A pergunta vai pro Google e pras IAs. E outro nome aparece antes do seu." },
+  { icone: "foto", titulo: "Instagram não vira cliente", texto: "Bio confusa, link perdido. A pessoa olha, não entende como comprar e fecha." },
   { icone: "grafico", titulo: "Anúncio sem retorno", texto: "Você impulsiona, gasta e não sabe o que volta." },
 ] as const
 

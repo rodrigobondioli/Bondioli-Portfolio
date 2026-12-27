@@ -58,6 +58,8 @@
   .dor:hover [data-m="pulsa"] { animation: pulsa 700ms var(--ease); }
   .dor:hover [data-m="sobe"] { animation: sobe 900ms var(--ease); }
   .dor:hover [data-m="balanca"] { animation: balanca 700ms var(--ease); }
+  .dor [data-m="encaixa"] { transition: transform 500ms var(--ease); }
+  .dor:hover [data-m="encaixa"] { transform: translate(-3px, -2px); }
   .dor:hover [data-m="traca"] { stroke-dasharray: 1; animation: traca 900ms var(--ease); }
 }
 /* o ponteiro do relógio gira no eixo dele, que não é o centro do desenho */
@@ -189,12 +191,13 @@
   .quem { align-items: start; }
 }
 @media (max-width: 640px) {
-  .pilhas, .quem, .item, .ficha { grid-template-columns: 1fr; }
+  /* .dores em uma coluna: na largura toda, os seis textos dão duas linhas */
+  .pilhas, .quem, .item, .ficha, .dores { grid-template-columns: 1fr; }
   .comum .pilha { height: 128px; }
   .ficha > div + div { border-left: 0; border-top: 1px solid var(--rule); }
   .ficha > div { padding: var(--s2); }
   .dor { padding: var(--s2); }
-  .dor h3 { margin-top: var(--s3); }
+  .dor h3 { margin-top: var(--s2); }
   .destaque, .oferta > div { padding: var(--s3) var(--s2); }
   .extras li { grid-template-columns: 1fr; gap: 4px; }
 }

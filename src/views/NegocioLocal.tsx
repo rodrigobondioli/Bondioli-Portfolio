@@ -68,7 +68,7 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="desafios">
           <div className={s.coluna}>
             <Cabeca id="desafios" titulo="Seu serviço é bom. O cliente é que não te encontra.">
-              Isso não se resolve postando mais. <em>Se resolve arrumando onde o cliente procura.</em>
+              Isso não se resolve postando mais. <em>Se resolve estando claro e alinhado onde o cliente já está procurando.</em>
             </Cabeca>
             <Cena className={s.dores}>
               {DORES.map((d, n) => (
