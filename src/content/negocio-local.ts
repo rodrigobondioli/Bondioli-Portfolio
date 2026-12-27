@@ -192,7 +192,7 @@ export const INCLUSO = [
 export const EXTRAS = [
   { titulo: "Vídeos UGC com IA", texto: "Pack mensal estilo depoimento, gerado com IA. Sem filmar ninguém.", preco: "Sob consulta", quando: "Adicional mensal" },
   { titulo: "Site novo", texto: "Simples e rápido, pra transformar a visita de quem chega em chamada.", preco: "Orçamento fechado", quando: "Projeto à parte, combinado antes de começar" },
-  { titulo: "Acompanhamento mensal", texto: "Campanha ajustada, Google atualizado e novo diagnóstico nas IAs aos 30 dias.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
+  { titulo: "Acompanhamento mensal", texto: "Todo mês: campanha ajustada, Google atualizado e novo teste nas IAs.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
 ]
 
 export const PERGUNTAS = [
