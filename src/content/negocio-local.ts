@@ -93,12 +93,12 @@ export const PASSOS = [
 ]
 
 export const DESTAQUE = {
-  titulo: "Indicação pela IA",
+  titulo: "Diagnóstico nas IAs",
   chamada: "Pra você saber o que a IA responde quando o cliente pede indicação.",
-  texto: "Testo no ChatGPT, no Gemini e na busca do Google. E corrijo o que está desencontrado sobre você.",
+  texto: "Testo no ChatGPT, no Gemini e na busca do Google. E alinho o que está desencontrado sobre o seu negócio.",
   itens: [
-    "Teste de visibilidade no ChatGPT e no Gemini",
-    "Diagnóstico: quem está sendo indicado no seu lugar",
+    "Teste de visibilidade no ChatGPT, no Gemini e no Google",
+    "Diagnóstico: quem está aparecendo no seu lugar",
     "Ajustes nas suas informações públicas",
   ],
 }

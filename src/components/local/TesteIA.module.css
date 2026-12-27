@@ -43,7 +43,11 @@
   background: #2a2a28;
   line-height: 1.3;
 }
-.resto { visibility: hidden; }
+/* no computador as três perguntas cabem em uma linha */
+@media (min-width: 1400px) { .pergunta { min-height: 0; } }
+/* transparente, não escondido: o leitor de tela lê a pergunta inteira e o
+   texto existe uma vez só (copiar a página trazia a pergunta em dobro) */
+.resto { color: transparent; }
 
 .resposta { position: relative; max-width: 90%; }
 .resposta p { line-height: 1.5; }

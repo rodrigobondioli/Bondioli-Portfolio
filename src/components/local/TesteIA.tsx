@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react"
 import s from "./TesteIA.module.css"
 
 const NEGOCIOS = [
-  { nome: "Barbearia", pergunta: "Qual a melhor barbearia aqui no meu bairro?" },
+  { nome: "Tatuagem", pergunta: "Qual o melhor estúdio de tatuagem aqui no meu bairro?" },
+  { nome: "Bar", pergunta: "Onde eu tomo uma cerveja boa aqui no bairro hoje?" },
   { nome: "Clínica", pergunta: "Qual clínica de estética você indica perto de mim?" },
-  { nome: "Restaurante", pergunta: "Onde eu janto bem aqui no bairro hoje?" },
 ]
 const CONFERE = [
   ["Seu negócio apareceu?", "Não"],
   ["Quem ficou com a indicação?", "2 concorrentes"],
-  ["O que está desencontrado?", "Vai no diagnóstico"],
+  ["O que está desencontrado?", "Horário e serviços"],
 ]
 const FIM = 5
 
@@ -74,11 +74,8 @@ export default function TesteIA() {
       </div>
 
       <p className={s.pergunta}>
-        <span className="sr-only">{pergunta}</span>
-        <span aria-hidden="true">
-          {pergunta.slice(0, letras)}
-          <span className={s.resto}>{pergunta.slice(letras)}</span>
-        </span>
+        {pergunta.slice(0, letras)}
+        <span className={s.resto}>{pergunta.slice(letras)}</span>
       </p>
 
       <div className={s.resposta}>

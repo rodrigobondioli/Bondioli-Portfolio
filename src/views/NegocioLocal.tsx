@@ -132,7 +132,7 @@ export default function NegocioLocal() {
         {/* O pacote */}
         <section className="section" aria-labelledby="pacote">
           <div className={s.coluna}>
-            <Cabeca id="pacote" titulo="O que você recebe, item por item">
+            <Cabeca id="pacote" larga titulo="O que você recebe, item por item">
               Escopo fechado. Preço fechado. Data fechada.
             </Cabeca>
             <div className={`on-accent ${s.destaque}`}>
