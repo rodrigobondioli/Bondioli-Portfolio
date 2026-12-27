@@ -22,6 +22,9 @@ export const VIDEO_ID = ""
 export const NO_AR = WHATSAPP !== ""
 
 export const CAMINHO = "/negocio-local"
+/** O dia da última mudança de conteúdo da página. Vai no sitemap: só muda
+ *  quando a página mudar de verdade. */
+export const ATUALIZADA = "2026-12-27"
 export const PRECO = "R$ 2.997"
 
 export function contato(mensagem: string) {

@@ -1,6 +1,7 @@
 .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); padding-inline: max(var(--gutter), calc((100% - 1280px) / 2)); font-size: var(--t-small); color: var(--ink-60); }
 .rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 /* área de toque maior, sem mudar o desenho */
+.rodape span a { padding-block: 4px; margin-block: -4px; }
 .redes a { padding: 14px 8px; margin: -14px -8px; }
 /* a mesma largura em que a linha pequena vai pra baixo da marca: o canto de
    baixo à esquerda, como na barra da /work (27/12, pedido do Rodrigo). O
