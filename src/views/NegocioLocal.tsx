@@ -186,7 +186,7 @@ export default function NegocioLocal() {
                   <p className={s.grande}>Rodrigo Bondioli</p>
                 </header>
                 <div>
-                  <p>Faço site desde 1997. Passei por agências como W/Brasil e McCann, fui head de design da Americanas.com e da Netshoes e ganhei uma Prata no Cannes Lions.</p>
+                  <p>Passei pela W/Brasil e pela McCann, liderei o design da Americanas.com e da Netshoes e ganhei uma Prata no Cannes Lions.</p>
                   <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem. Sei o que é depender de cliente entrando pela porta.</p>
                   <p>Hoje junto as duas coisas: a experiência das grandes marcas e a de dono, no seu negócio.</p>
                 </div>
