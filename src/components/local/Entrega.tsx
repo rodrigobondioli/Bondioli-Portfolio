@@ -1,4 +1,4 @@
-import { pos, Recado, Seta } from "./Colagem"
+import { pos, Recado } from "./Colagem"
 import c from "./Colagem.module.css"
 import s from "./Entrega.module.css"
 
@@ -26,13 +26,18 @@ const Avatar = () => <img className={s.avatar} src="/images/exemplo-vasos.webp" 
 const Post = ({ foto, fixo }: { foto: string; fixo?: boolean }) => <span><img src={`/images/exemplo-${foto}.webp`} alt="" loading="lazy" decoding="async" />{fixo ? <i>Fixado</i> : null}</span>
 
 const CENAS = [
-  <div key="ia" className={`${c.colagem} ${s.quadro} ${s.ia}`}>
-    <div className={`${base} ${s.fala}`} style={em(0, 166, 24, 304)}><Letras desde={150} passo={14}>Qual ateliê de cerâmica você indica aqui no bairro?</Letras></div>
-    <div className={c.peca} style={em(950, 60, 92, 330)}><b>ChatGPT</b>Os mais citados na sua região são o Concorrente A e o Concorrente B.</div>
-    <Seta d="M8 2C8 24 20 34 40 38" ponta="M34 32l7 6.5-8.500 3" style={em(1350, 138, 188, 60)} />
-    <div className={`${c.peca} ${s.escura}`} style={em(1500, 196, 198, 274)}>
+  <div key="ia" className={`${c.colagem} ${s.quadro}`}>
+    <div className={`${base} ${s.conversaIa}`} style={em(0, 60, 34, 350)}>
+      <b>ChatGPT</b>
+      <span className={s.fala}><Letras desde={150} passo={14}>Qual ateliê de cerâmica você indica no bairro?</Letras></span>
+      <span className={s.entra} style={atraso(950)}>Os mais citados são:</span>
+      <span className={`${s.linha} ${s.entra}`} style={atraso(1100)}><b>1</b>Concorrente A</span>
+      <span className={`${s.linha} ${s.entra}`} style={atraso(1220)}><b>2</b>Concorrente B</span>
+      <span className={s.campo}>Pergunte alguma coisa</span>
+    </div>
+    <div className={`${c.peca} ${c.verde}`} style={em(1650, 282, 60, 190)}>
       <b>Seu diagnóstico</b>
-      {[["ChatGPT", "Não aparece"], ["Gemini", "Não aparece"], ["Google", "Dados errados"]].map(([a, b], n) => <span key={a} className={`${s.par} ${s.entra}`} style={atraso(1650 + n * 110)}><span>{a}</span>{b}</span>)}
+      {[["ChatGPT", "Não aparece"], ["Gemini", "Não aparece"], ["Google", "Dados errados"]].map(([a, b], n) => <span key={a} className={`${s.par} ${s.entra}`} style={atraso(1800 + n * 110)}><span>{a}</span>{b}</span>)}
     </div>
   </div>,
   <div key="google" className={`${c.colagem} ${s.quadro}`}>

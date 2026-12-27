@@ -127,7 +127,7 @@ export default function NegocioLocal() {
             <ol className={s.entregas}>
               {ITENS.map((item, n) => (
                 <li key={item.titulo} style={{ "--n": n } as React.CSSProperties}>
-                  <Cena quando={0.95} className={`${s.entrega} ${n === 0 ? "on-accent" : ""}`}>
+                  <Cena quando={0.95} className={s.entrega}>
                     <div className={s.entregaTexto}>
                       <span aria-hidden="true">{n + 1}</span>
                       <h3>{item.titulo}</h3>

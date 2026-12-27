@@ -18,11 +18,12 @@
 [data-cena="espera"] .some { opacity: 1; }
 
 /* 1. a pergunta se digita, a resposta chega, entra o diagnóstico */
-.fala { background: #dcdcd6; }
-.escura.escura { background: #141413; color: #f4f4f0; }
-.escura b { color: var(--accent); }
-.par { display: flex; justify-content: space-between; margin-top: calc(6 * var(--u)); padding-top: calc(6 * var(--u)); border-top: 1px solid #33332f; }
-.par > span { color: #a9a9a2; }
+.conversaIa > span { display: block; }
+.conversaIa > .fala { width: calc(196 * var(--u)); margin-block: calc(14 * var(--u)) calc(38 * var(--u)); padding: calc(10 * var(--u)) calc(14 * var(--u)); border-radius: calc(14 * var(--u)); background: #dcdcd6; }
+.conversaIa > .linha { display: flex; }
+.conversaIa > .linha:nth-of-type(3) { margin-top: calc(12 * var(--u)); }
+.conversaIa > .campo { margin-top: calc(18 * var(--u)); padding: calc(11 * var(--u)) calc(16 * var(--u)); border-radius: 99px; background: #e2e2dc; color: #5c5c57; }
+.par { display: flex; justify-content: space-between; gap: 8px; margin-top: calc(6 * var(--u)); padding-top: calc(6 * var(--u)); border-top: 1px solid rgb(16 16 16 / 0.15); white-space: nowrap; }
 
 /* 2. o perfil do Google se completa */
 .tela.tela { padding: 0; overflow: hidden; }
@@ -72,8 +73,6 @@
 .vazio i:first-child { width: 55%; }
 .vazio i:nth-child(2) { flex: 1; }
 
-/* no computador, a conversa com a IA fica no meio da altura */
-@media (min-width: 901px) { .ia.ia > * { top: calc((var(--y) + 52) * var(--u)); } }
 /* no celular, fotos mais baixas: a ação inteira cabe no miolo */
 @media (max-width: 640px) {
   .quadro.quadro { --u: calc(100cqw / 440); width: calc(520 * var(--u)); margin-left: calc(-42 * var(--u)); }
@@ -81,6 +80,6 @@
   .sobe > img { height: calc(150 * var(--u)); }
   .botoes { margin-block: calc(9 * var(--u)); }
   .linha { padding-block: calc(6 * var(--u)); }
-  .par:nth-child(3) { display: none; }
+  .conversaIa > .fala { margin-block: calc(8 * var(--u)) calc(22 * var(--u)); }
   .conversa > :last-child { --y: 234 !important; }
 }

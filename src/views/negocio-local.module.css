@@ -150,7 +150,6 @@
 .entregas::after { content: ""; display: block; height: 64px; }
 .entregas + .botoes { justify-content: center; margin-top: var(--s5); }
 .entrega { display: grid; grid-template-columns: 5fr 6fr; height: var(--alto); overflow: hidden; border-radius: 24px; background: color-mix(in srgb, var(--card), var(--ink) calc(var(--n) * 2%)); box-shadow: inset 0 1px 0 var(--rule); }
-.entrega:global(.on-accent) { background: var(--accent); }
 .entregaTexto { display: flex; flex-direction: column; padding: var(--s5); }
 .entregaTexto > span { font-size: var(--t-medium); font-weight: 500; color: var(--lit); }
 .entrega h3 { margin: var(--s2) 0 12px; font-size: var(--t-h2); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
@@ -158,7 +157,6 @@
 .entregaTexto ul { display: grid; gap: 12px; margin: auto 0 0; padding: 0; list-style: none; }
 .entregaTexto li { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 .entregaTexto svg { flex: none; color: var(--lit); }
-.entrega:global(.on-accent) :is(svg, .entregaTexto > span) { color: #101010; }
 .entregaCena { container-type: inline-size; overflow: hidden; }
 @media (min-width: 901px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
   .entregas > li { position: sticky; top: calc((100svh - var(--alto)) / 2 - 28px + var(--n) * var(--beira)); }
