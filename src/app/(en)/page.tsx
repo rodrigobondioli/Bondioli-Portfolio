@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: dict.en.home.description,
   alternates: alternates("en", "/"),
   openGraph: og("en", "/"),
+  // Bing Webmaster Tools: não tirar, senão o site perde a verificação
+  verification: { other: { "msvalidate.01": "37E6EF3F3207D7AAF8E2879DC9AC3C64" } },
 }
 
 export default function Page() {
