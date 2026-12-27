@@ -80,6 +80,7 @@
   .sobe > img { height: calc(150 * var(--u)); }
   .botoes { margin-block: calc(9 * var(--u)); }
   .linha { padding-block: calc(6 * var(--u)); }
-  .conversaIa > .fala { margin-block: calc(8 * var(--u)) calc(22 * var(--u)); }
+  .conversaIa + * { --x: 258 !important; --w: 214 !important; }
+  .conversaIa > .fala { width: calc(174 * var(--u)); margin-block: calc(8 * var(--u)) calc(22 * var(--u)); }
   .conversa > :last-child { --y: 234 !important; }
 }
