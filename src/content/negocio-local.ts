@@ -73,8 +73,8 @@ export const PILHAS = {
   pacote: {
     titulo: "Estrutura de Presença Local",
     legenda: "Cinco peças pensadas pra funcionar juntas",
-    // de cima pra baixo: a base é o teste, o anúncio vem por último
-    blocos: ["Anúncio no bairro", "WhatsApp", "Instagram", "Google", "Teste no ChatGPT"],
+    // de cima pra baixo: a base é o diagnóstico, o anúncio vem por último
+    blocos: ["Anúncio no bairro", "WhatsApp", "Instagram", "Google", "Diagnóstico nas IAs"],
     itens: [
       "Você paga uma vez",
       "Google, Instagram, WhatsApp e anúncio juntos",
@@ -86,8 +86,8 @@ export const PILHAS = {
 
 export const PASSOS = [
   {
-    titulo: "Conversa e teste",
-    texto: "A gente conversa, você libera os acessos e, em até 24h, recebe o teste no ChatGPT.",
+    titulo: "Conversa e diagnóstico",
+    texto: "A gente conversa, você libera os acessos e, em até 24h, recebe o diagnóstico nas IAs.",
     quando: "Dia 1",
   },
   {
@@ -107,11 +107,11 @@ type Entrega = { titulo: string; chamada: string; itens: { icone: NomeRisco; tex
 /* Nome, uma linha e quatro rótulos curtos: a clareza da página do Estêvão,
    pedido do Rodrigo (27/12). Os limites ("até 10", "até 3") são do escopo. */
 export const DESTAQUE: Entrega = {
-  titulo: "Teste no ChatGPT",
+  titulo: "Diagnóstico nas IAs",
   chamada: "O que a IA responde quando o cliente pede indicação.",
   itens: [
-    { icone: "conversa", texto: "No ChatGPT e no Gemini" },
-    { icone: "lupa", texto: "Na busca do Google" },
+    { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
+    { icone: "lupa", texto: "Teste na busca do Google" },
     { icone: "alvo", texto: "Quem aparece no seu lugar" },
     { icone: "ajuste", texto: "Ajuste das informações (GEO)" },
   ],
@@ -169,8 +169,8 @@ export const PUBLICO = [
 /* Os dois primeiros são do Rodrigo (27/12). O da Tattoaria é o do case
    publicado em /pt/projects/tattoaria: não trocar por número sem fonte. */
 export const NUMEROS = [
-  { valor: "20+", rotulo: "anos em estratégia digital" },
-  { valor: "9", rotulo: "países atendidos ao redor do mundo" },
+  { valor: "20+", rotulo: "anos em publicidade, branding e digital" },
+  { valor: "Cannes Lions", rotulo: "Prata em Cyber (2014) e Clio Awards (2009)" },
   { valor: "R$ 400 mil", rotulo: "de faturamento médio por mês na Tattoaria" },
 ]
 
@@ -183,7 +183,7 @@ export const FOTOS_ROUPA = [
 ]
 
 export const INCLUSO = [
-  "Teste no ChatGPT, com os ajustes",
+  "Diagnóstico nas IAs (ChatGPT, Gemini e Google), com ajustes",
   "Google, com perfil completo",
   "Instagram, com bio e destaques novos",
   "WhatsApp, configurado e testado",
@@ -198,11 +198,11 @@ export const EXTRAS = [
 ]
 
 export const PERGUNTAS = [
-  { p: "Em quanto tempo fica tudo pronto?", r: "7 dias, contados da nossa conversa de alinhamento e dos acessos liberados. A confirmação do pagamento sai em minutos e o teste no ChatGPT, nas primeiras 24h. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
-  { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Primeiro a gente conversa e você tira as dúvidas. Depois do pagamento, você preenche um formulário de 5 minutos, libera os acessos, faz a conversa de alinhamento comigo, de uns 40 minutos, e aprova o que vai ao ar. A montagem é toda minha. Depois da entrega, reserve cerca de 10 minutos por dia pra organizar os contatos. O atendimento continua com você." },
-  { p: "Como funciona o teste no ChatGPT?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
+  { p: "Em quanto tempo fica tudo pronto?", r: "Em 7 dias, contados da nossa conversa de alinhamento e dos acessos liberados. O diagnóstico nas IAs chega primeiro, em até 24h. Se faltar material ou aprovação sua, o prazo anda junto. O que depende do Google ou da Meta segue o tempo deles, e eu te aviso." },
+  { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Você preenche um formulário de 5 minutos, libera os acessos, conversa comigo por uns 40 minutos e aprova o que vai ao ar. A montagem é toda minha. Depois, seu trabalho é responder quem chamar." },
+  { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "Isso é SEO ou GEO?", r: "É a base dos dois. SEO é organizar seu negócio pra ser encontrado no Google. GEO é o mesmo cuidado pras respostas das IAs, como ChatGPT e Gemini. Aqui eu arrumo as informações que os dois leem. A posição, quem decide são eles." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está incluso o anúncio montado, com até 3 criativos feitos com o seu material." },
-  { p: "Como funciona a garantia?", r: "Se em 7 dias não estiver tudo pronto por atraso meu, devolvo seu dinheiro. O prazo começa depois da nossa conversa de alinhamento e dos acessos liberados. Se faltar material ou aprovação sua, ele anda junto. O que depende do Google ou da Meta segue o tempo deles. E isso não tira nenhum direito que a lei já te dá." },
+  { p: "Como funciona a garantia?", r: "Se em 7 dias não estiver tudo pronto por atraso meu, devolvo seu dinheiro. O prazo começa depois da nossa conversa de alinhamento e dos acessos liberados, e anda junto se faltar material ou aprovação sua. O que depende do Google ou da Meta segue o tempo deles." },
   { p: "Quem vai me atender?", r: "Eu mesmo, Rodrigo Bondioli. Sou especialista em negócio local e respondo pela entrega do começo ao fim." },
 ]

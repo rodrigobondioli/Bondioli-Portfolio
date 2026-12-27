@@ -34,7 +34,7 @@ import s from "./negocio-local.module.css"
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties
 
 /** Título à esquerda e apoio à direita, como as linhas de projeto da /work. */
-function Cabeca({ id, titulo, apoio, children }: { id: string; titulo: string; apoio?: "linha" | "terceira"; children?: React.ReactNode }) {
+function Cabeca({ id, titulo, apoio, children }: { id: string; titulo: React.ReactNode; apoio?: "linha" | "terceira"; children?: React.ReactNode }) {
   return (
     <header className={apoio ? `${s.cabeca} ${s[apoio]}` : s.cabeca}>
       <h2 id={id} className="h3">{titulo}</h2>
@@ -98,7 +98,7 @@ export default function NegocioLocal() {
         {/* A comparação */}
         <section className="section" aria-labelledby="diferenca">
           <div className={s.coluna}>
-            <Cabeca id="diferenca" titulo={"Cansado de agência e\u00a0de\u00a0gestor\u00a0de\u00a0tráfego?"}>
+            <Cabeca id="diferenca" titulo={<>Cansado de agência <br />e de gestor de tráfego?</>}>
               Aqui é uma entrega fechada, com começo, meio e fim. <em>E quem responde por ela sou eu.</em>
             </Cabeca>
             <Cena className={s.pilhas}>
@@ -178,8 +178,8 @@ export default function NegocioLocal() {
                 </header>
                 <div>
                   <p>Passei pela W/Brasil e pela McCann, liderei o design da Americanas.com, do Shoptime e da Netshoes e ganhei uma Prata no Cannes Lions, o maior prêmio da publicidade no mundo.</p>
-                  <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem, que saiu na Veja São Paulo e na Pequenas Empresas &amp;&nbsp;Grandes Negócios, na revista e no programa da Globo. Sei o que é depender de cliente entrando pela porta.</p>
-                  <p>Hoje junto as duas coisas: a experiência das grandes marcas e a de dono, no seu negócio.</p>
+                  <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem, que saiu na Veja São Paulo e na Pequenas Empresas &amp;&nbsp;Grandes Negócios (revista e&nbsp;TV). Sei o que é depender de cliente entrando pela porta.</p>
+                  <p>Hoje levo pro seu negócio o que aprendi nos dois lados: visão de marca grande com realidade de dono. E quem conversa com você e responde por tudo, do começo ao fim, sou eu.</p>
                 </div>
               </div>
             </Cena>
@@ -221,13 +221,13 @@ export default function NegocioLocal() {
             <Cena className={s.publico}>
               {PUBLICO.map((p, n) => (
                 <div key={p.titulo} style={i(n)}>
-                  <h3>{p.titulo}</h3>
+                  <h3><Certo />{p.titulo}</h3>
                   <p>{p.texto}</p>
                 </div>
               ))}
             </Cena>
             <div className={s.online}>
-              <p>Atendimento 100% online, em todo o Brasil.</p>
+              <p>Eu estruturo negócios de todo o Brasil, 100%&nbsp;online.</p>
               <p>Pra negócio que já atende e pode investir uns R$ 30 por dia em anúncio. Não é pra quem ainda está tirando a ideia do papel.</p>
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function NegocioLocal() {
         {/* A oferta */}
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
-            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em\u00a07\u00a0dias. Um\u00a0preço\u00a0só."} />
+            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em\u00a07\u00a0dias."} />
             <Cena className={`on-accent ${s.oferta}`}>
               <div>
                 <h3>O que está incluso</h3>
