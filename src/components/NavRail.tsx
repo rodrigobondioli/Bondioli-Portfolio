@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ScrollSpinLogo } from "./Logo"
+import { ScrollSpinLogo, SpinningLogo } from "./Logo"
 import TextRoll from "./TextRoll"
 import ThemeToggle from "./ThemeToggle"
 import { SOCIAL } from "@/lib/redes"
@@ -85,12 +85,13 @@ export default function NavRail({
   }, [menu])
 
   const work = href(lang, "/work")
+  const material = (pathname ?? "").startsWith("/materiais/")
 
   if (simples)
     return (
       <header className={styles.topo} data-topo="">
         <Link href={href(lang, brandHref)} className={`no-underline ${styles.brand}`} data-roll-host="">
-          <ScrollSpinLogo size={32} className={styles.logoTopo} />
+          <SpinningLogo size={32} className={styles.logoTopo} />
           <TextRoll text="Rodrigo Bondioli" underline={false} />
         </Link>
         <div className={styles.prefsTopo}>
@@ -134,9 +135,14 @@ export default function NavRail({
     </div>
     <header ref={header} className={`${styles.nav} ${menu ? styles.open : ""}`} data-rail="">
       <Link href={href(lang, brandHref)} className={`no-underline ${styles.brand}`} data-roll-host="">
-        {/* a marca gira com o scroll, com embalo no fim (16/10; antes
-            girava sozinha, no vento da capa) */}
-        <ScrollSpinLogo size={32} className={styles.logo} />
+        {/* a marca gira sozinha, no vento da capa, como antes de 16/10
+            (27/12, pedido do Rodrigo). As páginas de material seguem com o
+            giro pelo scroll. */}
+        {material ? (
+          <ScrollSpinLogo size={32} className={styles.logo} />
+        ) : (
+          <SpinningLogo size={32} className={styles.logo} />
+        )}
         <TextRoll text="Rodrigo Bondioli" underline={false} />
       </Link>
 

@@ -44,7 +44,7 @@ export function Logo({ size = 44, className, title }: LogoProps) {
 
 /**
  * A mesma marca, girando com as rajadas de vento.
- * Só a Home usa esta versão.
+ * A capa e o cabeçalho das páginas usam esta versão.
  *
  * `will-change: transform` promove a camada uma vez, em vez do browser
  * decidir a cada frame. A física está em useWindSpin.
