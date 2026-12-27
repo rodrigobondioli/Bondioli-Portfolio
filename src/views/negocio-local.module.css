@@ -183,7 +183,7 @@
 .oferta h3 { margin-bottom: var(--s3); font-size: var(--t-medium); font-weight: 500; }
 .oferta b { font-weight: 500; }
 .oferta .lista [data-certo] { stroke-dasharray: 1; transition: stroke-dashoffset 450ms var(--ease) calc(200ms + var(--i) * 130ms); }
-.valor { font-size: var(--t-h1); font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.valor { font-size: var(--t-h2); font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .oferta .miudo { color: rgba(16, 16, 16, 0.7); }
 .garantia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); padding-block: var(--s5); }
 .garantia p { color: var(--ink-60); }

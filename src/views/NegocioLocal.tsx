@@ -12,7 +12,7 @@ import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import {
   contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FICHA, INCLUSO, ITENS, NUMEROS,
-  PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
+  PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
 
@@ -209,10 +209,12 @@ export default function NegocioLocal() {
                 <ul className={s.lista}>{INCLUSO.map((t, n) => <li key={t} style={i(n)}><Certo />{t}</li>)}</ul>
               </div>
               <div>
-                <p className={s.miudo}>Preço de lançamento</p>
+                <p className={s.miudo}>Valor fechado</p>
                 <p className={s.valor}>{PRECO}</p>
                 <p>à vista no Pix, ou <b>3x de R$ 1.097</b> no cartão</p>
-                <PillButton href={comprar}>Quero o pacote pro meu negócio</PillButton>
+                <PillButton href={comprar}>Quero essa estrutura</PillButton>
+                {/* sem o número, o botão abre um e-mail: não prometer o WhatsApp */}
+                <p>{WHATSAPP ? "Abre o WhatsApp. " : ""}A gente conversa antes de você pagar.</p>
                 <p className={s.miudo}>Pagamento único, sem mensalidade obrigatória. A verba de anúncio não está inclusa: você paga direto na sua conta do Meta Ads (sugestão: R$ 30/dia).</p>
               </div>
             </Cena>
@@ -244,7 +246,7 @@ export default function NegocioLocal() {
         <section className={`section ${s.fecho}`} aria-labelledby="fecho">
           <div className={s.coluna} data-convite="">
             <h2 id="fecho" className="h2">Seu concorrente já aparece. Falta você.</h2>
-            <PillButton href={comprar}>{`Quero o pacote | ${PRECO}`}</PillButton>
+            <PillButton href={comprar}>Quero essa estrutura</PillButton>
             <p className={s.miudo}><a href={contato(DUVIDA)}>Ainda tenho uma dúvida</a></p>
           </div>
         </section>
@@ -255,7 +257,7 @@ export default function NegocioLocal() {
         </footer>
       </main>
 
-      <BotaoFixo href={comprar}>{`Quero o pacote | ${PRECO}`}</BotaoFixo>
+      <BotaoFixo href={comprar}>Quero essa estrutura</BotaoFixo>
     </>
   )
 }
