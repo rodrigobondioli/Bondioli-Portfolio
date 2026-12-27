@@ -53,6 +53,16 @@ const nextConfig = {
 
   async redirects() {
     return [
+      /* O www vai pro endereço sem www, com 308, em qualquer página. Era
+         configuração da Vercel e se perdeu na mudança pra Hostinger: desde
+         06/12 o site abria nos dois endereços (27/12, diagnóstico de SEO).
+         Fica de fora só a /.well-known, por onde o certificado se renova. */
+      {
+        source: "/:path((?!\\.well-known/).*)",
+        has: [{ type: "host", value: "www.rodrigobondioli.com" }],
+        destination: "https://rodrigobondioli.com/:path",
+        permanent: true,
+      },
       { source: "/projects/amor-de-c%C3%A3o", destination: "/projects/amor-de-cao", statusCode: 301 },
       { source: "/projects/amor-de-cão", destination: "/projects/amor-de-cao", statusCode: 301 },
       // cases tirados do ar em 12/10/2026 (ficam como rascunho no projects.json);
