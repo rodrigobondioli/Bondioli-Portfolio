@@ -30,25 +30,19 @@
 .botoes { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
 
 /* --- Abertura --- */
-.abertura .coluna { padding-top: calc(var(--gutter) + 32px + var(--s2)); }
-.rotulo { margin-bottom: var(--s2); font-size: var(--t-small); line-height: 1.4; color: var(--ink-60); }
-.rotulo span { display: block; }
-.rotulo b { font-weight: inherit; }
-/* com margem de sobra à esquerda, o lugar do cargo e da cidade na barra da
-   /work: embaixo da marca, e os dois parados no scroll (27/12, pedido do
-   Rodrigo). 1640 é a largura em que a linha maior cabe sem encostar no título */
+.abertura .coluna { padding-top: calc(var(--gutter) + 32px + var(--s4)); }
+/* diz de cara pra quem é: sempre em cima do título, no corpo do texto e na cor
+   cheia (27/12, pedido do Rodrigo) */
+.rotulo { margin-bottom: var(--s2); font-size: var(--t-medium); font-weight: 500; line-height: 1.4; }
+/* com margem de sobra à esquerda, a marca fica parada no scroll */
 @media (min-width: 1640px) {
   .abertura .coluna { padding-top: calc(var(--gutter) + 32px + var(--s5)); }
-  .rotulo { position: fixed; top: calc(var(--gutter) + 32px + var(--s5) + 7px); left: var(--gutter); z-index: 100; margin: 0; }
-  /* os 7px põem o topo das letras na linha do topo das maiúsculas do título */
-  .rotulo b { display: block; }
   html:has(.rotulo) :global([data-topo]) { position: fixed; pointer-events: none; }
 }
 /* título e apoio em duas linhas cada no computador (pedido do Rodrigo, 26/12) */
 .abertura h1 { max-width: 1040px; margin: 0 0 var(--s3); }
 .apoio { max-width: 52rem; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .abertura .botoes { margin-top: var(--s4); }
-.condicoes { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .video { margin-top: var(--s5); }
 
 /* três colunas abertas, cada uma pendurada num fio */

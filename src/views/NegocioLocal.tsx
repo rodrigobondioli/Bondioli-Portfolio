@@ -61,16 +61,15 @@ export default function NegocioLocal() {
         {/* Abertura */}
         <section className={`section ${s.abertura}`}>
           <div className={s.coluna}>
-            <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span></p>
-            <h1 className="h2">{"Pare de perder cliente pra\u00a0quem só aparece melhor que\u00a0você."}</h1>
+            <p className={s.rotulo}>Presença digital para negócios locais</p>
+            <h1 className="h2">Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
-              Em 7 dias, eu deixo seu negócio fácil de achar e de chamar.
+              Eu deixo negócios locais fáceis de achar, de entender e de chamar. {"O\u00a0seu fica pronto em\u00a07\u00a0dias."}
             </p>
             <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
               <PillButton href="#passos" secundario>Ver como funciona</PillButton>
             </Botoes>
-            <p className={s.condicoes}>{"Preço fechado\u00a0· Sem mensalidade\u00a0· Você aprova antes de ir ao ar"}</p>
             <div className={s.video}><VagaVideo /></div>
             <dl className={s.ficha}>
               {FICHA.map((f) => <div key={f.rotulo}><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}
