@@ -9,8 +9,12 @@ import VagaVideo from "@/components/local/VagaVideo"
 import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
+import RodapeLocal from "@/components/local/RodapeLocal"
+import ProjectShowcase from "@/components/ProjectShowcase"
+import VideoForaDaTela from "@/components/VideoForaDaTela"
+import { SHOWCASE } from "@/content/showcase"
 import {
-  CONHECER, contato, DEPOIS, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
+  CAMINHO, CONHECER, contato, DEPOIS, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
   ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
@@ -50,6 +54,7 @@ export default function NegocioLocal() {
     <>
       <SmoothScroll />
       <SiteNav lang="pt" simples />
+      <VideoForaDaTela />
 
       <main id="conteudo" tabIndex={-1} className={s.pagina}>
         {/* Abertura */}
@@ -220,6 +225,26 @@ export default function NegocioLocal() {
           </div>
         </section>
 
+        {/* O caso */}
+        <section className="section" aria-labelledby="caso">
+          <div className={s.coluna}>
+            <div className={s.caso}>
+              <h2 id="caso">Caso real</h2>
+              <ProjectShowcase
+                slug="tattoaria"
+                name="Tattoaria"
+                services="Positioning • Brand • Growth"
+                images={SHOWCASE.tattoaria}
+                linked
+                destino={`${CAMINHO}/tattoaria`}
+                chamada="Ver o caso"
+                lang="pt"
+              />
+              <Botoes><PillButton href={`${CAMINHO}/tattoaria`} secundario className={s.verCaso}>Ver o caso</PillButton></Botoes>
+            </div>
+          </div>
+        </section>
+
         {/* A oferta */}
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
@@ -280,10 +305,7 @@ export default function NegocioLocal() {
           </div>
         </section>
 
-        <footer className={`section ${s.rodape}`}>
-          <span>Estrutura de Presença Local, por Rodrigo Bondioli</span>
-          <span><a href="mailto:hello@rodrigobondioli.com">hello@rodrigobondioli.com</a> <a href="/privacidade">Política de privacidade</a></span>
-        </footer>
+        <RodapeLocal />
       </main>
 
       <BotaoFixo href={comprar}>Quero essa estrutura</BotaoFixo>

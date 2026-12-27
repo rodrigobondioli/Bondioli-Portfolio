@@ -46,6 +46,8 @@ export default function ProjectShowcase({
   images,
   index = 0,
   linked = false,
+  destino,
+  chamada,
   lang = "en",
 }: {
   lang?: Lang
@@ -58,9 +60,14 @@ export default function ProjectShowcase({
   index?: number
   /** tem página interna (case) */
   linked?: boolean
+  /** outra página do case, no lugar de /projects/<slug> (/negocio-local) */
+  destino?: string
+  /** o texto sobre a foto no hover, no lugar do padrão */
+  chamada?: string
 }) {
   const t = dict[lang].showcase
-  const href = hrefLang(lang, `/projects/${slug}`)
+  const href = destino ?? hrefLang(lang, `/projects/${slug}`)
+  const verCase = chamada ?? t.viewCase
   // Até 8: com mais de 4, a linha de baixo espelha a de cima (como no
   // brandbeet). Com 4, o espelho alterna de um projeto pro outro.
   const fotos = images.slice(0, 8)
@@ -140,13 +147,13 @@ export default function ProjectShowcase({
       <Link
         href={href}
         className={`no-underline ${styles.shotLink}`}
-        aria-label={i === 0 ? `${name} — ${t.viewCase}` : undefined}
+        aria-label={i === 0 ? `${name} — ${verCase}` : undefined}
         aria-hidden={i === 0 ? undefined : true}
         tabIndex={i === 0 ? undefined : -1}
       >
         {midia}
         <span className={styles.cta} aria-hidden="true">
-          {t.viewCase}
+          {verCase}
         </span>
       </Link>
     ) : (

@@ -35,6 +35,7 @@ export const QUERO = "Oi! Quero a Estrutura de Presença Local pro meu negócio.
 export const FALAR = "Oi, Rodrigo! Acabei de abrir a página da Estrutura de Presença Local e quero falar sobre o meu negócio."
 export const ITENS_VISTOS = "Oi, Rodrigo! Vi tudo o que vem na Estrutura de Presença Local e quero pro meu negócio."
 export const CONHECER = "Oi, Rodrigo! Li a sua história na página da Estrutura de Presença Local e quero conversar com você."
+export const CASO = "Oi, Rodrigo! Vi o caso da Tattoaria e quero a Estrutura de Presença Local pro meu negócio."
 export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local e tenho uma dúvida: "
 
 export const FICHA = [
