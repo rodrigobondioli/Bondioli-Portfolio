@@ -8,6 +8,7 @@
  * instalação dos seis itens, nunca a indicação pela IA nem número de
  * clientes. Mudou a oferta lá, muda aqui.
  */
+import type { NomeRisco } from "@/components/local/Risco"
 
 /** O WhatsApp que recebe os botões: só dígitos, com 55 e DDD.
  *  Vazio, os botões abrem um e-mail e a página fica fora do Google. */
@@ -92,76 +93,71 @@ export const PASSOS = [
   },
 ]
 
-export const DESTAQUE = {
+type Entrega = { titulo: string; chamada: string; itens: { icone: NomeRisco; texto: string }[] }
+
+/* Nome, uma linha e quatro rótulos curtos: a clareza da página do Estêvão,
+   pedido do Rodrigo (27/12). Os limites ("até 10", "até 3") são do escopo. */
+export const DESTAQUE: Entrega = {
   titulo: "Diagnóstico nas IAs",
-  chamada: "Pra você saber o que a IA responde quando o cliente pede indicação.",
-  texto: "Testo no ChatGPT, no Gemini e na busca do Google. E alinho o que está desencontrado sobre o seu negócio.",
+  chamada: "O que a IA responde quando o cliente pede indicação.",
   itens: [
-    "Teste de visibilidade no ChatGPT, no Gemini e no Google",
-    "Diagnóstico: quem está aparecendo no seu lugar",
-    "Ajustes nas suas informações públicas",
+    { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
+    { icone: "lupa", texto: "Teste na busca do Google" },
+    { icone: "alvo", texto: "Quem aparece no seu lugar" },
+    { icone: "ajuste", texto: "Ajuste das suas informações" },
   ],
 }
 
-export type Vinheta = "google" | "instagram" | "pagina" | "whatsapp" | "campanha"
-
-export const ITENS: { vinheta: Vinheta; titulo: string; chamada: string; itens: string[]; nota?: string }[] = [
+export const ITENS: Entrega[] = [
   {
-    vinheta: "google",
-    titulo: "Google Meu Negócio otimizado",
-    chamada: "Pra quem pesquisa encontrar tudo certo sobre você.",
+    titulo: "Google otimizado",
+    chamada: "Pra quem pesquisa encontrar tudo certo.",
     itens: [
-      "Perfil completo: categorias, serviços e descrição",
-      "Fotos organizadas e horários corretos",
-      "Botão de contato e link de rotas funcionando",
-      "Até 10 avaliações pendentes respondidas e QR code pra pedir novas",
+      { icone: "perfil", texto: "Perfil completo" },
+      { icone: "horario", texto: "Fotos, horário e rotas" },
+      { icone: "estrela", texto: "Até 10 avaliações respondidas" },
+      { icone: "qr", texto: "QR code pra pedir avaliação" },
     ],
   },
   {
-    vinheta: "instagram",
-    titulo: "Vitrine no Instagram",
-    chamada: "Pra quem entra entender tudo em 10 segundos.",
+    titulo: "Instagram vitrine",
+    chamada: "Pra quem entra entender em 10 segundos.",
     itens: [
-      "Bio reescrita: o que faz, pra quem, onde",
-      "Destaques organizados: serviços, preços, endereço, avaliações",
-      "Até 3 conteúdos seus fixados no topo",
-      "Link da bio apontando pra sua página própria",
+      { icone: "lapis", texto: "Bio reescrita" },
+      { icone: "grade", texto: "Destaques organizados" },
+      { icone: "alfinete", texto: "Até 3 posts fixados no topo" },
+      { icone: "elo", texto: "Link pra sua página" },
     ],
   },
   {
-    vinheta: "pagina",
-    titulo: "Link da bio que vende",
+    titulo: "Página própria",
     chamada: "Pra transformar visita em conversa.",
     itens: [
-      "Uma página sua, com foto ou vídeo real do negócio",
-      "Botão direto de WhatsApp, sem intermediário",
-      "Botão de rotas: um toque e o GPS abre no seu endereço",
-      "Serviços, preços e suas avaliações do Google",
+      { icone: "imagem", texto: "Foto ou vídeo real do negócio" },
+      { icone: "conversa", texto: "Botão direto do WhatsApp" },
+      { icone: "local", texto: "Rota em um toque" },
+      { icone: "preco", texto: "Serviços, preços e avaliações" },
     ],
-    nota: "Hospedagem inclusa por 12 meses.",
   },
   {
-    vinheta: "whatsapp",
-    titulo: "WhatsApp que responde",
-    chamada: "Pra ninguém chegar e encontrar silêncio.",
+    titulo: "WhatsApp preparado",
+    chamada: "Pra ninguém encontrar silêncio.",
     itens: [
-      "WhatsApp Business completo, com até 10 serviços no catálogo",
-      "Saudação, mensagem de ausência e respostas rápidas",
-      "Contatos organizados em listas",
-      "IA do próprio WhatsApp alimentada e testada, quando disponível na sua conta",
+      { icone: "catalogo", texto: "Catálogo com até 10 serviços" },
+      { icone: "horario", texto: "Saudação e mensagem de ausência" },
+      { icone: "lista", texto: "Contatos em listas" },
+      { icone: "ia", texto: "IA do WhatsApp, quando disponível" },
     ],
   },
   {
-    vinheta: "campanha",
     titulo: "Campanha para o bairro",
-    chamada: "Pra quem está perto te conhecer e chamar.",
+    chamada: "Pra quem está perto te conhecer.",
     itens: [
-      "Uma campanha de Meta Ads (Facebook e Instagram)",
-      "Objetivo: conversa no WhatsApp, não curtida",
-      "Raio local: só seu bairro e arredores",
-      "Até 3 criativos, feitos com o seu material",
+      { icone: "megafone", texto: "Uma campanha no Meta Ads" },
+      { icone: "conversa", texto: "Foco em conversa, não curtida" },
+      { icone: "local", texto: "Só seu bairro e arredores" },
+      { icone: "imagem", texto: "Até 3 criativos com seu material" },
     ],
-    nota: "A verba é sua, direto na sua conta. Sugestão: R$ 30/dia pra começar.",
   },
 ]
 
@@ -186,10 +182,10 @@ export const NAO_E_PRA_VOCE = [
 
 export const INCLUSO = [
   "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
-  "Google Meu Negócio otimizado",
-  "Vitrine no Instagram pronta",
-  "Link da bio que vende, com 12 meses de hospedagem",
-  "WhatsApp Business configurado e testado",
+  "Google otimizado",
+  "Instagram vitrine",
+  "Página própria, com 12 meses de hospedagem",
+  "WhatsApp preparado e testado",
   "Campanha para o bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]

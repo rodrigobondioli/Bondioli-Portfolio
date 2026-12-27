@@ -6,8 +6,7 @@ import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
 import Icone, { Certo } from "@/components/local/Icone"
 import VagaVideo from "@/components/local/VagaVideo"
-import TesteIA from "@/components/local/TesteIA"
-import VinhetaDoItem from "@/components/local/Vinhetas"
+import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import {
@@ -135,28 +134,18 @@ export default function NegocioLocal() {
             <Cabeca id="pacote" larga titulo="O que você recebe, item por item">
               Escopo fechado. Preço fechado. Data fechada.
             </Cabeca>
-            <div className={`on-accent ${s.destaque}`}>
-              <div>
-                <p className={s.miudo}>1 · O diferencial</p>
-                <h3 className="h2">{DESTAQUE.titulo}</h3>
-                <p className={s.grande}>{DESTAQUE.chamada}</p>
-                <p>{DESTAQUE.texto}</p>
-                <ul className={s.lista}>{DESTAQUE.itens.map((t) => <li key={t}><Certo />{t}</li>)}</ul>
-              </div>
-              <TesteIA />
-            </div>
-            {ITENS.map((item, n) => (
+            <Cena className={`on-accent ${s.destaque}`}>
+              <h3>{DESTAQUE.titulo}</h3>
+              <p>{DESTAQUE.chamada}</p>
+              <ul className={s.rotulos}>{DESTAQUE.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
+            </Cena>
+            {ITENS.map((item) => (
               <Cena key={item.titulo} className={s.item}>
                 <div>
-                  <p className={s.miudo}>{n + 2}</p>
-                  <h3 className={s.nome}>{item.titulo}</h3>
-                  <p className={s.cinza}>{item.chamada}</p>
+                  <h3>{item.titulo}</h3>
+                  <p>{item.chamada}</p>
                 </div>
-                <div>
-                  <ul className={s.lista}>{item.itens.map((t) => <li key={t}><Certo />{t}</li>)}</ul>
-                  {item.nota ? <p className={s.miudo}>{item.nota}</p> : null}
-                </div>
-                <VinhetaDoItem qual={item.vinheta} />
+                <ul className={s.rotulos}>{item.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
               </Cena>
             ))}
           </div>
