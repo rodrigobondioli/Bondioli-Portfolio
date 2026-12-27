@@ -110,7 +110,7 @@ export default function NegocioLocal() {
 
         {/* Os passos */}
         <section className="section" aria-labelledby="passos">
-          <div className={s.larga}>
+          <div className={s.coluna}>
             <Cabeca id="passos" larga titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
               Confirmação na hora, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
@@ -131,7 +131,7 @@ export default function NegocioLocal() {
 
         {/* O pacote */}
         <section className="section" aria-labelledby="pacote">
-          <div className={s.larga}>
+          <div className={s.coluna}>
             <Cabeca id="pacote" titulo="O que você recebe, item por item">
               Escopo fechado. Preço fechado. Data fechada.
             </Cabeca>
