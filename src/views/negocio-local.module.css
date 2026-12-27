@@ -140,25 +140,29 @@
   .passo:hover { translate: 0 -6px; }
 }
 
-/* --- O que você recebe: a faixa do diagnóstico e cinco linhas --- */
-.destaque { padding: var(--s4); background: var(--accent); }
-.destaque h3, .item h3 { margin-bottom: 4px; font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
-.destaque p { margin-bottom: var(--s4); color: rgba(16, 16, 16, 0.7); }
-/* colunas iguais, mas nunca menores que o rótulo: cada um em uma linha */
-.destaque .rotulos { grid-template-columns: repeat(4, minmax(max-content, 1fr)); }
-.item { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); padding-block: var(--s4); border-bottom: var(--hairline) solid var(--rule); }
-.item p { color: var(--ink-60); }
+/* --- O que você recebe: um cartão por item, tudo junto e à esquerda --- */
+.entregas { display: grid; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s3); padding: var(--s4); border: var(--hairline) solid var(--rule); }
+.comExemplo { grid-template-columns: 40px minmax(0, 1fr) 280px; }
+.comExemplo .rotulos { grid-template-columns: 1fr; }
+.destaque { border-color: transparent; background: var(--accent); }
+.numero { display: grid; place-items: center; width: 40px; height: 40px; border: var(--hairline) solid var(--rule); font-size: var(--t-medium); font-weight: 500; color: var(--lit); }
+.destaque .numero { border-color: transparent; background: #101010; color: var(--accent); }
+.item h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 40px; margin-bottom: 4px; font-size: var(--t-h3, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+.marca { padding: 5px 10px; background: #101010; font-size: var(--t-small); line-height: 1.2; letter-spacing: 0; color: var(--accent); }
+.chamada { font-size: var(--t-large); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--lit); text-wrap: balance; }
+.destaque .chamada { color: #101010; }
+.explica { margin: var(--s1) 0 var(--s3); line-height: 1.4; color: var(--ink-60); text-wrap: pretty; }
+.destaque .explica { color: rgba(16, 16, 16, 0.75); }
+.item .rotulos svg { color: var(--lit); }
+.destaque .rotulos svg { color: #101010; }
 .rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--col-gap); margin: 0; padding: 0; list-style: none; }
 .rotulos li { display: flex; align-items: center; gap: 12px; line-height: 1.3; transition: opacity 500ms var(--ease) calc(var(--i) * 90ms), transform 600ms var(--ease) calc(var(--i) * 90ms); }
 .rotulos svg { flex: none; overflow: visible; }
-.item .rotulos svg { transition: color var(--fast) var(--ease); }
 /* cada ícone se desenha na entrada, um depois do outro */
 .rotulos [data-risco] { stroke-dasharray: 1; transition: stroke-dashoffset 900ms var(--ease) calc(150ms + var(--i) * 90ms); }
 [data-cena="espera"] .rotulos li { opacity: 0; transform: translateY(12px); }
 [data-cena="espera"] .rotulos [data-risco] { stroke-dashoffset: 1; }
-@media (hover: hover) {
-  .item .rotulos li:hover svg { color: var(--lit); }
-}
 [data-cena="espera"] .lista [data-certo] { stroke-dashoffset: 1; }
 
 /* --- Pra quem é: só texto, fio e respiro (os desenhos saíram em 27/12) --- */
@@ -230,8 +234,6 @@
   .passoTexto { padding: var(--s4) 48px var(--s4) var(--s4); text-align: left; }
   /* aqui parte das linhas quebra em duas: todas com a mesma altura */
   .pares li { min-height: calc(2.8em + 25px); }
-  .destaque .rotulos { grid-template-columns: 1fr 1fr; }
-  .item { grid-template-columns: 1fr 2fr; }
   .cartoes { grid-auto-flow: row; gap: var(--s2); }
 }
 @media (max-width: 900px) {
@@ -243,7 +245,9 @@
   .publico p { max-width: none; }
   .online { grid-template-columns: 1fr; }
   .online p + p { grid-column: auto; }
-  .item, .oferta, .garantia { grid-template-columns: 1fr; }
+  .oferta, .garantia { grid-template-columns: 1fr; }
+  .rotulos { grid-template-columns: 1fr; }
+  .comExemplo { grid-template-columns: 40px minmax(0, 1fr) 248px; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }
 }
@@ -251,7 +255,7 @@
   .passo { display: block; }
   .passoTexto { padding: var(--s4) var(--s3); text-align: center; }
   /* .dores em uma coluna: na largura toda, os seis textos dão duas linhas */
-  .pilhas, .quem, .ficha, .dores, .rotulos, .destaque .rotulos { grid-template-columns: 1fr; }
+  .pilhas, .quem, .ficha, .dores, .rotulos { grid-template-columns: 1fr; }
   .dores .dor p { max-width: none; }
   .pares li { min-height: 0; }
   .comum .pilha { height: 128px; }
@@ -259,7 +263,9 @@
   .foto { width: 240px; }
   .dor { padding: var(--s2); }
   .dor h3 { margin-top: var(--s2); }
-  .destaque { padding: var(--s3); }
+  .item { position: relative; grid-template-columns: minmax(0, 1fr); padding: var(--s3) var(--s2); }
+  .numero { position: absolute; top: var(--s3); left: var(--s2); }
+  .item h3 { padding-left: 52px; margin-bottom: 12px; }
   .rotulos { row-gap: 12px; }
   .botoes { flex-direction: column; width: 100%; }
   .abertura .coluna { padding-top: calc(var(--gutter) + var(--s6)); }

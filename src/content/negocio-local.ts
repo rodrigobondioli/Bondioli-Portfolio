@@ -102,25 +102,36 @@ export const PASSOS = [
   },
 ]
 
-type Entrega = { titulo: string; chamada: string; itens: { icone: NomeRisco; texto: string }[] }
-
-/* Nome, uma linha e quatro rótulos curtos: a clareza da página do Estêvão,
-   pedido do Rodrigo (27/12). Os limites ("até 10", "até 3") são do escopo. */
-export const DESTAQUE: Entrega = {
-  titulo: "Diagnóstico nas IAs",
-  chamada: "O que a IA responde quando o cliente pede indicação.",
-  itens: [
-    { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
-    { icone: "lupa", texto: "Teste na busca do Google" },
-    { icone: "alvo", texto: "Quem aparece no seu lugar" },
-    { icone: "ajuste", texto: "Ajuste das informações (GEO)" },
-  ],
+type Entrega = {
+  titulo: string
+  marca?: string
+  chamada: string
+  texto: string
+  exemplo?: boolean
+  itens: { icone: NomeRisco; texto: string }[]
 }
 
+/* Número, nome que já diz o benefício, "Pra…", uma explicação e quatro
+   itens: a leitura da página do Muse, que o Rodrigo preferiu (27/12). Os
+   limites ("até 10", "até 3") são do escopo. O link da bio não é site:
+   não chamar de página própria nem falar em hospedagem. */
 export const ITENS: Entrega[] = [
   {
-    titulo: "Google",
-    chamada: "Pra quem pesquisa encontrar tudo certo.",
+    titulo: "Diagnóstico nas IAs",
+    marca: "O diferencial",
+    chamada: "Pra você saber quem a IA indica quando o cliente pergunta.",
+    texto: "Testo no ChatGPT, no Gemini e na busca do Google. E corrijo o que atrapalha você de aparecer.",
+    itens: [
+      { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
+      { icone: "lupa", texto: "Teste na busca do Google" },
+      { icone: "alvo", texto: "Quem aparece no seu lugar" },
+      { icone: "ajuste", texto: "Ajuste das informações (GEO)" },
+    ],
+  },
+  {
+    titulo: "Google Meu Negócio otimizado",
+    chamada: "Pra quem pesquisa achar você com tudo certo.",
+    texto: "Dele saem ligações, rotas e boa parte do que as IAs leem sobre você.",
     itens: [
       { icone: "perfil", texto: "Perfil completo, com SEO local" },
       { icone: "horario", texto: "Fotos, horário e rotas" },
@@ -129,33 +140,48 @@ export const ITENS: Entrega[] = [
     ],
   },
   {
-    titulo: "Instagram",
-    chamada: "Pra quem entra entender em 10 segundos.",
+    titulo: "Vitrine no Instagram",
+    chamada: "Pra quem entra entender tudo em 10 segundos.",
+    texto: "Seu perfil mostra o que você faz, quanto custa e como chamar.",
     itens: [
       { icone: "lapis", texto: "Bio reescrita" },
       { icone: "grade", texto: "Destaques organizados" },
       { icone: "alfinete", texto: "Até 3 posts fixados no topo" },
-      { icone: "elo", texto: "Link direto pro WhatsApp" },
+      { icone: "elo", texto: "Link da bio apontando pro item 4" },
     ],
   },
   {
-    titulo: "WhatsApp",
-    chamada: "Pra ninguém encontrar silêncio.",
+    titulo: "Link da bio que vende",
+    chamada: "Pra transformar visita em conversa.",
+    texto: "No lugar do Linktree, uma página com a sua cara, na ordem em que o cliente decide.",
+    exemplo: true,
     itens: [
-      { icone: "perfil", texto: "Perfil comercial completo" },
-      { icone: "horario", texto: "Saudação e mensagem de ausência" },
-      { icone: "ia", texto: "IA do WhatsApp, quando disponível" },
-      { icone: "certo", texto: "Testado antes de o anúncio rodar" },
+      { icone: "conversa", texto: "Botão direto pro WhatsApp" },
+      { icone: "local", texto: "Botão de rotas" },
+      { icone: "preco", texto: "Serviços e preços" },
+      { icone: "estrela", texto: "Suas melhores avaliações do Google" },
     ],
   },
   {
-    titulo: "Anúncio no bairro",
-    chamada: "Pra quem está perto te conhecer.",
+    titulo: "Campanha para o bairro",
+    chamada: "Pra quem está perto te conhecer e chamar.",
+    texto: "Leva o bairro direto pro seu WhatsApp.",
     itens: [
       { icone: "megafone", texto: "No Instagram e no Facebook" },
       { icone: "conversa", texto: "Foco em conversa, não curtida" },
       { icone: "local", texto: "Só seu bairro e arredores" },
       { icone: "imagem", texto: "Até 3 criativos com seu material" },
+    ],
+  },
+  {
+    titulo: "WhatsApp pronto pra atender",
+    chamada: "Pra quem chama ser bem recebido.",
+    texto: "Eu configuro o seu WhatsApp Business. Quem responde é você.",
+    itens: [
+      { icone: "perfil", texto: "Perfil comercial completo" },
+      { icone: "conversa", texto: "Mensagem de saudação automática" },
+      { icone: "horario", texto: "Aviso de ausência fora do horário" },
+      { icone: "certo", texto: "Testado antes de o anúncio rodar" },
     ],
   },
 ]

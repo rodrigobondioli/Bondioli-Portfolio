@@ -9,13 +9,14 @@ import VagaVideo from "@/components/local/VagaVideo"
 import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
+import ExemploBio from "@/components/local/ExemploBio"
 import RodapeLocal from "@/components/local/RodapeLocal"
 import ProjectShowcase from "@/components/ProjectShowcase"
 import StripReveal from "@/components/StripReveal"
 import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { SHOWCASE } from "@/content/showcase"
 import {
-  CAMINHO, CONHECER, contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
+  CAMINHO, CONHECER, contato, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
   FOTOS_ROUPA, ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
@@ -124,20 +125,22 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="pacote">
           <div className={s.coluna}>
             <Cabeca id="pacote" titulo="O que você recebe, item por item" />
-            <Cena className={`on-accent ${s.destaque}`}>
-              <h3>{DESTAQUE.titulo}</h3>
-              <p>{DESTAQUE.chamada}</p>
-              <ul className={s.rotulos}>{DESTAQUE.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
-            </Cena>
-            {ITENS.map((item) => (
-              <Cena key={item.titulo} className={s.item}>
-                <div>
-                  <h3>{item.titulo}</h3>
-                  <p>{item.chamada}</p>
-                </div>
-                <ul className={s.rotulos}>{item.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
-              </Cena>
-            ))}
+            <ol className={s.entregas}>
+              {ITENS.map((item, n) => (
+                <li key={item.titulo}>
+                  <Cena className={`${s.item} ${item.marca ? `on-accent ${s.destaque}` : ""} ${item.exemplo ? s.comExemplo : ""}`}>
+                    <span className={s.numero} aria-hidden="true">{n + 1}</span>
+                    <div>
+                      <h3>{item.titulo}{item.marca ? <span className={s.marca}>{item.marca}</span> : null}</h3>
+                      <p className={s.chamada}>{item.chamada}</p>
+                      <p className={s.explica}>{item.texto}</p>
+                      <ul className={s.rotulos}>{item.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
+                    </div>
+                    {item.exemplo ? <ExemploBio /> : null}
+                  </Cena>
+                </li>
+              ))}
+            </ol>
             <Botoes><PillButton href={contato(ITENS_VISTOS)}>Quero essa estrutura</PillButton></Botoes>
           </div>
         </section>
