@@ -10,7 +10,7 @@ import { CAMINHO, NO_AR } from "@/content/negocio-local"
 
 const TITULO = "Presença digital para negócios locais em 7 dias · Rodrigo Bondioli"
 const DESCRICAO =
-  "Google, Instagram, página própria, WhatsApp e campanha de bairro: a presença do seu negócio local montada em 7 dias. Pacote fechado, preço fechado."
+  "Presença digital para negócios locais: SEO no Google, GEO nas IAs como o ChatGPT, Instagram, página e WhatsApp. Pronto em 7 dias."
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },

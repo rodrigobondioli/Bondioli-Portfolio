@@ -144,7 +144,8 @@
 .destaque { padding: var(--s4); background: var(--accent); }
 .destaque h3, .item h3 { margin-bottom: 4px; font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .destaque p { margin-bottom: var(--s4); color: rgba(16, 16, 16, 0.7); }
-.destaque .rotulos { grid-template-columns: repeat(4, 1fr); }
+/* colunas iguais, mas nunca menores que o rótulo: cada um em uma linha */
+.destaque .rotulos { grid-template-columns: repeat(4, minmax(max-content, 1fr)); }
 .item { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); padding-block: var(--s4); border-bottom: var(--hairline) solid var(--rule); }
 .item p { color: var(--ink-60); }
 .rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--col-gap); margin: 0; padding: 0; list-style: none; }
@@ -228,6 +229,7 @@
   /* aqui parte das linhas quebra em duas: todas com a mesma altura */
   .pares li { min-height: calc(2.8em + 25px); }
   .destaque .rotulos { grid-template-columns: 1fr 1fr; }
+  .item { grid-template-columns: 2fr 3fr; }
   .cartoes { grid-auto-flow: row; gap: var(--s2); }
 }
 @media (max-width: 900px) {

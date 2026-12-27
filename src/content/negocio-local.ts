@@ -112,7 +112,7 @@ export const DESTAQUE: Entrega = {
     { icone: "conversa", texto: "Teste no ChatGPT e no Gemini" },
     { icone: "lupa", texto: "Teste na busca do Google" },
     { icone: "alvo", texto: "Quem aparece no seu lugar" },
-    { icone: "ajuste", texto: "Ajuste das suas informações" },
+    { icone: "ajuste", texto: "Ajuste das informações (GEO)" },
   ],
 }
 
@@ -121,7 +121,7 @@ export const ITENS: Entrega[] = [
     titulo: "Google otimizado",
     chamada: "Pra quem pesquisa encontrar tudo certo.",
     itens: [
-      { icone: "perfil", texto: "Perfil completo" },
+      { icone: "perfil", texto: "Perfil completo, com SEO local" },
       { icone: "horario", texto: "Fotos, horário e rotas" },
       { icone: "estrela", texto: "Até 10 avaliações respondidas" },
       { icone: "qr", texto: "QR code pra pedir avaliação" },
@@ -220,6 +220,7 @@ export const PERGUNTAS = [
   { p: "Eu preciso fazer alguma coisa?", r: "Pouco. Primeiro a gente conversa e você tira as dúvidas. Depois do pagamento, você preenche um formulário de 5 minutos, libera os acessos, faz a conversa de alinhamento comigo, de uns 40 minutos, e aprova o que vai ao ar. A montagem é toda minha. Depois da entrega, reserve cerca de 10 minutos por dia pra organizar os contatos. O atendimento continua com você." },
   { p: "Serve pro meu tipo de negócio?", r: "Se o seu cliente é da cidade ou do bairro, serve. Vale pra quem atende com hora marcada, recebe cliente na porta ou presta serviço na região." },
   { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
+  { p: "Isso é SEO ou GEO?", r: "É a base dos dois. SEO é organizar seu negócio pra ser encontrado no Google. GEO é o mesmo cuidado pras respostas das IAs, como ChatGPT e Gemini. Aqui eu arrumo as informações que os dois leem. A posição, quem decide são eles." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está inclusa a campanha montada, com até 3 criativos feitos com o seu material." },
   { p: "Preciso pagar mensalidade depois?", r: "Não. A estrutura tem pagamento único. O acompanhamento mensal (a partir de R$ 1.397/mês) é opcional e só começa no mês 2. A hospedagem da sua página está inclusa por 12 meses; depois disso, sem acompanhamento, eu te entrego os arquivos." },
   { p: "Como funciona a garantia?", r: "Garanto os seis itens executados e conferidos em até 7 dias, contados da conversa de alinhamento e dos acessos liberados. Se eu não fizer a minha parte nesse prazo, devolvo o valor. Isso não tira nenhum direito que a lei já te dá." },
