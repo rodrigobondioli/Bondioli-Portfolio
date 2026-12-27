@@ -6,13 +6,12 @@ import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
 import Icone, { Certo } from "@/components/local/Icone"
 import VagaVideo from "@/components/local/VagaVideo"
-import Desenho from "@/components/local/Desenho"
 import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import {
-  contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FICHA, INCLUSO, ITENS, NUMEROS,
-  PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
+  CONHECER, contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
+  ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
 
@@ -29,13 +28,19 @@ import s from "./negocio-local.module.css"
 
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties
 
-function Cabeca({ id, titulo, larga, children }: { id: string; titulo: string; larga?: boolean; children?: React.ReactNode }) {
+/** Título à esquerda e apoio à direita, como as linhas de projeto da /work. */
+function Cabeca({ id, titulo, children }: { id: string; titulo: string; children?: React.ReactNode }) {
   return (
-    <header className={s.cabeca} data-larga={larga || undefined}>
-      <h2 id={id} className="h2">{titulo}</h2>
+    <header className={s.cabeca}>
+      <h2 id={id} className="h3">{titulo}</h2>
       {children ? <p>{children}</p> : null}
     </header>
   )
+}
+
+/** Uma linha de ação. O data-convite avisa o BotaoFixo pra sair da frente. */
+function Botoes({ children }: { children: React.ReactNode }) {
+  return <div className={s.botoes} data-convite="">{children}</div>
 }
 
 export default function NegocioLocal() {
@@ -49,15 +54,15 @@ export default function NegocioLocal() {
         {/* Abertura */}
         <section className={`section ${s.abertura}`}>
           <div className={s.coluna}>
-            <svg className={s.pino} viewBox="0 0 96 96" width="96" height="96" fill="none" aria-hidden="true">
-              <ellipse cx="48" cy="76" rx="14" ry="5" /><ellipse cx="48" cy="76" rx="28" ry="10" /><ellipse cx="48" cy="76" rx="42" ry="15" />
-              <g><path d="M48 76C32 56 26 48 26 36a22 22 0 0 1 44 0c0 12-6 20-22 40z" /><circle cx="48" cy="36" r="8" /></g>
-            </svg>
             <p className={s.rotulo}>Presença digital para negócios locais · Pronto em 7 dias</p>
             <h1 className="h2">Se alguém procurar pelo seu serviço no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
               Hoje quem quer comprar pergunta nas buscas e nas IAs e escolhe outro no seu lugar. Eu deixo seu negócio fácil de achar por quem já está procurando.
             </p>
+            <Botoes>
+              <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
+              <PillButton href="#passos" className={s.contorno}>Ver como funciona</PillButton>
+            </Botoes>
             <div className={s.video}><VagaVideo /></div>
             <dl className={s.ficha}>
               {FICHA.map((f) => <div key={f.rotulo}><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}
@@ -86,7 +91,7 @@ export default function NegocioLocal() {
         {/* A comparação */}
         <section className="section" aria-labelledby="diferenca">
           <div className={s.coluna}>
-            <Cabeca id="diferenca" larga titulo={"Não\u00a0é mais uma agência de\u00a0marketing. É\u00a0estrutura\u00a0pronta."}>
+            <Cabeca id="diferenca" titulo={"Não\u00a0é mais uma agência de\u00a0marketing. É\u00a0estrutura\u00a0pronta."}>
               Agência genérica atende todo mundo do mesmo jeito. <em>Eu sou especialista em negócio local: entrega fechada, com começo, meio, fim e alguém de verdade respondendo por ela.</em>
             </Cabeca>
             <Cena className={s.pilhas}>
@@ -111,7 +116,7 @@ export default function NegocioLocal() {
         {/* Os passos */}
         <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
-            <Cabeca id="passos" larga titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
+            <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
               Confirmação em minutos, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
             <div className={s.passos}>
@@ -132,7 +137,7 @@ export default function NegocioLocal() {
         {/* O pacote */}
         <section className="section" aria-labelledby="pacote">
           <div className={s.coluna}>
-            <Cabeca id="pacote" larga titulo="O que você recebe, item por item">
+            <Cabeca id="pacote" titulo="O que você recebe, item por item">
               Escopo fechado. Preço fechado. Data fechada.
             </Cabeca>
             <Cena className={`on-accent ${s.destaque}`}>
@@ -149,6 +154,7 @@ export default function NegocioLocal() {
                 <ul className={s.rotulos}>{item.itens.map((x, j) => <li key={x.texto} style={i(j)}><Risco nome={x.icone} />{x.texto}</li>)}</ul>
               </Cena>
             ))}
+            <Botoes><PillButton href={contato(ITENS_VISTOS)}>Quero essa estrutura</PillButton></Botoes>
           </div>
         </section>
 
@@ -161,14 +167,12 @@ export default function NegocioLocal() {
             <Cena className={s.publico}>
               {PUBLICO.map((p, n) => (
                 <div key={p.titulo} style={i(n)}>
-                  <Desenho nome={p.desenho} />
-                  <div>
-                    <h3>{p.titulo}</h3>
-                    <p>{p.texto}</p>
-                  </div>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
                 </div>
               ))}
             </Cena>
+            <p className={s.online}>Atendimento 100% online, em todo o Brasil.</p>
           </div>
         </section>
 
@@ -182,7 +186,7 @@ export default function NegocioLocal() {
               </div>
               <div className={s.bio}>
                 <header>
-                  <h2 id="quem" className="h2"><q>Minha estratégia trabalhando pelo&nbsp;seu&nbsp;negócio.</q></h2>
+                  <h2 id="quem" className="h3"><q>Minha estratégia trabalhando pelo&nbsp;seu&nbsp;negócio.</q></h2>
                   <p className={s.grande}>Rodrigo Bondioli</p>
                 </header>
                 <div>
@@ -196,13 +200,14 @@ export default function NegocioLocal() {
               {NUMEROS.map((n) => <div key={n.valor}><dd>{n.valor}</dd><dt>{n.rotulo}</dt></div>)}
             </dl>
             <Brands label="Marcas com que já trabalhei" />
+            <Botoes><PillButton href={contato(CONHECER)} className={s.contorno}>Falar direto comigo</PillButton></Botoes>
           </div>
         </section>
 
         {/* A oferta */}
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
-            <Cabeca id="oferta" larga titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em 7\u00a0dias. Um\u00a0preço\u00a0só."} />
+            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em 7\u00a0dias. Um\u00a0preço\u00a0só."} />
             <Cena className={`on-accent ${s.oferta}`} data-convite="">
               <div>
                 <h3>O que está incluso</h3>
@@ -250,12 +255,12 @@ export default function NegocioLocal() {
 
         {/* Fecho */}
         <section className={`section ${s.fecho}`} aria-labelledby="fecho">
-          <div className={s.coluna} data-convite="">
-            <h2 id="fecho" className="h2">Seu concorrente já aparece. Falta você.</h2>
-            <div className={s.botoes}>
+          <div className={s.coluna}>
+            <h2 id="fecho" className="h3">Seu concorrente já aparece. Falta você.</h2>
+            <Botoes>
               <PillButton href={comprar}>Quero essa estrutura</PillButton>
               <PillButton href={contato(DUVIDA)} className={s.contorno}>Tirar uma dúvida comigo</PillButton>
-            </div>
+            </Botoes>
           </div>
         </section>
 

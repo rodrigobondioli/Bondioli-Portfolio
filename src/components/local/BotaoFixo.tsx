@@ -5,11 +5,12 @@ import PillButton from "@/components/PillButton"
 import s from "./BotaoFixo.module.css"
 
 /** O convite que acompanha a rolagem. Aparece só depois que a oferta (o
- *  primeiro data-convite) sai por cima e some onde já há outro à vista (data-convite). */
+ *  data-convite de #preco) sai por cima e some onde já há outro à vista (data-convite). */
 export default function BotaoFixo({ href, children }: { href: string; children: string }) {
   const [aberto, setAberto] = useState(false)
   useEffect(() => {
     const alvos = [...document.querySelectorAll<HTMLElement>("[data-convite]")]
+    const oferta = document.querySelector("#preco [data-convite]")
     const vistos = new Set<Element>()
     let passou = false
     const decide = () => setAberto(passou && vistos.size === 0)
@@ -17,7 +18,7 @@ export default function BotaoFixo({ href, children }: { href: string; children: 
       for (const e of es) {
         if (e.isIntersecting) vistos.add(e.target)
         else vistos.delete(e.target)
-        if (e.target === alvos[0]) passou = e.boundingClientRect.bottom < 0
+        if (e.target === oferta) passou = e.boundingClientRect.bottom < 0
       }
       decide()
     })
@@ -31,7 +32,7 @@ export default function BotaoFixo({ href, children }: { href: string; children: 
       },
       { rootMargin: "99999px 0px 0px 0px", threshold: [0, 1] }
     )
-    if (alvos[0]) acima.observe(alvos[0])
+    if (oferta) acima.observe(oferta)
     return () => {
       io.disconnect()
       acima.disconnect()
