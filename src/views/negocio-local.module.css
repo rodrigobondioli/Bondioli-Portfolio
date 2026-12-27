@@ -48,6 +48,7 @@
 .abertura h1 { max-width: 1040px; margin: 0 0 var(--s3); }
 .apoio { max-width: 52rem; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .abertura .botoes { margin-top: var(--s4); }
+.condicoes { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .video { margin-top: var(--s5); }
 
 /* três colunas abertas, cada uma pendurada num fio */
@@ -166,8 +167,13 @@
 .publico h3 { margin-bottom: var(--s2); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .publico p { max-width: 300px; color: var(--ink-60); line-height: 1.4; }
 [data-cena="espera"].publico > div { opacity: 0; transform: translateY(24px); transition: none; }
-.online { margin-top: var(--s5); }
-.garantia h3, .extras h3 { margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+/* as peças do pacote por trás de cada coluna, na mesma altura */
+.publico > div:has(.pecas) { display: flex; flex-direction: column; }
+.publico .pecas { margin-top: auto; padding-top: var(--s2); font-size: var(--t-small); }
+/* a segunda frase começa na segunda coluna dos três blocos de cima */
+.online { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--col-gap); margin-top: var(--s5); line-height: 1.4; }
+.online p + p { grid-column: 2 / -1; max-width: 560px; color: var(--ink-60); text-wrap: balance; }
+.garantia h3, .extras h3 { text-wrap: balance; margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* --- Quem faz --- */
 /* a foto ocupa a primeira das três colunas, e o texto começa na segunda */
@@ -205,10 +211,10 @@
 /* colunas pelo número de cartões: funciona com dois ou com três */
 .cartoes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--col-gap); }
 .cartoes > div { display: flex; flex-direction: column; padding: var(--s3); border: var(--hairline) solid var(--rule); transition: opacity 600ms var(--ease) calc(var(--i) * 90ms), transform 700ms var(--ease) calc(var(--i) * 90ms), border-color var(--fast) var(--ease); }
-.cartoes h4 { margin-bottom: var(--s1); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.cartoes h4 { margin-bottom: var(--s1); font-size: var(--t-medium); font-weight: 500; line-height: 1.3; }
 .cartoes p { max-width: 360px; color: var(--ink-60); line-height: 1.4; text-wrap: balance; }
-.cartoes .condicao { margin-top: auto; padding-top: var(--s4); font-size: var(--t-small); }
-.cartoes b { display: block; margin-bottom: 4px; font-size: var(--t-medium); font-weight: 500; color: var(--ink); }
+.cartoes .condicao { margin-top: auto; padding-top: var(--s3); font-size: var(--t-small); }
+.cartoes b { display: block; margin-bottom: 4px; font-size: var(--t-small); font-weight: 500; color: var(--ink); }
 [data-cena="espera"].cartoes > div { opacity: 0; transform: translateY(20px); transition: none; }
 @media (hover: hover) {
   .cartoes > div:hover { border-color: var(--lit); }
@@ -239,6 +245,8 @@
   .cabeca p { padding-top: 0; }
   .terceira h2 { grid-column: auto; max-width: none; }
   .publico p { max-width: none; }
+  .online { grid-template-columns: 1fr; }
+  .online p + p { grid-column: auto; }
   .item, .oferta, .garantia { grid-template-columns: 1fr; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }

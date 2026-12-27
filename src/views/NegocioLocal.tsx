@@ -62,14 +62,15 @@ export default function NegocioLocal() {
         <section className={`section ${s.abertura}`}>
           <div className={s.coluna}>
             <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span> <span>Pronto em 7 dias</span></p>
-            <h1 className="h2">Se alguém procurar pelo seu serviço no ChatGPT, seu negócio aparece?</h1>
+            <h1 className="h2">Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
-              Hoje quem quer comprar pergunta nas buscas e nas IAs e escolhe outro no seu lugar. Eu deixo seu negócio fácil de achar, pra essa venda ser sua.
+              Eu monto sua presença digital em 7 dias: Google, Instagram, página, WhatsApp e anúncio. Quem já está procurando te acha mais fácil, e a venda pode ser sua.
             </p>
             <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
               <PillButton href="#passos" secundario>Ver como funciona</PillButton>
             </Botoes>
+            <p className={s.condicoes}>{"Preço fechado\u00a0· Sem mensalidade\u00a0· Você aprova antes de ir ao ar"}</p>
             <div className={s.video}><VagaVideo /></div>
             <dl className={s.ficha}>
               {FICHA.map((f) => <div key={f.rotulo}><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}
@@ -150,6 +151,7 @@ export default function NegocioLocal() {
                 <div key={d.titulo} style={i(n)}>
                   <h3>{d.titulo}</h3>
                   <p>{d.texto}</p>
+                  <p className={s.pecas}>{d.pecas}</p>
                 </div>
               ))}
             </Cena>
@@ -194,7 +196,10 @@ export default function NegocioLocal() {
                 </div>
               ))}
             </Cena>
-            <p className={s.online}>Atendimento 100% online, em todo o Brasil.</p>
+            <div className={s.online}>
+              <p>Atendimento 100% online, em todo o Brasil.</p>
+              <p>Pra negócio que já atende e pode investir uns R$ 30 por dia em anúncio. Não é pra quem ainda está tirando a ideia do papel.</p>
+            </div>
           </div>
         </section>
 
@@ -274,7 +279,7 @@ export default function NegocioLocal() {
               </p>
             </div>
             <div className={s.extras}>
-              <h3>Extras, só se fizer sentido</h3>
+              <h3>Depois da estrutura pronta, se fizer sentido</h3>
               <Cena className={s.cartoes}>
                 {EXTRAS.map((e, n) => (
                   <div key={e.titulo} style={i(n)}>

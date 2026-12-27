@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     title: TITULO,
     description: DESCRICAO,
-    images: [{ url: "/og/negocio-local.jpg", width: 1200, height: 630, alt: "Se alguém procurar pelo seu serviço no ChatGPT, seu negócio aparece? Rodrigo Bondioli" }],
+    images: [{ url: "/og/negocio-local.jpg?v=2", width: 1200, height: 630, alt: "Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece? Rodrigo Bondioli" }],
   },
   robots: { index: NO_AR, follow: true },
 }
