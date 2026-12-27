@@ -6,7 +6,12 @@
   gap: var(--s3);
 }
 
-.label {
+/* o rótulo de seção da /work: pequeno e cinza, sem caixa alta */
+.wrap .label {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-60);
   padding-bottom: var(--s2);
   border-bottom: var(--hairline) solid var(--rule);
 }

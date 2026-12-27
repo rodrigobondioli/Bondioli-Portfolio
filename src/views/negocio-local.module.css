@@ -1,61 +1,59 @@
-/* /negocio-local (26/12/2026). Tudo em tokens do globals: --s1 a --s7, os
-   três tamanhos de texto, canto vivo. Entre seções --s7, título → conteúdo
-   --s5. Os únicos cantos redondos são de botão e de interface desenhada. */
+/* /negocio-local (26/12/2026; refeita na régua da /work em 27/12, pedido do
+   Rodrigo). Tudo em tokens do globals: --s1 a --s7, --col-gap entre colunas,
+   os três tamanhos de texto e o .h3 nos títulos. Texto à esquerda, fio de
+   1px em --rule, canto vivo. Só botão e os cartões dos passos (e a
+   interface desenhada neles) são redondos. */
 
-.pagina > section { padding-bottom: var(--s7); }
-/* uma largura só para todos os blocos da página (pedido do Rodrigo);
-   texto corrido e subtítulo têm a medida de leitura deles, centralizados */
-.coluna { width: 100%; max-width: 1280px; margin-inline: auto; }
-.abertura h1 { max-width: 1040px; margin-inline: auto; }
+/* entre seções, o mesmo que separa os blocos da /work: respiro, fio, respiro */
+.pagina > section { padding-block: 0; }
+/* uma largura só para todos os blocos da página (pedido do Rodrigo) */
+.coluna { width: 100%; max-width: 1280px; margin-inline: auto; padding-block: var(--s6); }
+.pagina > section + section .coluna { border-top: var(--hairline) solid var(--rule); }
 .miudo { font-size: var(--t-small); line-height: 1.5; color: var(--ink-60); }
 .grande { font-size: var(--t-large); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
 
-.cabeca { max-width: 40rem; margin: 0 auto var(--s5); text-align: center; }
-.cabeca[data-larga] { max-width: 52rem; }
-.cabeca p { margin-top: var(--s2); color: var(--ink-60); text-wrap: balance; }
-.cabeca em { font-style: normal; color: var(--lit); }
+.cabeca { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); row-gap: var(--s2); align-items: start; margin-bottom: var(--s5); }
+.cabeca h2, .fecho h2, .bio h2 { margin: 0; text-transform: none; text-wrap: balance; scroll-margin-top: var(--s6); }
+.cabeca p { padding-top: 6px; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
+.cabeca em { font-style: normal; color: var(--ink); }
+
+/* --- Ações: o botão do site e o secundário, só contorno --- */
+.botoes { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+.botoes .contorno { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-25); }
+@media (hover: hover) {
+  .botoes .contorno:hover { background: transparent; color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); }
+}
 
 /* --- Abertura --- */
-.abertura { padding-top: calc(var(--gutter) + var(--s6)); text-align: center; }
-.pino { margin-inline: auto; overflow: visible; }
-.pino ellipse { stroke: var(--lit); transform-origin: 48px 76px; animation: onda 3s var(--ease) infinite; }
-.pino ellipse:nth-child(2) { animation-delay: 0.2s; }
-.pino ellipse:nth-child(3) { animation-delay: 0.4s; }
-.pino g { transform-origin: 48px 76px; animation: cai 900ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
-.pino g path { fill: var(--lit); }
-.pino g circle { fill: var(--bg); }
-@keyframes cai { from { transform: translateY(-64px) scale(0.8); opacity: 0; } }
-@keyframes onda { 0% { opacity: 0; transform: scale(0.7); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.1); } }
-.rotulo { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.3; color: var(--lit); }
+.abertura .coluna { padding-top: calc(var(--gutter) + var(--s6)); }
+.rotulo { font-size: var(--t-small); line-height: 1.3; color: var(--lit); }
 /* título e apoio em duas linhas cada no computador (pedido do Rodrigo, 26/12) */
-.abertura h1 { margin: var(--s2) auto var(--s3); }
-.apoio { max-width: 52rem; margin-inline: auto; color: var(--ink-60); text-wrap: balance; }
+.abertura h1 { max-width: 1040px; margin: var(--s2) 0 var(--s3); }
+.apoio { max-width: 52rem; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
+.abertura .botoes { margin-top: var(--s4); }
 .video { margin-top: var(--s5); }
-/* preço e convite só na oferta, depois de a página explicar o serviço
-   (pedido do Rodrigo, 26/12) */
-.abertura .ficha { margin-top: var(--s4); }
-/* aqui o rótulo é o título do card e o valor é uma frase */
-.abertura .ficha dt { font-size: var(--t-medium); font-weight: 500; color: var(--ink); }
-/* a medida mantém o mesmo número de linhas nos três cards */
-.abertura .ficha dd { max-width: 298px; font-weight: 400; line-height: 1.4; color: var(--ink-60); }
 
-.ficha { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid var(--rule); text-align: left; }
-.ficha > div { padding: var(--s3); }
-.ficha > div + div { border-left: 1px solid var(--rule); }
-.ficha dt { font-size: var(--t-small); line-height: 1.3; color: var(--ink-60); }
-.ficha dd { margin: var(--s1) 0 0; font-weight: 500; line-height: 1.3; }
+/* três colunas abertas, cada uma pendurada num fio */
+.ficha, .publico { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); margin: 0; }
+.ficha { margin-top: var(--s5); }
+.ficha > div, .publico > div { padding-top: var(--s3); border-top: var(--hairline) solid var(--rule); }
+.ficha dt { font-weight: 500; line-height: 1.3; }
+/* a medida mantém o mesmo número de linhas nos três */
+.ficha dd { max-width: 298px; margin: var(--s1) 0 0; line-height: 1.4; color: var(--ink-60); }
 
 /* --- Células: no hover, só o ícone se mexe (o brilho que seguia o mouse
    saiu a pedido do Rodrigo, 26/12) --- */
-.dores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; background: var(--rule); }
-.dor { padding: var(--s3); background: var(--bg); }
+/* o card da /work: quadro de fio cinza, sem fundo, com o vão das colunas */
+.dores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+.dor { padding: var(--s3); border: var(--hairline) solid var(--rule); }
 .dor h3 { margin: var(--s4) 0 var(--s1); font-size: var(--t-medium); font-weight: 500; line-height: 1.3; }
 .dor p { color: var(--ink-60); line-height: 1.4; }
 .dores .dor p { max-width: 298px; }
-.dor svg { color: var(--lit); overflow: visible; }
-.dor > * { transition: opacity 700ms var(--ease) calc(var(--i) * 70ms), transform 700ms var(--ease) calc(var(--i) * 70ms); }
+.dor svg { overflow: visible; }
+.dor > * { transition: color var(--fast) var(--ease), opacity 700ms var(--ease) calc(var(--i) * 70ms), transform 700ms var(--ease) calc(var(--i) * 70ms); }
 [data-cena="espera"] .dor > * { opacity: 0; transform: translateY(16px); }
 @media (hover: hover) {
+  .dor:hover svg { color: var(--lit); }
   .dor [data-m] { transform-box: fill-box; transform-origin: center; }
   .dor:hover [data-m="gira"] { animation: gira 900ms var(--ease); }
   .dor:hover [data-m="pisca"] { animation: pisca 900ms steps(2) 1; }
@@ -72,12 +70,12 @@
 @keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* --- As duas pilhas: os blocos caem um a um --- */
-.pilhas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
-.pilhas h3 { font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; text-align: center; }
-.pilhas h3 + p { margin-block: var(--s1) var(--s4); font-size: var(--t-small); text-align: center; color: var(--ink-60); }
-.pilha { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 312px; margin-bottom: var(--s3); border-bottom: 1px solid var(--ink-25); }
+.pilhas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
+.pilhas h3 { font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.pilhas h3 + p { margin-block: var(--s1) var(--s4); font-size: var(--t-small); color: var(--ink-60); }
+.pilha { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; height: 312px; margin-bottom: var(--s3); border-bottom: 1px solid var(--ink-25); }
 .pilha li { width: calc(56% + var(--w) * 7%); transition: opacity 200ms linear calc(var(--i) * 130ms), transform 650ms cubic-bezier(0.34, 1.3, 0.64, 1) calc(var(--i) * 130ms); }
-.pilha span { display: grid; place-items: center; height: 48px; padding-inline: var(--s1); font-size: var(--t-small); font-weight: 500; line-height: 1.2; text-align: center; transition: transform var(--slow) var(--ease); }
+.pilha span { display: flex; align-items: center; height: 48px; padding-inline: var(--s2); font-size: var(--t-small); font-weight: 500; line-height: 1.2; transform-origin: 0 50%; transition: transform var(--slow) var(--ease); }
 [data-cena="espera"] .pilha li { opacity: 0; transform: translateY(-160px) rotate(-4deg); }
 .pacote .pilha span { background: var(--accent); color: #101010; }
 .comum .pilha span { border: 1px dashed var(--ink-25); color: var(--ink-60); }
@@ -94,14 +92,14 @@
 .lista svg { flex: none; margin-top: 3px; color: var(--lit); }
 .lista li > i { flex: none; width: 10px; height: 1.5px; margin: 11px 3px 0; background: var(--ink-25); }
 :global(.on-accent) .lista svg { color: #101010; }
-/* as linhas da comparação: centralizadas sob a pilha, sem tique nem traço,
+/* as linhas da comparação: sem tique nem traço,
    com o fio na mesma altura dos dois lados pra cada par ler junto. O fio
    tracejado repete a pilha solta */
-.pares li { display: grid; place-items: center; padding-block: 12px; border-top: 1px solid var(--ink-25); line-height: 1.4; text-align: center; text-wrap: balance; }
+.pares li { padding-block: 12px; border-top: 1px solid var(--rule); line-height: 1.4; }
 .comum .pares li { border-top-style: dashed; color: var(--ink-60); }
 
 /* --- Os passos: cartões com colagem (components/local/Colagem) --- */
-.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
 .passo { overflow: hidden; border-radius: 24px; background: var(--card); transition: translate 500ms var(--ease); }
 .passoTexto { padding: var(--s4) var(--s3) 40px; text-align: center; }
 .passoTexto p:first-child { font-size: var(--t-small); color: var(--lit); }
@@ -114,52 +112,36 @@
 }
 
 /* --- O que você recebe: a faixa do diagnóstico e cinco linhas --- */
-.destaque { margin-bottom: var(--s3); padding: var(--s4); border-radius: 24px; background: var(--accent); }
+.destaque { padding: var(--s4); background: var(--accent); }
 .destaque h3, .item h3 { margin-bottom: 4px; font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .destaque p { margin-bottom: var(--s4); color: rgba(16, 16, 16, 0.7); }
 .destaque .rotulos { grid-template-columns: repeat(4, 1fr); }
-.item { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s4); padding-block: 40px; border-bottom: 1px solid var(--rule); }
-.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.item { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); padding-block: var(--s4); border-bottom: var(--hairline) solid var(--rule); }
 .item p { color: var(--ink-60); }
-.rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--s4); margin: 0; padding: 0; list-style: none; }
-.rotulos li { display: flex; align-items: center; gap: 14px; line-height: 1.3; transition: opacity 500ms var(--ease) calc(var(--i) * 90ms), transform 600ms var(--ease) calc(var(--i) * 90ms); }
+.rotulos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--col-gap); margin: 0; padding: 0; list-style: none; }
+.rotulos li { display: flex; align-items: center; gap: 12px; line-height: 1.3; transition: opacity 500ms var(--ease) calc(var(--i) * 90ms), transform 600ms var(--ease) calc(var(--i) * 90ms); }
 .rotulos svg { flex: none; overflow: visible; }
-.item .rotulos svg { box-sizing: content-box; padding: 11px; border-radius: 12px; background: var(--card); color: var(--lit); transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.item .rotulos svg { transition: color var(--fast) var(--ease); }
 /* cada ícone se desenha na entrada, um depois do outro */
 .rotulos [data-risco] { stroke-dasharray: 1; transition: stroke-dashoffset 900ms var(--ease) calc(150ms + var(--i) * 90ms); }
 [data-cena="espera"] .rotulos li { opacity: 0; transform: translateY(12px); }
 [data-cena="espera"] .rotulos [data-risco] { stroke-dashoffset: 1; }
 @media (hover: hover) {
-  .item .rotulos li:hover svg { background: var(--accent); color: #101010; }
+  .item .rotulos li:hover svg { color: var(--lit); }
 }
 [data-cena="espera"] .lista [data-certo] { stroke-dashoffset: 1; }
 
-/* --- Pra quem é --- */
-.publico { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
-.publico > div { padding: var(--s5) var(--s4) var(--s4); border-radius: 24px; background: var(--card); transition: opacity 600ms var(--ease) calc(var(--i) * 110ms), transform 800ms var(--ease) calc(var(--i) * 110ms); }
-.publico svg { display: block; width: 192px; max-width: 100%; margin: 0 auto var(--s5); overflow: visible; color: var(--lit); }
-.publico h3 { margin-bottom: var(--s1); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+/* --- Pra quem é: só texto, fio e respiro (os desenhos saíram em 27/12) --- */
+.publico > div { transition: opacity 600ms var(--ease) calc(var(--i) * 110ms), transform 800ms var(--ease) calc(var(--i) * 110ms); }
+.publico h3 { margin-bottom: var(--s2); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .publico p { max-width: 300px; color: var(--ink-60); line-height: 1.4; }
-.publico [data-traco] { stroke-dasharray: 1; transition: stroke-dashoffset 1.3s var(--ease) calc(250ms + var(--i) * 180ms); }
 [data-cena="espera"].publico > div { opacity: 0; transform: translateY(24px); transition: none; }
-[data-cena="espera"].publico [data-traco] { stroke-dashoffset: 1; transition: none; }
-.publico [data-d] { transform-box: fill-box; transition: transform 700ms var(--ease); }
-@media (hover: hover) {
-  .publico > div:hover [data-d="ponteiro"] { transform: rotate(360deg); }
-  .publico > div:hover [data-d="certo"] path, .publico > div:hover path[data-d="certo"] { animation: traca 700ms var(--ease); }
-  .publico > div:hover [data-d="porta"] { transform: scaleX(0.45); }
-  .publico > div:hover [data-d="toldo"] { transform: translateY(-3px); }
-  .publico > div:hover [data-d="carro"] { transform: translateX(10px); }
-  .publico > div:hover [data-d="pino"] { transform: translateY(-6px); }
-}
-/* o ponteiro gira no centro do relógio; a porta abre pela dobradiça */
-.publico [data-d="ponteiro"] { transform-origin: 0 71%; }
-.publico [data-d="porta"] { transform-origin: 0 50%; }
 .garantia h3, .extras h3 { margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* --- Quem faz --- */
-.quem { display: grid; grid-template-columns: 380px 1fr; gap: var(--s5); }
-.foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); transition: clip-path 1s var(--ease); clip-path: inset(0); }
+/* a foto ocupa a primeira das três colunas, e o texto começa na segunda */
+.quem { display: grid; grid-template-columns: calc((100% - 2 * var(--col-gap)) / 3) 1fr; gap: var(--col-gap); }
+.foto { max-width: 380px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); transition: clip-path 1s var(--ease); clip-path: inset(0); }
 .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 [data-cena="espera"] .foto { clip-path: inset(0 0 100% 0); }
 [data-cena="espera"] .foto img { transform: scale(1.08); }
@@ -170,11 +152,12 @@
 .bio q::before, .bio q::after { color: var(--lit); }
 .bio header p { margin-top: var(--s3); }
 .bio > div { display: flex; flex-direction: column; gap: var(--s2); max-width: 40rem; line-height: 1.5; text-wrap: pretty; }
-.bio > div p:last-child { color: var(--lit); text-wrap: balance; }
+.bio > div p:last-child { color: var(--ink); text-wrap: balance; }
+/* os cards de número da /work: valor no alto, legenda no pé */
 .numeros { margin-block: var(--s5); }
-.numeros > div { display: flex; flex-direction: column; padding-block: var(--s4); text-align: center; }
-.numeros dd { margin: 0 0 var(--s1); font-size: var(--t-h2); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.numeros dt { text-wrap: balance; }
+.numeros > div { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s5); padding: var(--s3); border: var(--hairline) solid var(--rule); }
+.numeros dd { max-width: none; margin: 0; font-size: var(--t-h3); font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.numeros dt { font-size: var(--t-small); font-weight: 400; line-height: 1.35; color: var(--ink-60); }
 
 /* --- A oferta --- */
 .oferta { --bg: #f1f1f1; --card: rgba(16, 16, 16, 0.12); display: grid; grid-template-columns: 1fr 1fr; background: var(--accent); }
@@ -185,13 +168,13 @@
 .oferta .lista [data-certo] { stroke-dasharray: 1; transition: stroke-dashoffset 450ms var(--ease) calc(200ms + var(--i) * 130ms); }
 .valor { font-size: var(--t-h2); font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .oferta .miudo { color: rgba(16, 16, 16, 0.7); }
-.garantia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); padding-block: var(--s5); }
+.garantia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); padding-block: var(--s5); }
 .garantia p { color: var(--ink-60); }
 .extras { padding-top: var(--s5); border-top: 1px solid var(--rule); }
 
 /* colunas pelo número de cartões: funciona com dois ou com três */
-.cartoes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s3); }
-.cartoes > div { display: flex; flex-direction: column; padding: var(--s4); border: 1px solid var(--rule); border-radius: 24px; transition: opacity 600ms var(--ease) calc(var(--i) * 90ms), transform 700ms var(--ease) calc(var(--i) * 90ms), border-color var(--fast) var(--ease); }
+.cartoes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--col-gap); }
+.cartoes > div { display: flex; flex-direction: column; padding: var(--s3); border: var(--hairline) solid var(--rule); transition: opacity 600ms var(--ease) calc(var(--i) * 90ms), transform 700ms var(--ease) calc(var(--i) * 90ms), border-color var(--fast) var(--ease); }
 .cartoes h4 { margin-bottom: var(--s1); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 .cartoes p { max-width: 360px; color: var(--ink-60); line-height: 1.4; text-wrap: balance; }
 .cartoes .condicao { margin-top: auto; padding-top: var(--s4); font-size: var(--t-small); }
@@ -202,14 +185,10 @@
 }
 
 /* --- Fecho e rodapé --- */
-.fecho .coluna { display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
-.botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
-/* o secundário: só o contorno, na mesma altura do botão do site */
-.botoes .contorno { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-25); }
-@media (hover: hover) {
-  .botoes .contorno:hover { background: transparent; color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); }
-}
-.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); font-size: var(--t-small); color: var(--ink-60); }
+/* a linha do convite da /work: título de um lado, ações do outro */
+.fecho .coluna { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4) var(--s5); }
+.fecho .botoes { margin-top: 0; }
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); padding-inline: max(var(--gutter), calc((100% - 1280px) / 2)); font-size: var(--t-small); color: var(--ink-60); }
 .rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 
 @media (max-width: 1100px) {
@@ -221,13 +200,13 @@
   .pares li { min-height: calc(2.8em + 25px); }
   .destaque .rotulos { grid-template-columns: 1fr 1fr; }
   .cartoes { grid-auto-flow: row; gap: var(--s2); }
-  .publico { grid-template-columns: 1fr; gap: var(--s2); }
-  .publico > div { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: var(--s4); padding: var(--s4); }
-  .publico svg { margin: 0; }
-  .publico p { max-width: none; }
 }
 @media (max-width: 900px) {
   .dores { grid-template-columns: 1fr 1fr; }
+  .cabeca, .publico { grid-template-columns: 1fr; }
+  .cabeca { margin-bottom: var(--s4); }
+  .cabeca p { padding-top: 0; }
+  .publico p { max-width: none; }
   .item, .oferta, .garantia { grid-template-columns: 1fr; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }
@@ -238,17 +217,14 @@
   .passoTexto { padding: var(--s4) var(--s3); text-align: center; }
   /* .dores em uma coluna: na largura toda, os seis textos dão duas linhas */
   .pilhas, .quem, .ficha, .dores, .rotulos, .destaque .rotulos { grid-template-columns: 1fr; }
-  .abertura .ficha dd, .dores .dor p { max-width: none; }
+  .ficha dd, .dores .dor p { max-width: none; }
   .comum .pilha { height: 128px; }
-  .ficha > div + div { border-left: 0; border-top: 1px solid var(--rule); }
-  .ficha > div { padding: var(--s2); }
+  .numeros > div { gap: var(--s3); }
   .foto { width: 240px; }
   .dor { padding: var(--s2); }
   .dor h3 { margin-top: var(--s2); }
   .destaque { padding: var(--s3); }
   .rotulos { row-gap: var(--s2); }
-  .botoes { flex-direction: column; align-self: stretch; }
-  .publico > div { display: block; padding: var(--s4) var(--s3) var(--s3); }
-  .publico svg { width: 144px; margin: 0 auto var(--s4); }
+  .botoes { flex-direction: column; width: 100%; }
   .oferta > div { padding: var(--s3) var(--s2); }
 }

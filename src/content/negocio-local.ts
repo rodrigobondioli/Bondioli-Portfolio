@@ -31,6 +31,10 @@ export function contato(mensagem: string) {
 }
 
 export const QUERO = "Oi! Quero a Estrutura de Presença Local pro meu negócio."
+/* Uma mensagem por posição: pelo texto o Rodrigo sabe de onde a pessoa veio. */
+export const FALAR = "Oi, Rodrigo! Acabei de abrir a página da Estrutura de Presença Local e quero falar sobre o meu negócio."
+export const ITENS_VISTOS = "Oi, Rodrigo! Vi tudo o que vem na Estrutura de Presença Local e quero pro meu negócio."
+export const CONHECER = "Oi, Rodrigo! Li a sua história na página da Estrutura de Presença Local e quero conversar com você."
 export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local e tenho uma dúvida: "
 
 export const FICHA = [
@@ -162,9 +166,9 @@ export const ITENS: Entrega[] = [
 ]
 
 export const PUBLICO = [
-  { desenho: "agenda", titulo: "Atende com hora marcada", texto: "Clínica, estética, salão, barbearia, estúdio de tatuagem." },
-  { desenho: "porta", titulo: "Recebe cliente na porta", texto: "Bar, restaurante, loja de bairro, pet\u00a0shop, oficina." },
-  { desenho: "rota", titulo: "Presta serviço na região", texto: "Reforma, manutenção, instalação, atendimento em domicílio." },
+  { titulo: "Atende com hora marcada", texto: "Clínica, estética, salão, barbearia, estúdio de tatuagem." },
+  { titulo: "Recebe cliente na porta", texto: "Bar, restaurante, loja de bairro, pet\u00a0shop, oficina." },
+  { titulo: "Presta serviço na região", texto: "Reforma, manutenção, instalação, atendimento em domicílio." },
 ] as const
 
 /* Os dois primeiros são do Rodrigo (27/12). O da Tattoaria é o do case
