@@ -168,8 +168,6 @@
 .publico p { max-width: 300px; color: var(--ink-60); line-height: 1.4; }
 [data-cena="espera"].publico > div { opacity: 0; transform: translateY(24px); transition: none; }
 /* as peças do pacote por trás de cada coluna, na mesma altura */
-.publico > div:has(.pecas) { display: flex; flex-direction: column; }
-.publico .pecas { margin-top: auto; padding-top: var(--s2); font-size: var(--t-small); }
 /* a segunda frase começa na segunda coluna dos três blocos de cima */
 .online { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--col-gap); margin-top: var(--s5); line-height: 1.4; }
 .online p + p { grid-column: 2 / -1; max-width: 560px; color: var(--ink-60); text-wrap: balance; }
@@ -258,6 +256,7 @@
   /* .dores em uma coluna: na largura toda, os seis textos dão duas linhas */
   .pilhas, .quem, .ficha, .dores, .rotulos, .destaque .rotulos { grid-template-columns: 1fr; }
   .dores .dor p { max-width: none; }
+  .pares li { min-height: 0; }
   .comum .pilha { height: 128px; }
   .numeros > div { gap: var(--s3); }
   .foto { width: 240px; }

@@ -15,16 +15,16 @@ import StripReveal from "@/components/StripReveal"
 import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { SHOWCASE } from "@/content/showcase"
 import {
-  CAMINHO, CONHECER, contato, DEPOIS, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
+  CAMINHO, CONHECER, contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
   FOTOS_ROUPA, ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
 
 /**
  * /negocio-local (26/12/2026): a página de vendas da Estrutura de Presença
- * Local. A ordem das seções é a da página do Estêvão Soares, que o
- * Rodrigo escolheu pela clareza da oferta: abertura com vídeo, desafios,
- * comparação, passos, conteúdo, pra quem é, quem faz, oferta, perguntas e
+ * Local. A ordem segue a clareza da página do Estêvão Soares (27/12):
+ * abertura com vídeo, desafios, comparação, o que recebe, passos, quem faz,
+ * caso, pra quem é, oferta, perguntas e
  * fecho. Peças, tokens e tema são os do site; as microinterações seguem o
  * espírito do site do Orbness (demonstrar mexendo, não descrever).
  *
@@ -61,10 +61,10 @@ export default function NegocioLocal() {
         {/* Abertura */}
         <section className={`section ${s.abertura}`}>
           <div className={s.coluna}>
-            <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span> <span>Pronto em 7 dias</span></p>
-            <h1 className="h2">Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece?</h1>
+            <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span></p>
+            <h1 className="h2">{"Pare de perder cliente pra\u00a0quem só aparece melhor que\u00a0você."}</h1>
             <p className={s.apoio}>
-              Eu monto sua presença digital em 7 dias: Google, Instagram, WhatsApp e anúncio. Quem já está procurando te acha mais fácil, e a venda pode ser sua.
+              Em 7 dias, eu deixo seu negócio fácil de achar e de chamar.
             </p>
             <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
@@ -99,8 +99,8 @@ export default function NegocioLocal() {
         {/* A comparação */}
         <section className="section" aria-labelledby="diferenca">
           <div className={s.coluna}>
-            <Cabeca id="diferenca" titulo={"Não\u00a0é mais uma agência de\u00a0marketing. É\u00a0estrutura\u00a0pronta."}>
-              Agência genérica atende todo mundo do mesmo jeito. <em>Eu sou especialista em negócio local: entrega fechada, com começo, meio, fim e alguém de verdade respondendo por ela.</em>
+            <Cabeca id="diferenca" titulo={"Cansado de agência e\u00a0de\u00a0gestor\u00a0de\u00a0tráfego?"}>
+              Aqui é uma entrega fechada, com começo, meio e fim. <em>E quem responde por ela sou eu.</em>
             </Cabeca>
             <Cena className={s.pilhas}>
               {(["comum", "pacote"] as const).map((k) => (
@@ -121,49 +121,10 @@ export default function NegocioLocal() {
           </div>
         </section>
 
-        {/* Os passos */}
-        <section className="section" aria-labelledby="passos">
-          <div className={s.coluna}>
-            <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."} apoio="terceira">
-              Confirmação em minutos, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
-            </Cabeca>
-            <div className={s.passos}>
-              {PASSOS.map((p, n) => (
-                <Cena key={p.titulo} className={s.passo} style={i(n)}>
-                  <div className={s.passoTexto}>
-                    <p>{p.quando}</p>
-                    <h3>{p.titulo}</h3>
-                    <p>{p.texto}</p>
-                  </div>
-                  <div className={s.passoCena}><Colagem passo={n} /></div>
-                </Cena>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* O depois */}
-        <section className="section" aria-labelledby="depois">
-          <div className={s.coluna}>
-            <Cabeca id="depois" titulo={"No dia 8, o caminho até\u00a0você está\u00a0pronto."} />
-            <Cena className={s.publico}>
-              {DEPOIS.map((d, n) => (
-                <div key={d.titulo} style={i(n)}>
-                  <h3>{d.titulo}</h3>
-                  <p>{d.texto}</p>
-                  <p className={s.pecas}>{d.pecas}</p>
-                </div>
-              ))}
-            </Cena>
-          </div>
-        </section>
-
         {/* O pacote */}
         <section className="section" aria-labelledby="pacote">
           <div className={s.coluna}>
-            <Cabeca id="pacote" titulo="O que você recebe, item por item">
-              Escopo fechado. Preço fechado. Data fechada.
-            </Cabeca>
+            <Cabeca id="pacote" titulo="O que você recebe, item por item" />
             <Cena className={`on-accent ${s.destaque}`}>
               <h3>{DESTAQUE.titulo}</h3>
               <p>{DESTAQUE.chamada}</p>
@@ -182,23 +143,23 @@ export default function NegocioLocal() {
           </div>
         </section>
 
-        {/* Pra quem é */}
-        <section className="section" aria-labelledby="publico">
+        {/* Os passos */}
+        <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
-            <Cabeca id="publico" titulo="Para quem é" apoio="linha">
-              Negócios que já funcionam bem no boca a boca, <em>mas não querem mais depender só da sorte ou do movimento da rua.</em>
+            <Cabeca id="passos" titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."} apoio="terceira">
+              Confirmação em minutos, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
-            <Cena className={s.publico}>
-              {PUBLICO.map((p, n) => (
-                <div key={p.titulo} style={i(n)}>
-                  <h3>{p.titulo}</h3>
-                  <p>{p.texto}</p>
-                </div>
+            <div className={s.passos}>
+              {PASSOS.map((p, n) => (
+                <Cena key={p.titulo} className={s.passo} style={i(n)}>
+                  <div className={s.passoTexto}>
+                    <p>{p.quando}</p>
+                    <h3>{p.titulo}</h3>
+                    <p>{p.texto}</p>
+                  </div>
+                  <div className={s.passoCena}><Colagem passo={n} /></div>
+                </Cena>
               ))}
-            </Cena>
-            <div className={s.online}>
-              <p>Atendimento 100% online, em todo o Brasil.</p>
-              <p>Pra negócio que já atende e pode investir uns R$ 30 por dia em anúncio. Não é pra quem ainda está tirando a ideia do papel.</p>
             </div>
           </div>
         </section>
@@ -252,10 +213,31 @@ export default function NegocioLocal() {
           </div>
         </section>
 
+        {/* Pra quem é */}
+        <section className="section" aria-labelledby="publico">
+          <div className={s.coluna}>
+            <Cabeca id="publico" titulo="Para quem é" apoio="linha">
+              Negócios que já funcionam bem no boca a boca, <em>mas não querem mais depender só da sorte ou do movimento da rua.</em>
+            </Cabeca>
+            <Cena className={s.publico}>
+              {PUBLICO.map((p, n) => (
+                <div key={p.titulo} style={i(n)}>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </div>
+              ))}
+            </Cena>
+            <div className={s.online}>
+              <p>Atendimento 100% online, em todo o Brasil.</p>
+              <p>Pra negócio que já atende e pode investir uns R$ 30 por dia em anúncio. Não é pra quem ainda está tirando a ideia do papel.</p>
+            </div>
+          </div>
+        </section>
+
         {/* A oferta */}
         <section className="section" id="preco" aria-labelledby="oferta">
           <div className={s.coluna}>
-            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em 7\u00a0dias. Um\u00a0preço\u00a0só."} />
+            <Cabeca id="oferta" titulo={"Estrutura de Presença\u00a0Local: tudo\u00a0pronto\u00a0em\u00a07\u00a0dias. Um\u00a0preço\u00a0só."} />
             <Cena className={`on-accent ${s.oferta}`}>
               <div>
                 <h3>O que está incluso</h3>
