@@ -4,39 +4,27 @@ import { useEffect, useState } from "react"
 import PillButton from "@/components/PillButton"
 import s from "./BotaoFixo.module.css"
 
-/** O convite que acompanha a rolagem. Aparece só depois que a oferta (o
- *  data-convite de #preco) sai por cima e some onde já há outro à vista (data-convite). */
+/** O convite que acompanha a rolagem no celular (no computador ele não
+ *  aparece). Entra quando os botões da abertura saem por cima e fica até o
+ *  fecho chegar, sem sumir no meio. */
 export default function BotaoFixo({ href, children }: { href: string; children: string }) {
   const [aberto, setAberto] = useState(false)
   useEffect(() => {
-    const alvos = [...document.querySelectorAll<HTMLElement>("[data-convite]")]
-    const oferta = document.querySelector("#preco [data-convite]")
-    const vistos = new Set<Element>()
+    const topo = document.getElementById("convite-topo")
+    const fim = document.getElementById("convite-fim")
+    if (!topo || !fim) return
     let passou = false
-    const decide = () => setAberto(passou && vistos.size === 0)
+    let chegou = false
     const io = new IntersectionObserver((es) => {
       for (const e of es) {
-        if (e.isIntersecting) vistos.add(e.target)
-        else vistos.delete(e.target)
-        if (e.target === oferta) passou = e.boundingClientRect.bottom < 0
+        if (e.target === topo) passou = !e.isIntersecting && e.boundingClientRect.bottom < 0
+        else chegou = e.isIntersecting || e.boundingClientRect.top < 0
       }
-      decide()
+      setAberto(passou && !chegou)
     })
-    alvos.forEach((a) => io.observe(a))
-    // margem enorme pra cima: avisa também quando a pessoa pula direto do
-    // topo pra baixo (link, End), sem o convite passar pela tela
-    const acima = new IntersectionObserver(
-      ([e]) => {
-        passou = e.isIntersecting && e.boundingClientRect.bottom < 0
-        decide()
-      },
-      { rootMargin: "99999px 0px 0px 0px", threshold: [0, 1] }
-    )
-    if (oferta) acima.observe(oferta)
-    return () => {
-      io.disconnect()
-      acima.disconnect()
-    }
+    io.observe(topo)
+    io.observe(fim)
+    return () => io.disconnect()
   }, [])
   return (
     <div className={s.fixo} data-aberto={aberto || undefined} inert={!aberto}>
