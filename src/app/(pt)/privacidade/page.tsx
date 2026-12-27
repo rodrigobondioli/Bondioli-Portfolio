@@ -82,7 +82,6 @@ export default function Privacidade() {
                 <h2 className={s.h}>Por quanto tempo</h2>
                 <p>Os contatos de e-mail e o cadastro dos materiais ficam enquanto você quiser receber as novidades. Contrato e nota fiscal ficam pelo prazo que a lei exige.</p>
                 <p>Os acessos que você me deu são removidos em até 30 dias depois da entrega. As conversas, as fotos e os materiais que você me mandou ficam guardados por até 6 meses. Com o acompanhamento mensal, os dois prazos contam do fim dele.</p>
-                <p>O que está publicado na sua página fica no ar enquanto eu hospedar a página pra você.</p>
               </div>
 
               <div className={s.bloco}>
