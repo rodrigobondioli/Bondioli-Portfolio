@@ -187,7 +187,7 @@ export default function NegocioLocal() {
                 </header>
                 <div>
                   <p>Passei pela W/Brasil e pela McCann, liderei o design da Americanas.com e da Netshoes e ganhei uma Prata no Cannes Lions, o maior prêmio da publicidade no mundo.</p>
-                  <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem, que saiu na Veja e na Pequenas Empresas &amp;&nbsp;Grandes Negócios, na revista e no programa da Globo. Sei o que é depender de cliente entrando pela porta.</p>
+                  <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem, que saiu na Veja São Paulo e na Pequenas Empresas &amp;&nbsp;Grandes Negócios, na revista e no programa da Globo. Sei o que é depender de cliente entrando pela porta.</p>
                   <p>Hoje junto as duas coisas: a experiência das grandes marcas e a de dono, no seu negócio.</p>
                 </div>
               </div>
