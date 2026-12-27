@@ -142,10 +142,10 @@ export const ITENS: Entrega[] = [
     titulo: "WhatsApp",
     chamada: "Pra ninguém encontrar silêncio.",
     itens: [
-      { icone: "catalogo", texto: "Catálogo com até 10 serviços" },
+      { icone: "perfil", texto: "Perfil comercial completo" },
       { icone: "horario", texto: "Saudação e mensagem de ausência" },
-      { icone: "lista", texto: "Contatos em listas" },
       { icone: "ia", texto: "IA do WhatsApp, quando disponível" },
+      { icone: "certo", texto: "Testado antes de o anúncio rodar" },
     ],
   },
   {

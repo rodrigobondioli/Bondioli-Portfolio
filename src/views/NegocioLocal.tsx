@@ -187,7 +187,7 @@ export default function NegocioLocal() {
               {NUMEROS.map((n) => <div key={n.valor}><dd>{n.valor}</dd><dt>{n.rotulo}</dt></div>)}
             </dl>
             <Brands label="Marcas com que já trabalhei" />
-            <Botoes><PillButton href={contato(CONHECER)} secundario>Falar direto comigo</PillButton></Botoes>
+            <Botoes><PillButton href={contato(CONHECER)}>Falar direto comigo</PillButton></Botoes>
           </div>
         </section>
 
