@@ -188,12 +188,27 @@
 .garantia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); padding-block: var(--s5); }
 .garantia p { color: var(--ink-60); }
 .extras { padding-top: var(--s5); border-top: 1px solid var(--rule); }
-.extras li { display: grid; grid-template-columns: 1fr 2fr 1.5fr; gap: var(--s3); padding-block: var(--s2); border-top: 1px solid var(--rule); line-height: 1.4; }
-.extras b { font-weight: 500; }
-.extras span { color: var(--ink-60); }
+
+/* colunas pelo número de cartões: funciona com dois ou com três */
+.cartoes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s3); }
+.cartoes > div { display: flex; flex-direction: column; padding: var(--s4); border: 1px solid var(--rule); border-radius: 24px; transition: opacity 600ms var(--ease) calc(var(--i) * 90ms), transform 700ms var(--ease) calc(var(--i) * 90ms), border-color var(--fast) var(--ease); }
+.cartoes h4 { margin-bottom: var(--s1); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.cartoes p { max-width: 360px; color: var(--ink-60); line-height: 1.4; text-wrap: balance; }
+.cartoes .condicao { margin-top: auto; padding-top: var(--s4); font-size: var(--t-small); }
+.cartoes b { display: block; margin-bottom: 4px; font-size: var(--t-medium); font-weight: 500; color: var(--ink); }
+[data-cena="espera"].cartoes > div { opacity: 0; transform: translateY(20px); transition: none; }
+@media (hover: hover) {
+  .cartoes > div:hover { border-color: var(--lit); }
+}
 
 /* --- Fecho e rodapé --- */
 .fecho .coluna { display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
+.botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+/* o secundário: só o contorno, na mesma altura do botão do site */
+.botoes .contorno { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-25); }
+@media (hover: hover) {
+  .botoes .contorno:hover { background: transparent; color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); }
+}
 .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); font-size: var(--t-small); color: var(--ink-60); }
 .rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 
@@ -205,6 +220,7 @@
   /* aqui parte das linhas quebra em duas: todas com a mesma altura */
   .pares li { min-height: calc(2.8em + 25px); }
   .destaque .rotulos { grid-template-columns: 1fr 1fr; }
+  .cartoes { grid-auto-flow: row; gap: var(--s2); }
   .publico { grid-template-columns: 1fr; gap: var(--s2); }
   .publico > div { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: var(--s4); padding: var(--s4); }
   .publico svg { margin: 0; }
@@ -231,8 +247,8 @@
   .dor h3 { margin-top: var(--s2); }
   .destaque { padding: var(--s3); }
   .rotulos { row-gap: var(--s2); }
+  .botoes { flex-direction: column; align-self: stretch; }
   .publico > div { display: block; padding: var(--s4) var(--s3) var(--s3); }
   .publico svg { width: 144px; margin: 0 auto var(--s4); }
   .oferta > div { padding: var(--s3) var(--s2); }
-  .extras li { grid-template-columns: 1fr; gap: 4px; }
 }

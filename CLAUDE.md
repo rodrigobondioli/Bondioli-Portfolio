@@ -611,14 +611,15 @@ preço, WhatsApp e id do vídeo moram em `src/content/negocio-local.ts`;
 a página em `src/views/NegocioLocal.tsx`; as cenas em
 `src/components/local/`.
 
-- **Enquanto `WHATSAPP` estiver vazio**, os botões abrem um e-mail, a página
-  é noindex e fica fora do sitemap. Preencheu, ela entra no Google sozinha.
+- O WhatsApp entrou em 27/12, e com ele a página foi pro Google. **Se
+  `WHATSAPP` voltar a ficar vazio**, os botões abrem um e-mail e a página
+  volta a ser noindex, fora do sitemap.
 - **Enquanto `VIDEO_ID` estiver vazio**, a vaga mostra a foto com
   "Vídeo em breve".
 - A copy segue o documento do método: não prometer indicação da IA nem
   número de clientes, e nunca chamar a operação de agência.
-- As demonstrações são ilustrativas e usam negócio fictício. Não trocar por
-  "depois" com resultado sem um caso real.
+- As colagens e os desenhos são ilustrativos, com negócio fictício. Não
+  mostrar "depois" com resultado sem um caso real.
 
 ## Onde vai cada arquivo
 

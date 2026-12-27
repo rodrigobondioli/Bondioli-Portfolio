@@ -112,7 +112,7 @@ export default function NegocioLocal() {
         <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
             <Cabeca id="passos" larga titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
-              Confirmação na hora, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
+              Confirmação em minutos, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
             <div className={s.passos}>
               {PASSOS.map((p, n) => (
@@ -186,7 +186,7 @@ export default function NegocioLocal() {
                   <p className={s.grande}>Rodrigo Bondioli</p>
                 </header>
                 <div>
-                  <p>Passei pela W/Brasil e pela McCann, liderei o design da Americanas.com e da Netshoes e ganhei uma Prata no Cannes Lions, o maior prêmio da publicidade no mundo.</p>
+                  <p>Passei pela W/Brasil e pela McCann, liderei o design da Americanas.com, do Shoptime e da Netshoes e ganhei uma Prata no Cannes Lions, o maior prêmio da publicidade no mundo.</p>
                   <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem, que saiu na Veja São Paulo e na Pequenas Empresas &amp;&nbsp;Grandes Negócios, na revista e no programa da Globo. Sei o que é depender de cliente entrando pela porta.</p>
                   <p>Hoje junto as duas coisas: a experiência das grandes marcas e a de dono, no seu negócio.</p>
                 </div>
@@ -221,15 +221,21 @@ export default function NegocioLocal() {
             <div className={s.garantia}>
               <h3>Garantia de entrega em 7 dias</h3>
               <p>
-                Garanto os seis itens executados e conferidos em até 7 dias, contados da nossa conversa inicial e dos acessos liberados.
+                Garanto os seis itens executados e conferidos em até 7 dias, contados da nossa conversa de alinhamento e dos acessos liberados.
                 Se eu não fizer a minha parte nesse prazo, devolvo o valor. Número de clientes ou indicação da IA, ninguém honesto garante.
               </p>
             </div>
             <div className={s.extras}>
               <h3>Extras, só se fizer sentido</h3>
-              <ul>
-                {EXTRAS.map((e) => <li key={e.titulo}><b>{e.titulo}</b><span>{e.texto}</span><span>{e.preco}</span></li>)}
-              </ul>
+              <Cena className={s.cartoes}>
+                {EXTRAS.map((e, n) => (
+                  <div key={e.titulo} style={i(n)}>
+                    <h4>{e.titulo}</h4>
+                    <p>{e.texto}</p>
+                    <p className={s.condicao}><b>{e.preco}</b>{e.quando}</p>
+                  </div>
+                ))}
+              </Cena>
             </div>
           </div>
         </section>
@@ -246,8 +252,10 @@ export default function NegocioLocal() {
         <section className={`section ${s.fecho}`} aria-labelledby="fecho">
           <div className={s.coluna} data-convite="">
             <h2 id="fecho" className="h2">Seu concorrente já aparece. Falta você.</h2>
-            <PillButton href={comprar}>Quero essa estrutura</PillButton>
-            <p className={s.miudo}><a href={contato(DUVIDA)}>Ainda tenho uma dúvida</a></p>
+            <div className={s.botoes}>
+              <PillButton href={comprar}>Quero essa estrutura</PillButton>
+              <PillButton href={contato(DUVIDA)} className={s.contorno}>Tirar uma dúvida comigo</PillButton>
+            </div>
           </div>
         </section>
 

@@ -16,7 +16,7 @@
   flex: none;
   width: 16px;
   height: 16px;
-  transition: transform var(--slow) var(--ease);
+  transition: transform var(--slow) var(--ease), color var(--fast) var(--ease);
 }
 .lista i::before,
 .lista i::after {
@@ -33,6 +33,8 @@
 @media (hover: hover) {
   .lista button:hover { padding-left: var(--s1); }
   .lista li:not([data-aberta]) button:hover i { transform: rotate(90deg); }
+  /* o + e o − acendem com o mouse na linha toda */
+  .lista button:hover i { color: var(--lit); }
 }
 .caixa {
   display: grid;
@@ -41,5 +43,6 @@
   transition: grid-template-rows 500ms var(--ease), visibility 0s 500ms;
 }
 .caixa > div { overflow: hidden; }
-.caixa p { max-width: 42em; padding-bottom: var(--s3); color: var(--ink-60); }
+/* a resposta vai até perto do + (27/12, pedido do Rodrigo) */
+.caixa p { padding: 0 clamp(40px, 10%, 132px) var(--s3) 0; color: var(--ink-60); line-height: 1.5; text-wrap: pretty; }
 .lista [data-aberta] .caixa { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
