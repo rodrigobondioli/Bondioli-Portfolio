@@ -16,6 +16,10 @@
 .cabeca h2, .fecho h2, .bio h2 { margin: 0; text-transform: none; text-wrap: balance; scroll-margin-top: var(--s6); }
 .cabeca p { padding-top: 6px; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .cabeca em { font-style: normal; color: var(--ink); }
+/* o apoio numa linha só, na base do título, terminando na borda da última
+   coluna (27/12, pedido do Rodrigo) */
+.linha { grid-template-columns: auto 1fr; align-items: baseline; }
+.linha p { padding-top: 0; text-align: right; white-space: nowrap; }
 
 /* --- Ações: o botão do site e o secundário, só contorno --- */
 .botoes { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
@@ -196,6 +200,8 @@
 .rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 
 @media (max-width: 1100px) {
+  .linha { grid-template-columns: 1fr; }
+  .linha p { text-align: left; white-space: normal; }
   /* os passos deitam: texto de um lado, colagem do outro */
   .passos { grid-template-columns: 1fr; }
   .passo { --i: 0 !important; display: grid; grid-template-columns: 1fr 400px; align-items: center; }
