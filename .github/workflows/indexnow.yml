@@ -1,0 +1,33 @@
+# Avisa o Bing (IndexNow) quando a /negocio-local muda. Grátis e sem segredo:
+# a chave do IndexNow é pública por regra, fica num arquivo aberto do site.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/negocio-local.ts"
+      - "src/views/NegocioLocal.tsx"
+      - "src/app/(pt)/negocio-local/page.tsx"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Espera a Hostinger publicar e avisa
+        env:
+          CHAVE: fc15e7aed7cc22c9c002fc44f58847f1
+          SITE: https://rodrigobondioli.com
+        run: |
+          sleep 300
+          for i in $(seq 1 10); do
+            [ "$(curl -s "$SITE/$CHAVE.txt")" = "$CHAVE" ] && break
+            sleep 30
+          done
+          codigo=$(curl -s -o resposta.txt -w "%{http_code}" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"rodrigobondioli.com\",\"key\":\"$CHAVE\",\"keyLocation\":\"$SITE/$CHAVE.txt\",\"urlList\":[\"$SITE/negocio-local\"]}")
+          echo "IndexNow respondeu $codigo"; cat resposta.txt
+          [ "$codigo" = 200 ] || [ "$codigo" = 202 ]

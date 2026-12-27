@@ -125,3 +125,6 @@
   color: var(--ink-60);
 }
 .secao + * { margin-top: calc(var(--s4) - var(--s6)); }
+
+/* o link pra /negocio-local no pé da /pt/work (27/12) */
+.local { margin: var(--s4) 0 0; font-size: var(--t-small); line-height: 1.3; }

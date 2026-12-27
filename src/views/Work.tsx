@@ -10,6 +10,7 @@ import { SHOWCASE } from "@/content/showcase"
 import PillButton from "@/components/PillButton"
 import { caseTattoaria } from "@/content/cases/tattoaria"
 import { dict, href, type Lang } from "@/i18n"
+import { CAMINHO } from "@/content/negocio-local"
 import s from "./work.module.css"
 
 export default function Work({ lang }: { lang: Lang }) {
@@ -124,6 +125,8 @@ export default function Work({ lang }: { lang: Lang }) {
 
             {/* fim da página: o convite pro contato (17/10, auditoria) */}
             <ConviteContato lang={lang} />
+            {/* só na versão em português: a página de vendas só existe nela */}
+            {lang === "pt" ? <p className={s.local}><a href={CAMINHO}>Presença digital para negócios locais</a></p> : null}
           </div>
         </section>
       </main>

@@ -35,6 +35,7 @@
   color: var(--ink-60);
   text-wrap: pretty;
 }
+.bloco b { font-weight: 500; color: var(--ink); }
 .data {
   margin: 0;
   font-size: var(--t-small);
