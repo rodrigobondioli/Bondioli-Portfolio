@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { ScrollSpinLogo, SpinningLogo } from "./Logo"
 import TextRoll from "./TextRoll"
 import ThemeToggle from "./ThemeToggle"
-import { SOCIAL } from "@/lib/redes"
+import Redes from "./Redes"
 import { soltarScroll, travarScroll } from "@/lib/lenis"
 import { dict, href, type Lang } from "@/i18n"
 import styles from "./SiteNav.module.css"
@@ -240,24 +240,7 @@ export default function NavRail({
           </ul>
           )}
 
-          <ul className={styles.icons}>
-            {SOCIAL.map(({ label, href: url, d }) => (
-              <li key={label}>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`no-underline ${styles.icon}`}
-                  aria-label={label}
-                  title={label}
-                >
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                    <path d={d} fill="currentColor" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Redes />
 
         </nav>
       </div>

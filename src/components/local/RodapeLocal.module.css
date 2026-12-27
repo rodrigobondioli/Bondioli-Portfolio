@@ -1,2 +1,10 @@
 .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); padding-block: var(--gutter); padding-inline: max(var(--gutter), calc((100% - 1280px) / 2)); font-size: var(--t-small); color: var(--ink-60); }
 .rodape span:last-child { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
+/* área de toque maior, sem mudar o desenho */
+.redes a { padding: 14px 8px; margin: -14px -8px; }
+/* a mesma largura em que a linha pequena vai pra baixo da marca: o canto de
+   baixo à esquerda, como na barra da /work (27/12, pedido do Rodrigo). O
+   z-index 1 deixa as fotos de tela cheia do caso passarem por cima. */
+@media (min-width: 1640px) {
+  .rodape .redes { position: fixed; bottom: var(--gutter); left: var(--gutter); z-index: 1; }
+}
