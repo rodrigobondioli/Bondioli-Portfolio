@@ -16,7 +16,7 @@ import VideoForaDaTela from "@/components/VideoForaDaTela"
 import { SHOWCASE } from "@/content/showcase"
 import {
   CAMINHO, CONHECER, contato, DEPOIS, DESTAQUE, DORES, DUVIDA, EXTRAS, FALAR, FICHA, INCLUSO,
-  FOTOS_ROUPA, ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO, WHATSAPP,
+  FOTOS_ROUPA, ITENS, ITENS_VISTOS, NUMEROS, PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
 
@@ -64,7 +64,7 @@ export default function NegocioLocal() {
             <p className={s.rotulo}><span>Presença digital <b>para negócios locais</b></span> <span>Pronto em 7 dias</span></p>
             <h1 className="h2">Se alguém procurar seu serviço no Google ou no ChatGPT, seu negócio aparece?</h1>
             <p className={s.apoio}>
-              Eu monto sua presença digital em 7 dias: Google, Instagram, página, WhatsApp e anúncio. Quem já está procurando te acha mais fácil, e a venda pode ser sua.
+              Eu monto sua presença digital em 7 dias: Google, Instagram, WhatsApp e anúncio. Quem já está procurando te acha mais fácil, e a venda pode ser sua.
             </p>
             <Botoes id="convite-topo">
               <PillButton href={contato(FALAR)}>Falar comigo no WhatsApp</PillButton>
@@ -266,16 +266,13 @@ export default function NegocioLocal() {
                 <p className={s.valor}>{PRECO}</p>
                 <p>à vista no Pix, ou <b>3x de R$ 1.097</b> no cartão (total de R$ 3.291)</p>
                 <PillButton href={comprar}>Quero essa estrutura</PillButton>
-                {/* sem o número, o botão abre um e-mail: não prometer o WhatsApp */}
-                <p>{WHATSAPP ? "Abre o WhatsApp. " : ""}A gente conversa antes de você pagar.</p>
                 <p className={s.miudo}>Pagamento único, sem mensalidade obrigatória. A verba de anúncio não está inclusa: você paga direto na sua conta do Meta Ads (sugestão: R$ 30/dia).</p>
               </div>
             </Cena>
             <div className={s.garantia}>
               <h3>Garantia de entrega em 7 dias</h3>
               <p>
-                Garanto os seis itens executados e conferidos em até 7 dias, contados da nossa conversa de alinhamento e dos acessos liberados.
-                Se eu não fizer a minha parte nesse prazo, devolvo o valor. Número de clientes ou indicação da IA, ninguém honesto garante.
+                Em 7 dias, tudo pronto. Se eu atrasar, devolvo seu dinheiro. O prazo começa depois da nossa conversa e dos acessos liberados. Só não prometo número de clientes: isso ninguém honesto garante.
               </p>
             </div>
             <div className={s.extras}>

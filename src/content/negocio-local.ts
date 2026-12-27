@@ -5,8 +5,9 @@
  * O texto vem da página feita no Muse. Onde ela prometia mais do que o
  * pacote entrega, vale o documento de método (documentos/metodo-e-
  * workflow-de-entrega.md, no projeto Negócios locais): a promessa é a
- * instalação dos seis itens, nunca a indicação pela IA nem número de
- * clientes. Mudou a oferta lá, muda aqui.
+ * instalação dos cinco itens, nunca a indicação pela IA nem número de
+ * clientes. Mudou a oferta lá, muda aqui. Site, página e hospedagem não
+ * fazem parte do pacote: site é projeto à parte (Rodrigo, 27/12).
  */
 import type { NomeRisco } from "@/components/local/Risco"
 
@@ -43,7 +44,7 @@ export const DUVIDA = "Oi, Rodrigo! Vi a página da Estrutura de Presença Local
 
 export const FICHA = [
   { rotulo: "Estratégia", valor: "Diagnóstico e posicionamento pro seu negócio fazer sentido pra quem já quer comprar." },
-  { rotulo: "Estrutura", valor: "Google, Instagram, página e WhatsApp alinhados, das buscas e IAs até o primeiro contato." },
+  { rotulo: "Estrutura", valor: "Google, Instagram e WhatsApp alinhados, das buscas e IAs até o primeiro contato." },
   { rotulo: "Formato", valor: "Você participa de uma conversa e aprova o que vai ao ar. Entrego tudo pronto em 7 dias." },
 ]
 
@@ -65,15 +66,15 @@ export const PILHAS = {
     itens: [
       "Ninguém olhando pro que o Google e as IAs respondem",
       "Cada canal falando uma coisa, com informação desencontrada",
-      "Anúncio jogado pra fora sem página preparada pra receber",
+      "Anúncio jogado pra fora sem WhatsApp preparado pra receber",
       "Mensalidade eterna sem nada concreto entregue",
     ],
   },
   pacote: {
     titulo: "Estrutura de Presença Local",
-    legenda: "Seis peças pensadas pra funcionar juntas",
+    legenda: "Cinco peças pensadas pra funcionar juntas",
     // de cima pra baixo: a base é o diagnóstico, a campanha vem por último
-    blocos: ["Campanha para o bairro", "WhatsApp preparado", "Página própria", "Instagram vitrine", "Google otimizado", "Diagnóstico nas IAs"],
+    blocos: ["Campanha para o bairro", "WhatsApp preparado", "Instagram vitrine", "Google otimizado", "Diagnóstico nas IAs"],
     itens: [
       "Diagnóstico do que o Google e as IAs dizem sobre você",
       "Todos os canais alinhados sob a mesma lógica e informação",
@@ -96,7 +97,7 @@ export const PASSOS = [
   },
   {
     titulo: "Conferência e entrega",
-    texto: "Revisamos os seis itens juntos e você recebe o resumo com a prova de cada um.",
+    texto: "Revisamos os cinco itens juntos e você recebe o resumo com a prova de cada um.",
     quando: "Dia 7",
   },
 ]
@@ -134,17 +135,7 @@ export const ITENS: Entrega[] = [
       { icone: "lapis", texto: "Bio reescrita" },
       { icone: "grade", texto: "Destaques organizados" },
       { icone: "alfinete", texto: "Até 3 posts fixados no topo" },
-      { icone: "elo", texto: "Link pra sua página" },
-    ],
-  },
-  {
-    titulo: "Página própria",
-    chamada: "Pra transformar visita em conversa.",
-    itens: [
-      { icone: "imagem", texto: "Foto ou vídeo real do negócio" },
-      { icone: "conversa", texto: "Botão direto do WhatsApp" },
-      { icone: "local", texto: "Rota em um toque" },
-      { icone: "preco", texto: "Serviços, preços e avaliações" },
+      { icone: "elo", texto: "Link direto pro WhatsApp" },
     ],
   },
   {
@@ -173,7 +164,7 @@ export const ITENS: Entrega[] = [
    (documento de método, dias 2 a 5). */
 export const DEPOIS = [
   { titulo: "Quem procura, acha certo", texto: "Horário, fotos e rota certos no Google, e a mesma informação no Instagram.", pecas: "Diagnóstico nas IAs e Google" },
-  { titulo: "Quem se interessa, te chama", texto: "Um toque na sua página e a conversa abre no WhatsApp.", pecas: "Instagram, página e campanha" },
+  { titulo: "Quem se interessa, te chama", texto: "Um toque no seu Instagram ou no anúncio e a conversa abre no WhatsApp.", pecas: "Instagram e campanha" },
   { titulo: "Quem chama, tem resposta", texto: "Mesmo de porta fechada, o WhatsApp recebe a pessoa por você.", pecas: "WhatsApp" },
 ]
 
@@ -203,13 +194,13 @@ export const INCLUSO = [
   "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
   "Google otimizado",
   "Instagram vitrine",
-  "Página própria, com 12 meses de hospedagem",
   "WhatsApp preparado e testado",
   "Campanha para o bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]
 
 export const EXTRAS = [
+  { titulo: "Site novo", texto: "Um site completo pro seu negócio, com projeto e prazo próprios.", preco: "Sob consulta", quando: "Projeto à parte" },
   { titulo: "Vídeos UGC com IA", texto: "Conteúdo todo mês sem você precisar gravar. Eu crio com apresentador de IA e você aprova antes.", preco: "Sob consulta", quando: "Adicional mensal" },
   { titulo: "Acompanhamento mensal", texto: "Todo mês: campanha ajustada, Google atualizado e novo teste nas IAs.", preco: "A partir de R$ 1.397/mês", quando: "Opcional, só a partir do mês 2" },
 ]
@@ -221,7 +212,7 @@ export const PERGUNTAS = [
   { p: "Como funciona o diagnóstico nas IAs?", r: "Pergunto ao ChatGPT, ao Gemini e à busca do Google o que seu cliente perguntaria. Você vê se aparece, quem é indicado e o que está desencontrado sobre o seu negócio. Eu ajusto as informações, mas quem decide a resposta é a IA: ninguém honesto garante essa indicação." },
   { p: "Isso é SEO ou GEO?", r: "É a base dos dois. SEO é organizar seu negócio pra ser encontrado no Google. GEO é o mesmo cuidado pras respostas das IAs, como ChatGPT e Gemini. Aqui eu arrumo as informações que os dois leem. A posição, quem decide são eles." },
   { p: "A verba do anúncio está inclusa?", r: "Não. A verba é sua, direto na sua conta, e você acompanha cada real. Sugestão: R$ 30/dia. Está inclusa a campanha montada, com até 3 criativos feitos com o seu material." },
-  { p: "Preciso pagar mensalidade depois?", r: "Não. A estrutura tem pagamento único. O acompanhamento mensal (a partir de R$ 1.397/mês) é opcional e só começa no mês 2. A hospedagem da sua página está inclusa por 12 meses; depois disso, sem acompanhamento, eu te entrego os arquivos." },
-  { p: "Como funciona a garantia?", r: "Garanto os seis itens executados e conferidos em até 7 dias, contados da conversa de alinhamento e dos acessos liberados. Se eu não fizer a minha parte nesse prazo, devolvo o valor. Isso não tira nenhum direito que a lei já te dá." },
+  { p: "Preciso pagar mensalidade depois?", r: "Não. A estrutura tem pagamento único. O acompanhamento mensal (a partir de R$ 1.397/mês) é opcional e só começa no mês 2." },
+  { p: "Como funciona a garantia?", r: "Se em 7 dias não estiver tudo pronto por atraso meu, devolvo seu dinheiro. O prazo começa depois da nossa conversa de alinhamento e dos acessos liberados. Se faltar material ou aprovação sua, ele anda junto. E isso não tira nenhum direito que a lei já te dá." },
   { p: "Quem vai me atender?", r: "Eu mesmo, Rodrigo Bondioli. Sou especialista em negócio local e respondo pela entrega do começo ao fim." },
 ]
