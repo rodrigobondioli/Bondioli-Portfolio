@@ -76,18 +76,18 @@ export const PILHAS = {
 
 export const PASSOS = [
   {
-    titulo: "Confirmação e diagnóstico",
-    texto: "Pagou, confirmou: e-mail e WhatsApp, em minutos. A gente conversa, você libera os acessos e em 24h sai o diagnóstico: a IA indica você ou o concorrente?",
+    titulo: "Alinhamento e diagnóstico",
+    texto: "Conversa rápida de alinhamento, liberação de acessos e diagnóstico em até 24h.",
     quando: "Dia 1",
   },
   {
-    titulo: "Montagem",
-    texto: "Eu monto tudo e te aviso a cada entrega, por e-mail e WhatsApp. Nada é publicado sem o seu ok.",
+    titulo: "Execução e aprovação",
+    texto: "Eu estruturo cada peça e mando pra você aprovar. Nada vai ao ar sem o seu ok.",
     quando: "Dias 2 a 6",
   },
   {
-    titulo: "No ar",
-    texto: "Conferimos os seis itens juntos. E você recebe o resumo de tudo, com a prova de cada um.",
+    titulo: "Conferência e entrega",
+    texto: "Revisamos os seis itens juntos e você recebe o resumo com a prova de cada um.",
     quando: "Dia 7",
   },
 ]

@@ -110,8 +110,8 @@ export default function NegocioLocal() {
         {/* Os passos */}
         <section className="section" aria-labelledby="passos">
           <div className={s.coluna}>
-            <Cabeca id="passos" titulo="Três passos. O trabalho pesado é meu.">
-              Confirmação em minutos, primeira entrega em 24h, <em>tudo pronto em 7 dias.</em>
+            <Cabeca id="passos" larga titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
+              Confirmação na hora, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
             <Cena className={s.passos}>
               {PASSOS.map((p, n) => (
