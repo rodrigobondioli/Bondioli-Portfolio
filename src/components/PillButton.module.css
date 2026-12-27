@@ -27,12 +27,14 @@
   background: var(--card);
   color: var(--ink);
 }
-/* O secundário (27/12, pedido do Rodrigo): sem borda, com o fundo na cor
-   que era a da borda. No hover anda mais um passo na direção do texto:
-   clareia no escuro, escurece no claro. */
-.secundario { background: var(--ink-25); color: var(--ink); }
-.secundario:hover,
-.secundario:focus-visible { background: color-mix(in srgb, var(--ink) 35%, transparent); }
+/* O secundário (27/12, pedido do Rodrigo): só a linha. No hover a linha some
+   e ele fica igual ao hover do principal, que vem do .pill:hover. A linha é
+   sombra interna, não borda, pra o tamanho não mudar. */
+.secundario:not(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink-25);
+}
 /* O clique tem que ter resposta física, senão o botão parece uma imagem. */
 .pill:active { transform: scale(0.98); }
 

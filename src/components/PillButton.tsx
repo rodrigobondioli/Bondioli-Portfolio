@@ -29,7 +29,7 @@ type Props = {
   /** ocupado: troca o rótulo, desabilita e avisa o leitor de tela */
   busy?: boolean
   busyLabel?: string
-  /** o botão de apoio, ao lado do principal: cinza cheio, sem borda */
+  /** o botão de apoio, ao lado do principal: só a linha */
   secundario?: boolean
   onClick?: () => void
 }
