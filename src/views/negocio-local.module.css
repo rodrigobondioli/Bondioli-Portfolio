@@ -148,7 +148,7 @@
 .entregas > li { margin-bottom: calc(var(--s3) + (4 - var(--n)) * var(--beira)); }
 /* o quinto também fica um instante parado antes de a pilha subir */
 .entregas::after { content: ""; display: block; height: 64px; }
-.entregas + .botoes { margin-top: 0; }
+.entregas + .botoes { justify-content: center; margin-top: var(--s5); }
 .entrega { display: grid; grid-template-columns: 5fr 6fr; height: var(--alto); overflow: hidden; border-radius: 24px; background: color-mix(in srgb, var(--card), var(--ink) calc(var(--n) * 2%)); box-shadow: inset 0 1px 0 var(--rule); }
 .entrega:global(.on-accent) { background: var(--accent); }
 .entregaTexto { display: flex; flex-direction: column; padding: var(--s5); }
@@ -156,7 +156,7 @@
 .entrega h3 { margin: var(--s2) 0 12px; font-size: var(--t-h2); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
 .entregaTexto > p { max-width: 400px; font-size: var(--t-large); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink-60); text-wrap: balance; }
 .entregaTexto ul { display: grid; gap: 12px; margin: auto 0 0; padding: 0; list-style: none; }
-.entregaTexto li { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+.entregaTexto li { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
 .entregaTexto svg { flex: none; color: var(--lit); }
 .entrega:global(.on-accent) :is(svg, .entregaTexto > span) { color: #101010; }
 .entregaCena { container-type: inline-size; overflow: hidden; }
@@ -260,6 +260,7 @@
   .entrega { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .entregaTexto { padding: var(--s4); }
   .entregaTexto ul { grid-template-columns: 1fr 1fr; margin-top: var(--s3); }
+  .entregaTexto li { font-size: var(--t-medium); letter-spacing: 0; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }
 }
@@ -278,11 +279,8 @@
   .entregas { --alto: 520px; --beira: 8px; }
   .entregaTexto { padding: 20px 20px var(--s2); }
   .entrega h3 { margin: 4px 0 6px; font-size: 1.6rem; }
-  .entregaTexto > p { font-size: var(--t-medium); }
+  .entregaTexto > p { max-width: 290px; font-size: var(--t-medium); }
   .entregaTexto ul { grid-template-columns: 1fr; gap: 6px; margin-top: 14px; }
-  /* só o miolo do quadro, maior: a letra não passa do limite de leitura */
-  .entregaCena { container-type: normal; }
-  .entregaCena > div { container-type: normal; --u: calc((100vw - 32px) / 440) !important; width: calc(520 * var(--u)); margin-left: calc(-42 * var(--u)); }
   .botoes { flex-direction: column; width: 100%; }
   .abertura .coluna { padding-top: calc(var(--gutter) + var(--s6)); }
   .oferta > div { padding: var(--s3) var(--s2); }

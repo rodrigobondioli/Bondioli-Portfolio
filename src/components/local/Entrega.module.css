@@ -1,31 +1,86 @@
-/* O quadro é o da Colagem (mesma --u, mesmas peças), em 520 × 455. */
+/* O quadro é o da Colagem (mesma --u, mesmas peças), em 520 × 455. Aqui o
+   movimento é seco: sem o repique dos passos, cada peça no atraso --d. */
+.moldura { height: 100%; }
 .quadro.quadro { --u: calc(100cqw / 520); height: 100%; }
+.quadro.quadro > * { --quando: var(--d, 0ms); }
+.quadro.quadro > * { transition: opacity 260ms linear var(--quando), transform 480ms var(--ease) var(--quando); }
 .quadro img { display: block; object-fit: cover; }
+[data-cena="espera"] .quadro.quadro > * { transform: translateY(calc(14 * var(--u))); }
+/* a base chega pronta com o cartão */
+[data-cena] .quadro.quadro > .base { opacity: 1; transform: none; }
+
+.entra { transition: opacity 260ms linear var(--d), transform 420ms var(--ease) var(--d); }
+[data-cena="espera"] .entra { opacity: 0; transform: translateY(6px); }
+.palavra { white-space: nowrap; }
+.letra, .some { transition: opacity 60ms linear var(--d); }
+.some { opacity: 0; }
+[data-cena="espera"] .letra { opacity: 0; }
+[data-cena="espera"] .some { opacity: 1; }
+
+/* 1. a pergunta se digita, a resposta chega, entra o diagnóstico */
 .fala { background: #dcdcd6; }
 .escura.escura { background: #141413; color: #f4f4f0; }
 .escura b { color: var(--accent); }
+.par { display: flex; justify-content: space-between; margin-top: calc(6 * var(--u)); padding-top: calc(6 * var(--u)); border-top: 1px solid #33332f; }
+.par > span { color: #a9a9a2; }
 
+/* 2. o perfil do Google se completa */
 .tela.tela { padding: 0; overflow: hidden; }
 .tela > img { width: 100%; height: calc(136 * var(--u)); }
-.tela > div { padding: calc(14 * var(--u)) calc(16 * var(--u)); }
+.tela > div:not(.sobe) { padding: calc(14 * var(--u)) calc(16 * var(--u)); }
 .botoes { display: flex; gap: calc(8 * var(--u)); margin-block: calc(12 * var(--u)); }
 .botoes i, .destaques i { padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: 99px; background: #e2e2dc; font-style: normal; }
 .botoes i:first-child { background: #141413; color: #f4f4f0; }
 .linha { display: flex; gap: calc(12 * var(--u)); padding-block: calc(9 * var(--u)); border-top: 1px solid #deded8; }
+.linha > .entra { display: block; }
 
+/* 3. a bio se reescreve e os fixados descem para o topo do feed */
 .avatar { flex: none; width: calc(56 * var(--u)); aspect-ratio: 1; border-radius: 50%; }
 .topo { display: flex; align-items: center; gap: calc(12 * var(--u)); line-height: 1.35; }
-.perfil { display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.perfil.perfil { display: flex; flex-direction: column; gap: calc(14 * var(--u)); padding-bottom: 0; overflow: hidden; }
+.bio { position: relative; display: block; }
+.antiga { position: absolute; inset: 0 auto auto 0; }
 .destaques { display: flex; gap: calc(6 * var(--u)); white-space: nowrap; }
-.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-inline: calc(-16 * var(--u)); }
-.fotos img { width: 100%; aspect-ratio: 4 / 5; }
+.fotos { display: grid; gap: 3px; margin-inline: calc(-16 * var(--u)); overflow: hidden; }
+.fixados, .feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; transition: opacity 300ms linear 1650ms, transform 600ms var(--ease) 1550ms; }
+.fixados > span, .feed > span { position: relative; }
+.fixados img, .feed img { width: 100%; aspect-ratio: 1; }
+.fixados i { position: absolute; top: calc(6 * var(--u)); left: calc(6 * var(--u)); padding: 2px 7px; border-radius: 99px; background: #141413; color: #f4f4f0; font-size: 12px; font-style: normal; }
+[data-cena="espera"] .fixados { opacity: 0; transform: translateY(-100%); }
+[data-cena="espera"] .feed { transform: translateY(calc(-100% - 3px)); }
 
+/* 4. o botão é tocado e a conversa começa */
 .celular.celular { padding: calc(18 * var(--u)) calc(14 * var(--u)); border: calc(6 * var(--u)) solid #3d3d39; border-radius: calc(32 * var(--u)); text-align: center; background: #ecece6; }
 .celular .avatar { margin: 0 auto calc(8 * var(--u)); }
 .celular i { display: block; margin-top: calc(8 * var(--u)); padding: calc(10 * var(--u)); border-radius: 10px; background: #fff; font-style: normal; }
-.celular b + i, .celular i:first-of-type { margin-top: calc(14 * var(--u)); background: var(--accent); font-weight: 500; }
+.celular .toque { position: relative; margin-top: calc(14 * var(--u)); background: var(--accent); font-weight: 500; }
+.toque::after { content: ""; position: absolute; top: 50%; left: 76%; width: calc(30 * var(--u)); aspect-ratio: 1; margin: calc(-15 * var(--u)); border-radius: 50%; background: #141413; opacity: 0; }
+[data-cena="visto"] .toque { animation: aperta 420ms var(--ease) 420ms; }
+[data-cena="visto"] .toque::after { animation: dedo 620ms var(--ease) 240ms; }
+@keyframes aperta { 40% { transform: scale(0.96); background: #cfe07f; } }
+@keyframes dedo { 0% { opacity: 0; transform: scale(1.5); } 45%, 60% { opacity: 0.3; transform: scale(1); } 100% { opacity: 0; transform: scale(1.15); } }
 
+/* 5. o anúncio sobe no feed */
 .anuncio .topo { padding: calc(10 * var(--u)) calc(14 * var(--u)); }
 .anuncio .avatar { width: calc(34 * var(--u)); }
-.anuncio > img { height: calc(250 * var(--u)); }
-.anuncio .chamar { background: #141413; color: #f4f4f0; font-weight: 500; }
+.sobe { position: relative; background: #f4f4f0; transition: transform 750ms var(--ease) 200ms; }
+[data-cena="espera"] .sobe { transform: translateY(100%); }
+.sobe > img { width: 100%; height: calc(236 * var(--u)); }
+.chamar { display: block; padding: calc(14 * var(--u)) calc(16 * var(--u)); background: #141413; color: #f4f4f0; font-weight: 500; }
+.vazio { position: absolute; inset: 0; display: flex; flex-direction: column; gap: calc(12 * var(--u)); padding: calc(14 * var(--u)); }
+.vazio i { height: calc(26 * var(--u)); border-radius: 8px; background: #deded8; }
+.vazio i:first-child { width: 55%; }
+.vazio i:nth-child(2) { flex: 1; }
+
+/* no computador, a conversa com a IA fica no meio da altura */
+@media (min-width: 901px) { .ia.ia > * { top: calc((var(--y) + 52) * var(--u)); } }
+/* no celular, fotos mais baixas: a ação inteira cabe no miolo */
+@media (max-width: 640px) {
+  .quadro.quadro { --u: calc(100cqw / 440); width: calc(520 * var(--u)); margin-left: calc(-42 * var(--u)); }
+  .tela > img { height: calc(70 * var(--u)); }
+  .sobe > img { height: calc(150 * var(--u)); }
+  .botoes { margin-block: calc(9 * var(--u)); }
+  .linha { padding-block: calc(6 * var(--u)); }
+  .par:nth-child(3) { display: none; }
+  .conversa > :last-child { --y: 234 !important; }
+}
