@@ -1,7 +1,7 @@
+import Brands from "@/components/Brands"
 import SiteNav from "@/components/SiteNav"
 import SmoothScroll from "@/components/SmoothScroll"
 import PillButton from "@/components/PillButton"
-import Brands from "@/components/Brands"
 import Cena from "@/components/local/Cena"
 import Colagem from "@/components/local/Colagem"
 import Icone, { Certo } from "@/components/local/Icone"
@@ -11,7 +11,7 @@ import Risco from "@/components/local/Risco"
 import Perguntas from "@/components/local/Perguntas"
 import BotaoFixo from "@/components/local/BotaoFixo"
 import {
-  contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FICHA, INCLUSO, ITENS,
+  contato, DESTAQUE, DORES, DUVIDA, EXTRAS, FICHA, INCLUSO, ITENS, NUMEROS,
   PASSOS, PILHAS, PRECO, PUBLICO, QUERO,
 } from "@/content/negocio-local"
 import s from "./negocio-local.module.css"
@@ -181,18 +181,19 @@ export default function NegocioLocal() {
                 <img src="/images/rodrigo-palestra.webp" alt="Rodrigo Bondioli dando uma palestra" width={760} height={950} loading="lazy" />
               </div>
               <div className={s.bio}>
-                <h2 id="quem" className="h2">Quem faz sou eu.</h2>
-                <p className={s.grande}>Você recebe a solução pronta e sabe quem responde por ela.</p>
-                <p>
-                  Sou Rodrigo Bondioli, diretor criativo, com mais de 20 anos de marcas e campanhas que vendem. Fui head de design da
-                  Americanas.com, do Shoptime e da Netshoes. Também criei o canal Fala Bondioli, sobre IA aplicada a negócios. Quem fala com você sou eu.
-                </p>
+                <header>
+                  <h2 id="quem" className="h2"><q>Minha estratégia trabalhando pelo&nbsp;seu&nbsp;negócio.</q></h2>
+                  <p className={s.grande}>Rodrigo Bondioli</p>
+                </header>
+                <div>
+                  <p>Faço site desde 1997. Passei por agências como W/Brasil e McCann, fui head de design da Americanas.com e da Netshoes e ganhei uma Prata no Cannes Lions.</p>
+                  <p>Também já estive do seu lado do balcão: montei do zero a Tattoaria, meu estúdio de tatuagem. Sei o que é depender de cliente entrando pela porta.</p>
+                  <p>Hoje junto as duas coisas: a experiência das grandes marcas e a de dono, no seu negócio.</p>
+                </div>
               </div>
             </Cena>
             <dl className={`${s.ficha} ${s.numeros}`}>
-              <div><dd>20+ anos</dd><dt>de publicidade, branding e digital</dt></div>
-              <div><dd>Cannes Lions</dd><dt>Prata em Cyber, 2014</dt></div>
-              <div><dd>Clio Awards</dd><dt>2009</dt></div>
+              {NUMEROS.map((n) => <div key={n.valor}><dd>{n.valor}</dd><dt>{n.rotulo}</dt></div>)}
             </dl>
             <Brands label="Marcas com que já trabalhei" />
           </div>

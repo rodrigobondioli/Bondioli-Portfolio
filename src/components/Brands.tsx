@@ -3,8 +3,8 @@ import styles from "./Brands.module.css"
 /**
  * A lista de marcas. O label vem no mesmo invólucro do meta row do case —
  * overline com régua fina embaixo — e as marcas abaixo, no tipo do
- * manifesto. Cada nome leva pro site oficial; o hover sublinha só a
- * palavra, sem mudar cor nem peso.
+ * manifesto. Cada nome leva pro site oficial; no hover ele acende na cor
+ * da marca.
  *
  * Os nomes ficam aqui, não no texto corrido da bio: assim dá pra mexer na
  * lista sem reescrever o parágrafo.

@@ -158,15 +158,23 @@
 .garantia h3, .extras h3 { margin-bottom: var(--s3); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 
 /* --- Quem faz --- */
-.quem { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; }
+.quem { display: grid; grid-template-columns: 380px 1fr; gap: var(--s5); }
 .foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--card); transition: clip-path 1s var(--ease); clip-path: inset(0); }
 .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 [data-cena="espera"] .foto { clip-path: inset(0 0 100% 0); }
 [data-cena="espera"] .foto img { transform: scale(1.08); }
-.bio { display: flex; flex-direction: column; gap: var(--s3); }
+/* como na /info: frase no topo da foto, texto na base dela */
+.bio { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4); }
+.bio h2 { max-width: 40rem; }
+.bio q { quotes: "“" "”"; }
+.bio q::before, .bio q::after { color: var(--lit); }
+.bio header p { margin-top: var(--s3); }
+.bio > div { display: flex; flex-direction: column; gap: var(--s2); max-width: 40rem; line-height: 1.5; text-wrap: pretty; }
+.bio > div p:last-child { color: var(--lit); text-wrap: balance; }
 .numeros { margin-block: var(--s5); }
-.numeros > div { display: flex; flex-direction: column; }
-.numeros dd { margin: 0 0 var(--s1); font-size: var(--t-large); letter-spacing: -0.02em; }
+.numeros > div { display: flex; flex-direction: column; padding-block: var(--s4); text-align: center; }
+.numeros dd { margin: 0 0 var(--s1); font-size: var(--t-h2); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.numeros dt { text-wrap: balance; }
 
 /* --- A oferta --- */
 .oferta { --bg: #f1f1f1; --card: rgba(16, 16, 16, 0.12); display: grid; grid-template-columns: 1fr 1fr; background: var(--accent); }
@@ -207,7 +215,7 @@
   .item, .oferta, .garantia { grid-template-columns: 1fr; }
   .garantia { gap: 0; }
   .oferta > div + div { border-left: 0; border-top: 1px solid var(--ink-10); }
-  .quem { align-items: start; }
+  .quem { grid-template-columns: 280px 1fr; gap: var(--s4); }
 }
 @media (max-width: 640px) {
   .passo { display: block; }
@@ -218,6 +226,7 @@
   .comum .pilha { height: 128px; }
   .ficha > div + div { border-left: 0; border-top: 1px solid var(--rule); }
   .ficha > div { padding: var(--s2); }
+  .foto { width: 240px; }
   .dor { padding: var(--s2); }
   .dor h3 { margin-top: var(--s2); }
   .destaque { padding: var(--s3); }

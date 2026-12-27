@@ -167,6 +167,14 @@ export const PUBLICO = [
   { desenho: "rota", titulo: "Presta serviço na região", texto: "Oficina, assistência técnica, reforma, manutenção." },
 ] as const
 
+/* Os dois primeiros são do Rodrigo (27/12). O da Tattoaria é o do case
+   publicado em /pt/projects/tattoaria: não trocar por número sem fonte. */
+export const NUMEROS = [
+  { valor: "20+", rotulo: "anos em estratégia digital" },
+  { valor: "9", rotulo: "países atendidos ao redor do mundo" },
+  { valor: "R$ 400 mil", rotulo: "de faturamento médio por mês na Tattoaria" },
+]
+
 export const INCLUSO = [
   "Diagnóstico nas IAs: teste no ChatGPT, no Gemini e no Google, com ajustes",
   "Google otimizado",
