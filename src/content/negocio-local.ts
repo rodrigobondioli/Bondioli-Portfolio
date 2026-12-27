@@ -124,7 +124,7 @@ export const ITENS = [
   {
     titulo: "Link da bio que vende",
     chamada: "Pra transformar visita em conversa, no lugar do Linktree.",
-    itens: ["Botão direto pro WhatsApp", "Botão de rotas", "Serviços e preços", "Suas melhores avaliações do Google"],
+    itens: ["Espaço pra vídeo de apresentação", "Serviços, preços e rotas", "WhatsApp com a mensagem pronta", "Suas melhores avaliações do Google"],
   },
   {
     titulo: "Campanha para o bairro",
@@ -159,7 +159,7 @@ export const INCLUSO = [
   "Diagnóstico nas IAs (ChatGPT, Gemini e Google), com ajustes",
   "Google Meu Negócio, com perfil completo",
   "Instagram, com bio e destaques novos",
-  "Link da bio, no lugar do Linktree",
+  "Link da bio, com espaço pra vídeo",
   "Campanha para o bairro, na sua conta",
   "Resumo final com a prova de cada item",
 ]

@@ -618,6 +618,11 @@ a página em `src/views/NegocioLocal.tsx`; as cenas em
   "Vídeo em breve".
 - A copy segue o documento do método: não prometer indicação da IA nem
   número de clientes, e nunca chamar a operação de agência.
+- "O que você recebe" são cinco cartões que travam (sticky) e empilham, com
+  a mesma altura, o texto na escala da página e uma cena em
+  `components/local/Entrega.tsx`, que toca uma vez quando o cartão trava. A
+  pessoa do vídeo do link da bio é fictícia, feita com IA: não vira cliente
+  nem depoimento.
 - As colagens e os desenhos são ilustrativos, com negócio fictício. Não
   mostrar "depois" com resultado sem um caso real.
 
