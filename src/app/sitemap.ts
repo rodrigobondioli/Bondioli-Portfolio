@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { SITE, href } from "@/i18n"
 import { COM_CASE } from "@/lib/projects"
+import { CAMINHO, NO_AR } from "@/content/negocio-local"
 import { ligado, listarMateriais } from "@/lib/materiais/dados"
 
 // refeito de hora em hora, por causa dos materiais (18/12)
@@ -27,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // só em português (30/11)
   entradas.push({ url: url("/founders") })
   entradas.push({ url: url("/privacidade") })
+  // a página de vendas, quando tiver o WhatsApp (26/12)
+  if (NO_AR) entradas.push({ url: url(CAMINHO) })
   // os materiais dos vídeos; sem banco, o sitemap sai sem eles
   if (ligado) {
     try {
