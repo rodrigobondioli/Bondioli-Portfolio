@@ -29,9 +29,9 @@ import s from "./negocio-local.module.css"
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties
 
 /** Título à esquerda e apoio à direita, como as linhas de projeto da /work. */
-function Cabeca({ id, titulo, children }: { id: string; titulo: string; children?: React.ReactNode }) {
+function Cabeca({ id, titulo, linha, children }: { id: string; titulo: string; linha?: boolean; children?: React.ReactNode }) {
   return (
-    <header className={s.cabeca}>
+    <header className={linha ? `${s.cabeca} ${s.linha}` : s.cabeca}>
       <h2 id={id} className="h3">{titulo}</h2>
       {children ? <p>{children}</p> : null}
     </header>
@@ -176,7 +176,7 @@ export default function NegocioLocal() {
         {/* Pra quem é */}
         <section className="section" aria-labelledby="publico">
           <div className={s.coluna}>
-            <Cabeca id="publico" titulo="Para quem é">
+            <Cabeca id="publico" titulo="Para quem é" linha>
               Negócios que já funcionam bem no boca a boca, <em>mas não querem mais depender só da sorte ou do movimento da rua.</em>
             </Cabeca>
             <Cena className={s.publico}>
