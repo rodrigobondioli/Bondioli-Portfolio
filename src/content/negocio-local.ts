@@ -79,16 +79,19 @@ export const PASSOS = [
     titulo: "Alinhamento e diagnóstico",
     texto: "Conversa rápida de alinhamento, liberação de acessos e diagnóstico em até 24h.",
     quando: "Dia 1",
+    dias: [1],
   },
   {
     titulo: "Execução e aprovação",
     texto: "Eu estruturo cada peça e mando pra você aprovar. Nada vai ao ar sem o seu ok.",
     quando: "Dias 2 a 6",
+    dias: [2, 3, 4, 5, 6],
   },
   {
     titulo: "Conferência e entrega",
     texto: "Revisamos os seis itens juntos e você recebe o resumo com a prova de cada um.",
     quando: "Dia 7",
+    dias: [7],
   },
 ]
 

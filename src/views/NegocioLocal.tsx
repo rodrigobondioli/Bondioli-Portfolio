@@ -109,23 +109,27 @@ export default function NegocioLocal() {
 
         {/* Os passos */}
         <section className="section" aria-labelledby="passos">
-          <div className={s.coluna}>
+          <div className={s.larga}>
             <Cabeca id="passos" larga titulo={"Três\u00a0passos\u00a0simples. Você\u00a0aprova, eu\u00a0executo."}>
               Confirmação na hora, primeira entrega em 24h e <em>tudo funcionando em uma semana.</em>
             </Cabeca>
             <Cena className={s.passos}>
               {PASSOS.map((p, n) => (
-                <div key={p.titulo} className={s.passo} style={i(n)}>
+                <div key={p.titulo} className={s.passo}>
+                  <p className={s.dia}>{p.quando}</p>
+                  {/* a semana inteira em cada cartão, com os dias daquele passo acesos */}
+                  <div className={s.semana} aria-hidden="true">
+                    {[1, 2, 3, 4, 5, 6, 7].map((d) => <i key={d} style={i(d)} data-aceso={(p.dias as readonly number[]).includes(d) || undefined}>{d}</i>)}
+                  </div>
                   <div className={s.cena} aria-hidden="true">
                     {n === 0 ? (
                       <div className={s.avisos}><span><b>E-mail</b>Pagamento confirmado</span><span><b>WhatsApp</b>Vamos começar?</span></div>
                     ) : n === 1 ? (
-                      <div className={s.tarefas}>{["Google", "Instagram", "Página", "WhatsApp"].map((t, j) => <span key={t} style={i(j)}><Certo />{t}</span>)}</div>
+                      <div className={s.tarefas}>{["Google", "Instagram", "Página", "WhatsApp"].map((t, j) => <span key={t} style={i(j)}>{t}<b><Certo />Aprovado</b></span>)}</div>
                     ) : (
                       <div className={s.radar}><i /><i /><i /><b>No ar</b></div>
                     )}
                   </div>
-                  <p className={s.quando}><span>{n + 1}</span>{p.quando}</p>
                   <h3>{p.titulo}</h3>
                   <p>{p.texto}</p>
                 </div>
