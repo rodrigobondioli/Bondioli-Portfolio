@@ -46,10 +46,10 @@ export const SITE = "https://rodrigobondioli.com"
    SEO: só o case tinha prévia com imagem). O ?v= muda quando a imagem
    muda, senão o WhatsApp e o LinkedIn seguem mostrando a antiga. */
 const OG_IMAGEM: Record<string, string> = {
-  "/": "/og/home.jpg?v=3",
+  "/": "/og/home.jpg?v=2",
   "/work": "/og/work.jpg",
-  "/info": "/og/info.jpg?v=3",
-  "/contact": "/og/contact.jpg?v=3",
+  "/info": "/og/info.jpg?v=2",
+  "/contact": "/og/contact.jpg?v=2",
   "/playground": "/og/playground.jpg",
   "/projects/tattoaria": "/og/tattoaria.jpg",
 }
