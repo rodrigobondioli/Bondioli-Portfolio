@@ -43,12 +43,13 @@ export const SITE = "https://rodrigobondioli.com"
 
 /* A imagem de prévia (WhatsApp, LinkedIn…) de cada página, 1200×630, em
    public/og/ — feitas de fotos que já estão no site (17/10, auditoria de
-   SEO: só o case tinha prévia com imagem). */
+   SEO: só o case tinha prévia com imagem). O ?v= muda quando a imagem
+   muda, senão o WhatsApp e o LinkedIn seguem mostrando a antiga. */
 const OG_IMAGEM: Record<string, string> = {
-  "/": "/og/home.jpg",
+  "/": "/og/home.jpg?v=2",
   "/work": "/og/work.jpg",
-  "/info": "/og/info.jpg",
-  "/contact": "/og/contact.jpg",
+  "/info": "/og/info.jpg?v=2",
+  "/contact": "/og/contact.jpg?v=2",
   "/playground": "/og/playground.jpg",
   "/projects/tattoaria": "/og/tattoaria.jpg",
 }
