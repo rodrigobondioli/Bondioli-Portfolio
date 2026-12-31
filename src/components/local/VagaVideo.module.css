@@ -7,23 +7,27 @@
   background: #101010;
   color: #f1f1f1;
 }
-.foto { position: absolute; inset: 0; }
+.midia { position: absolute; inset: 0; }
 /* sem piscar: a capa espera o StripReveal, que escreve o style, pra não aparecer
    e sumir antes das faixas. Se ele não vier (sem JS), aparece em 0,8s. */
 @media (prefers-reduced-motion: no-preference) {
-  .foto:not([style]) { animation: espera 1ms 800ms backwards; }
+  .midia:not([style]) { animation: espera 1ms 800ms backwards; }
 }
 @keyframes espera { from { visibility: hidden; } }
-.vaga img {
+.midia > * {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
-  /* a capa anda contra o mouse, o play a favor: dá profundidade */
+  /* a imagem anda contra o mouse, o play a favor: dá profundidade */
   transform: scale(1.06) translate(calc(var(--x) * -16px), calc(var(--y) * -16px));
-  transition: transform 700ms var(--ease);
+  transition: transform 700ms var(--ease), opacity 400ms var(--ease);
 }
-.video { position: absolute; inset: 0; width: 100%; height: 100%; background: #101010; }
+/* a capa sai quando o loop começa */
+.midia img[data-fora] { opacity: 0; }
+/* aberto, o vídeo fica parado no lugar, sem corte */
+.vaga[data-aberto] video { transform: none; }
 /* a área inteira é o botão; o círculo é só o desenho dele */
 .botao { position: absolute; inset: 0; width: 100%; padding: 0; cursor: pointer; }
 .botao:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }

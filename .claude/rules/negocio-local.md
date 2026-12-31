@@ -21,9 +21,12 @@ a página em `src/views/NegocioLocal.tsx`; as cenas em
   `WHATSAPP` voltar a ficar vazio**, os botões abrem um e-mail e a página
   volta a ser noindex, fora do sitemap.
 - **O vídeo da abertura (31/12)** é nosso, em `public/video/`, com os caminhos
-  em `VIDEO`: 1080p no computador, 720p no celular, e a capa. Não toca
-  sozinho: começa no toque, já com som, e aí entram os controles do
-  navegador. Antes do toque só a capa baixa; o `src` entra no clique.
+  em `VIDEO`: 1080p no computador, 720p no celular, e a capa. Roda inteiro,
+  mudo e em loop; no clique, volta pro começo com som e entram os controles
+  (o "nada de tocar sozinho" durou horas: o Rodrigo quis o loop).
+  - O vídeo só baixa depois de a página carregar e só roda na tela. A capa é
+    reserva: aparece até o loop começar, e fica com movimento reduzido,
+    economia de dados ou início automático bloqueado (iPhone poupando bateria).
   - O cache é de um ano: **vídeo novo pede nome novo** (`-v11`), nunca o mesmo
     arquivo por cima. Os cabeçalhos estão em `public/video/.htaccess` (Hostinger)
     e no `next.config.mjs`.
