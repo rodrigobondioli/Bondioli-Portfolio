@@ -62,7 +62,8 @@ Os itens abaixo ficam como histórico.
 - **`MeetingBar`** entra depois que o hero sai e sai de novo quando a seção
   amarela (`.on-accent`, `#contact`) alcança a altura dela.
 - **A marca (31/12/2026)** é um bonequinho que pula, troca de corpo (bola,
-  quadrado, triângulo) e pisca, num laço de 6s. O desenho é conta pura em
+  quadrado, triângulo) e pisca, num laço de 24s com ritmo torto de propósito (pausas desiguais,
+  piscada dupla): não igualar os intervalos. O desenho é conta pura em
   `components/bonequinho.ts`; o `LogoAnimado` só escreve o path a cada
   quadro. Para fora da tela e com movimento reduzido. O giro pelo vento e
   pelo scroll da marca antiga saíram (o vento segue no `WindSpinMark`).

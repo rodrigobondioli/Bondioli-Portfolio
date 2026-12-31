@@ -1,7 +1,9 @@
 /**
  * O bonequinho da marca (31/12/2026): um rosto que pula e muda de corpo,
- * bola → quadrado → triângulo → bola, num laço de 6s. O olho tracinho é a
+ * bola, quadrado e triângulo, num laço de 24s. O olho tracinho é a
  * experiência, o "+" é o experimento, e eles trocam de lugar numa piscada.
+ * O ritmo é torto de propósito (pedido do Rodrigo): duas trocas seguidas,
+ * depois uma parada longa, piscada simples, dupla ou preguiçosa.
  *
  * Conta pura: `quadro(t)` devolve os dois paths do instante `t`, numa caixa
  * de 200×200 com o centro em 0,0. Parado (t = 0) é igual a CORPO e OLHOS. O
@@ -18,8 +20,8 @@ export const CORPO =
 export const OLHOS = "M-26 -40V-16M34 -43V-13M19 -28H49"
 export const TRACO = 10
 
-/** duração do laço, em segundos */
-export const LACO = 6
+/** duração do laço, em segundos (múltiplo de 1,5, o passo da respiração) */
+export const LACO = 24
 
 // raio do corpo grau a grau, a partir da esquerda, no sentido horário
 const RAIOS: Record<Exclude<Forma, "bola">, number[]> = {
@@ -59,19 +61,42 @@ const FORMAS: Record<Forma, { corpo: Ponto[]; barba: Ponto[]; pe: number; olhos:
 const CONTORNO = 12
 const PREPARO = 0.26 // agacha
 const VOO = 0.34 // no ar, e é onde troca de corpo
-const PULOS: { t: number; de: Forma; para: Forma }[] = [
-  { t: 0.8, de: "bola", para: "quadrado" },
-  { t: 2.72, de: "quadrado", para: "triangulo" },
-  { t: 4.52, de: "triangulo", para: "bola" },
+// força: 1 é o pulo normal; menos é um pulinho mais baixo e mais curto.
+// Entre um pulo e outro, no mínimo 1,15s, senão corta a queda no meio.
+const PULOS: { t: number; de: Forma; para: Forma; forca: number }[] = [
+  { t: 1.9, de: "bola", para: "quadrado", forca: 0.9 },
+  { t: 3.2, de: "quadrado", para: "triangulo", forca: 1.08 },
+  { t: 7.4, de: "triangulo", para: "bola", forca: 0.75 },
+  { t: 9.6, de: "bola", para: "triangulo", forca: 1 },
+  { t: 10.8, de: "triangulo", para: "quadrado", forca: 0.7 },
+  { t: 15.6, de: "quadrado", para: "bola", forca: 1.08 },
+  { t: 16.9, de: "bola", para: "quadrado", forca: 0.7 },
+  { t: 20.6, de: "quadrado", para: "bola", forca: 0.95 },
 ]
-const PISCADAS = [
-  { t: 0.38, troca: false },
-  { t: 1.98, troca: true },
-  { t: 3.92, troca: true },
-  { t: 4.12, troca: false },
+// número par de trocas, pra terminar como começou · lenta: a preguiçosa
+const PISCADAS: { t: number; troca?: boolean; lenta?: boolean }[] = [
+  { t: 0.95 },
+  { t: 4.5, troca: true },
+  { t: 4.77 },
+  { t: 6.35 },
+  { t: 8.7, lenta: true },
+  { t: 12.1 },
+  { t: 13.4, troca: true },
+  { t: 13.67 },
+  { t: 14.95 },
+  { t: 18.3 },
+  { t: 19.4, troca: true },
+  { t: 21.7 },
+  { t: 21.97 },
+  { t: 23.1, troca: true, lenta: true },
 ]
 // pra onde olha: instante, lado (-1 a 1)
-const OLHAR = [[0, 1], [0.34, 1], [0.6, -0.9], [1, 1], [2.25, 1], [2.5, -1], [3, 0.2], [3.62, 0.2], [3.8, 1], [6, 1]]
+const OLHAR = [
+  [0, 1], [0.5, 1], [0.75, -0.9], [1.5, -0.9], [1.75, 1], [5.2, 1], [5.45, -1], [6, -1], [6.2, 0.3], [7.1, 0.3],
+  [7.3, 1], [8.5, 1], [8.75, -0.8], [9.4, -0.8], [9.6, 1], [12.6, 1], [12.85, -1], [14.2, -1], [14.5, 0.2],
+  [15.3, 0.2], [15.5, -0.6], [17.8, -0.6], [18.05, 1], [20.2, 1], [20.4, -1], [21.4, -1], [21.65, 0.6], [22.6, 0.6],
+  [22.9, 1], [24, 1],
+]
 
 const limitar = (x: number) => Math.min(1, Math.max(0, x))
 const entre = (a: number, b: number, t: number) => a + (b - a) * t
@@ -157,19 +182,21 @@ export function quadro(tempo: number) {
   const pulo = PULOS.findLast((p) => t >= p.t)
   const de = FORMAS[pulo?.de ?? "bola"]
   const para = FORMAS[pulo?.para ?? "bola"]
+  const forca = pulo?.forca ?? 1
+  const voo = VOO * Math.sqrt(forca)
   const u = pulo ? t - pulo.t - PREPARO : -1 // desde que saiu do chão
   const m = mola(u - 0.03, 17, 0.62) // o corpo troca primeiro…
   const mr = mola(u - 0.07, 14, 0.6) // …e a cara chega depois
 
   const agacha = pulo ? suave(0, PREPARO, t - pulo.t, 2) * (1 - suave(0, 0.07, u, 2)) : 0
-  const ar = u > 0 && u < VOO ? u / VOO : 0
-  const altura = -4 * 62 * ar * (1 - ar)
-  const respira = 0.01 * Math.sin((2 * Math.PI * t) / 1.5) * (pulo ? (u <= 0 ? 1 - agacha : suave(0, 0.4, u - VOO, 2)) : 1)
+  const ar = u > 0 && u < voo ? u / voo : 0
+  const altura = -4 * 62 * forca * ar * (1 - ar)
+  const respira = 0.01 * Math.sin((2 * Math.PI * t) / 1.5) * (pulo ? (u <= 0 ? 1 - agacha : suave(0, 0.4, u - voo, 2)) : 1)
   const sy =
     1 -
     0.17 * agacha +
     0.13 * Math.sin(Math.PI * ar) * (1 - 0.4 * suave(0.3, 0.8, ar, 2)) -
-    2.9 * pancada(u - VOO, 21, 0.24) +
+    2.9 * forca * pancada(u - voo, 21, 0.24) +
     respira
   const sx = 1 / Math.sqrt(Math.max(0.4, sy))
   const pe = entre(de.pe, para.pe, limitar(m))
@@ -184,7 +211,7 @@ export function quadro(tempo: number) {
   let aberto = 1
   let trocado = false
   for (const p of PISCADAS) {
-    const d = t - p.t
+    const d = (t - p.t) / (p.lenta ? 2 : 1)
     if (d > 0 && d < 0.24) aberto = Math.min(aberto, d < 0.08 ? 1 - suave(0, 0.08, d, 2) : suave(0.11, 0.24, d, 2))
     if (p.troca && d >= 0.09) trocado = !trocado
   }
