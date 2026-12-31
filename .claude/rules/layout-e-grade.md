@@ -71,9 +71,10 @@ caixa normal — nome e menu em 16px/--ink, o resto em 13px/--ink-60 —, e
 a lista de projetos abre deslizando, numerada, num fio vertical.
 No canto direito, sozinhos, EN / BR e o sol.
 
-A marca em cima do nome gira **com o scroll, com embalo** (`ScrollSpinLogo`,
-16/10): 0.25° por pixel, e quando o scroll para ela ainda desliza ~1s até
-parar (atrito de 7% por quadro). Não é o vento da capa.
+A marca ao lado do nome é o **bonequinho** (`LogoAnimado`, 31/12, no lugar do
+monograma que girava): desenhada em 40, ocupa 32 de altura (margem de -4px),
+porque o topo do Pack e da `/negocio-local` conta com 32. No media kit do
+celular ela é 32 mesmo, senão o pulo sai da tela.
 
 **O conteúdo fica do lado dela, não embaixo:** acima de 1100 a barra
 ocupa `--rail` (208px) além da margem, com fundo próprio, e a página

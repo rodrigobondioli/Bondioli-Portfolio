@@ -16,7 +16,7 @@ links (`TextRoll`) não rolam mais — no hover só muda a cor; as frases do
 case (`LitText`) não acendem mais palavra por palavra; a faixa "MEDIA KIT
 —" do media kit (`TypeBand`) parou; o "View case study" só aparece, sem
 subir. O que segue animado é imagem e vídeo (colagem, flipbook, reel) e
-a marca girando com o scroll. (18/10: a seção 01 do case do Amor de Cão passou por uma linha do
+a marca. (18/10: a seção 01 do case do Amor de Cão passou por uma linha do
 tempo animada e por um scrollytelling com texto trocando; os dois saíram.
 Ficou um índice preso em que só a COR muda — `case/IndicePassos`.)
 **Exceção (18/10, pedido do Rodrigo):** a faixa "MEDIA KIT —" do media
@@ -61,3 +61,9 @@ Os itens abaixo ficam como histórico.
   mexer nela achando que é sobra.
 - **`MeetingBar`** entra depois que o hero sai e sai de novo quando a seção
   amarela (`.on-accent`, `#contact`) alcança a altura dela.
+- **A marca (31/12/2026)** é um bonequinho que pula, troca de corpo (bola,
+  quadrado, triângulo) e pisca, num laço de 6s. O desenho é conta pura em
+  `components/bonequinho.ts`; o `LogoAnimado` só escreve o path a cada
+  quadro. Para fora da tela e com movimento reduzido. O giro pelo vento e
+  pelo scroll da marca antiga saíram (o vento segue no `WindSpinMark`).
+  O favicon (`app/icon.svg`) é a versão miúda: olhos mais grossos, sem boca.

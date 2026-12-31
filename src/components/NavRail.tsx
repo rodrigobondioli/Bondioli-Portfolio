@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ScrollSpinLogo, SpinningLogo } from "./Logo"
+import { LogoAnimado } from "./Logo"
 import TextRoll from "./TextRoll"
 import ThemeToggle from "./ThemeToggle"
 import Redes from "./Redes"
@@ -85,13 +85,12 @@ export default function NavRail({
   }, [menu])
 
   const work = href(lang, "/work")
-  const material = (pathname ?? "").startsWith("/materiais/")
 
   if (simples)
     return (
       <header className={styles.topo} data-topo="">
         <Link href={brandHref === "/work" ? work : brandHref} className={`no-underline ${styles.brand}`} data-roll-host="">
-          <SpinningLogo size={32} className={styles.logoTopo} />
+          <LogoAnimado size={40} className={styles.logoTopo} />
           <TextRoll text="Rodrigo Bondioli" underline={false} />
         </Link>
         <div className={styles.prefsTopo}>
@@ -135,14 +134,7 @@ export default function NavRail({
     </div>
     <header ref={header} className={`${styles.nav} ${menu ? styles.open : ""}`} data-rail="">
       <Link href={href(lang, brandHref)} className={`no-underline ${styles.brand}`} data-roll-host="">
-        {/* a marca gira sozinha, no vento da capa, como antes de 16/10
-            (27/12, pedido do Rodrigo). As páginas de material seguem com o
-            giro pelo scroll. */}
-        {material ? (
-          <ScrollSpinLogo size={32} className={styles.logo} />
-        ) : (
-          <SpinningLogo size={32} className={styles.logo} />
-        )}
+        <LogoAnimado size={40} className={styles.logo} />
         <TextRoll text="Rodrigo Bondioli" underline={false} />
       </Link>
 

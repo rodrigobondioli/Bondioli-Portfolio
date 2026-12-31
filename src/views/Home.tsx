@@ -1,4 +1,4 @@
-import { SpinningLogo } from "@/components/Logo"
+import { LogoAnimado } from "@/components/Logo"
 import CopyEmail from "@/components/CopyEmail"
 import CubeLink from "@/components/CubeLink"
 import PersonJsonLd from "@/components/PersonJsonLd"
@@ -37,7 +37,7 @@ function Social({ className, label }: { className: string; label: string }) {
 /**
  * Home — pôster de uma tela só, sem rolagem.
  *
- * Elementos ancorados nos cantos e a marca girando no centro. No canto de
+ * Elementos ancorados nos cantos e a marca viva no centro. No canto de
  * cima à direita, as redes — não existiam no Framer, entraram em 22/09.
  * No Framer isso era um `Main` absoluto em top:174px/left:244px com um
  * padding de 56px que não renderizava nada (todos os filhos eram absolutos).
@@ -69,7 +69,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </header>
 
       <div className={styles.center}>
-        <SpinningLogo size={76} title="Rodrigo Bondioli" />
+        <LogoAnimado size={76} title="Rodrigo Bondioli" />
       </div>
 
       <footer className={styles.bottom}>
