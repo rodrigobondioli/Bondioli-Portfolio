@@ -8,7 +8,7 @@
   color: #f1f1f1;
 }
 .foto { position: absolute; inset: 0; }
-/* sem piscar: a foto espera o StripReveal, que escreve o style, pra não aparecer
+/* sem piscar: a capa espera o StripReveal, que escreve o style, pra não aparecer
    e sumir antes das faixas. Se ele não vier (sem JS), aparece em 0,8s. */
 @media (prefers-reduced-motion: no-preference) {
   .foto:not([style]) { animation: espera 1ms 800ms backwards; }
@@ -19,11 +19,14 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 42%;
-  opacity: 0.55;
-  /* a foto anda contra o mouse, o play a favor: dá profundidade */
+  /* a capa anda contra o mouse, o play a favor: dá profundidade */
   transform: scale(1.06) translate(calc(var(--x) * -16px), calc(var(--y) * -16px));
   transition: transform 700ms var(--ease);
 }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; background: #101010; }
+/* a área inteira é o botão; o círculo é só o desenho dele */
+.botao { position: absolute; inset: 0; width: 100%; padding: 0; cursor: pointer; }
+.botao:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
 .play {
   position: absolute;
   inset: 0;
@@ -46,17 +49,9 @@
   border: 1px solid var(--accent);
   animation: onda 2.8s var(--ease) infinite;
 }
-.vaga p {
-  position: absolute;
-  left: var(--s3);
-  bottom: var(--s3);
-  font-size: var(--t-small);
-  line-height: 1.3;
-}
 @keyframes onda {
   to { transform: scale(1.7); opacity: 0; }
 }
 @media (max-width: 640px) {
   .play { width: 56px; height: 56px; }
-  .vaga p { left: var(--s2); bottom: var(--s2); }
 }

@@ -20,8 +20,16 @@ a página em `src/views/NegocioLocal.tsx`; as cenas em
 - O WhatsApp entrou em 27/12, e com ele a página foi pro Google. **Se
   `WHATSAPP` voltar a ficar vazio**, os botões abrem um e-mail e a página
   volta a ser noindex, fora do sitemap.
-- **Enquanto `VIDEO_ID` estiver vazio**, a vaga mostra a foto com
-  "Vídeo em breve".
+- **O vídeo da abertura (31/12)** é nosso, em `public/video/`, com os caminhos
+  em `VIDEO`: 1080p no computador, 720p no celular, e a capa. Não toca
+  sozinho: começa no toque, já com som, e aí entram os controles do
+  navegador. Antes do toque só a capa baixa; o `src` entra no clique.
+  - O cache é de um ano: **vídeo novo pede nome novo** (`-v11`), nunca o mesmo
+    arquivo por cima. Os cabeçalhos estão em `public/video/.htaccess` (Hostinger)
+    e no `next.config.mjs`.
+  - O GitHub recusa arquivo acima de 100 MB. Os originais ficam fora do
+    repositório, em `site/VSL/`. A legenda já está dentro do vídeo.
+  - Com `VIDEO_ID` preenchido, o player do YouTube entra no lugar.
 - A copy segue o documento do método: não prometer indicação da IA nem
   número de clientes, e nunca chamar a operação de agência.
 - "O que você recebe" são cinco cartões que travam (sticky) e empilham, com

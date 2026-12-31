@@ -1,0 +1,7 @@
+# Hostinger: o LiteSpeed serve esta pasta sem passar pelo Next, então o cache
+# longo mora aqui. Só os vsl-*, que têm a versão no nome: vídeo novo, nome novo.
+<IfModule mod_headers.c>
+<FilesMatch "^vsl-.*\.(mp4|webp)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

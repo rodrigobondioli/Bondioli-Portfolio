@@ -48,6 +48,13 @@ const nextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
         ],
       },
+      /* O vídeo da /negocio-local tem a versão no nome. Na Hostinger quem
+         serve a pasta é o LiteSpeed (public/video/.htaccess); isto vale
+         quando o arquivo sai pelo Next. */
+      {
+        source: "/video/:arquivo(vsl-.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ]
   },
 
