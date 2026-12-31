@@ -14,9 +14,17 @@
  *  Vazio, os botões abrem um e-mail e a página fica fora do Google. */
 export const WHATSAPP: string = "5511932001431"
 
-/** O id do vídeo no YouTube (o que vem depois de "v="). Vazio, a página
- *  mostra a vaga do vídeo. */
-export const VIDEO_ID = ""
+/** O vídeo da abertura, servido pelo próprio site. A versão vai no nome do
+ *  arquivo, porque o cache dura um ano: vídeo novo, nome novo. */
+export const VIDEO = {
+  computador: "/video/vsl-negocio-local-v10-1080.mp4",
+  celular: "/video/vsl-negocio-local-v10-720.mp4",
+  capa: "/video/vsl-negocio-local-v10.webp",
+}
+
+/** Opção: o id do vídeo no YouTube (o que vem depois de "v="). Preenchido,
+ *  o player do YouTube entra no lugar do vídeo acima. */
+export const VIDEO_ID: string = ""
 
 /** Pronta pra divulgar: entra no sitemap e pode ser indexada. */
 export const NO_AR = WHATSAPP !== ""
@@ -24,7 +32,7 @@ export const NO_AR = WHATSAPP !== ""
 export const CAMINHO = "/negocio-local"
 /** O dia da última mudança de conteúdo da página. Vai no sitemap: só muda
  *  quando a página mudar de verdade. */
-export const ATUALIZADA = "2026-12-27"
+export const ATUALIZADA = "2026-12-31"
 export const PRECO = "R$ 2.997"
 
 export function contato(mensagem: string) {
