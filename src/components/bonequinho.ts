@@ -14,7 +14,7 @@ type Forma = "bola" | "quadrado" | "triangulo"
 
 // a marca parada
 export const CORPO =
-  "M-100 0A100 100 0 1 1 100 0A100 100 0 1 1 -100 0ZM-87.636 8A88 88 0 1 1 87.636 8C72.636 -1 46 0 34 14C24 26 10 24 0 14C-10 24 -24 26 -34 14C-46 0 -72.636 -1 -87.636 8ZM-10.798 42.661A23.25 23.25 0 0 0 14.798 42.661A4 4 0 0 1 19.202 49.339A31.25 31.25 0 0 1 -15.202 49.339A4 4 0 0 1 -10.798 42.661Z"
+  "M-100 0A100 100 0 1 1 100 0A100 100 0 1 1 -100 0ZM-90.648 8A91 91 0 1 1 90.648 8C75.648 -1 46 0 34 14C24 26 10 24 0 14C-10 24 -24 26 -34 14C-46 0 -75.648 -1 -90.648 8ZM-10.798 42.661A23.25 23.25 0 0 0 14.798 42.661A4 4 0 0 1 19.202 49.339A31.25 31.25 0 0 1 -15.202 49.339A4 4 0 0 1 -10.798 42.661Z"
 export const OLHOS = "M-26 -40V-16M34 -43V-13M19 -28H49"
 export const TRACO = 10
 
@@ -51,12 +51,12 @@ function barba(x: number, y: number, k: number): Ponto[] {
 
 // pe: do centro até o chão · olhos: x, y, meia distância, tamanho · massa: eixo
 const FORMAS: Record<Forma, { corpo: Ponto[]; barba: Ponto[]; pe: number; olhos: number[]; boca: number }> = {
-  bola: { corpo: polar(() => 100), barba: barba(87.636, 8, 1), pe: 100, olhos: [0, -28, 30, 15], boca: 46 },
+  bola: { corpo: polar(() => 100), barba: barba(90.648, 8, 1), pe: 100, olhos: [0, -28, 30, 15], boca: 46 },
   quadrado: { corpo: polar((i) => RAIOS.quadrado[i]), barba: barba(80, 8, 1), pe: 92, olhos: [0, -28, 30, 15], boca: 46 },
   triangulo: { corpo: polar((i) => RAIOS.triangulo[i]), barba: barba(77.011, 38, 0.94), pe: 88, olhos: [0, 9, 22, 11.5], boca: 66 },
 }
 
-const CONTORNO = 12
+const CONTORNO = 9
 const PREPARO = 0.26 // agacha
 const VOO = 0.34 // no ar, e é onde troca de corpo
 const PULOS: { t: number; de: Forma; para: Forma }[] = [
