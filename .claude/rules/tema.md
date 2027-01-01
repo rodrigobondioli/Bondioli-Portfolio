@@ -26,3 +26,8 @@ verde-limão do texto que acende) saiu do efeito em 16/10, a pedido: o
 texto que acende vai de apagado pra branco, sem cor no meio. Nada de cor escrita, nem `--bg-dark`/`--rule-dark`; a
 exceção é texto por cima de foto (o contador do passeio), que é branco
 nos dois temas. A `SiteNav` perdeu o modo `dark` forçado.
+
+## A capa (01/01/2027)
+
+A home não segue o tema: fundo `#cbcbcb` e tudo em vermelho `#d30000`, do
+Figma Bondioli27. Os tokens ficam em `home.module.css`, no `html:has(.page)`.

@@ -27,6 +27,18 @@
    esquerdo (14/10). Aqui ele não é reservado. */
 :global(html):has(.page) { scrollbar-gutter: auto; }
 
+/* A capa tem cor própria, igual nos dois temas (01/01/2027, do Figma
+   Bondioli27): fundo cinza e tudo em vermelho. Fica no html pra pegar também
+   o que aparece atrás da página quando ela é puxada. O hover é o preto da
+   mesma paleta. */
+:global(html):has(.page) {
+  color-scheme: light;
+  --bg: #cbcbcb;
+  --ink: #d30000;
+  --ink-60: #d30000;
+  --hover: #060605;
+}
+
 /* Nome à esquerda, redes à direita, na mesma linha de base. No celular
    as redes saem daqui e vão pro fim da página (.socialBottom). */
 .top {
