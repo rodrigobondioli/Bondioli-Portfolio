@@ -29,5 +29,5 @@ nos dois temas. A `SiteNav` perdeu o modo `dark` forçado.
 
 ## A capa (01/01/2027)
 
-A home não segue o tema: fundo `#cbcbcb` e tudo em vermelho `#d30000`, do
-Figma Bondioli27. Os tokens ficam em `home.module.css`, no `html:has(.page)`.
+A home não segue o tema: fundo `#cbcbcb` e tudo em preto `#060605`, do
+Figma Bondioli27 (o vermelho foi testado e saiu no mesmo dia). Os tokens ficam em `home.module.css`, no `html:has(.page)`.
