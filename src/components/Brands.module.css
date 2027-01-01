@@ -39,6 +39,6 @@
 /* .line na frente pra ganhar do hover cinza dos links do site */
 .line .brand:hover,
 .line .brand:focus-visible {
-  color: var(--lit);
+  color: var(--lit-texto);
   text-decoration: underline;
 }

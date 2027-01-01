@@ -295,7 +295,9 @@
   .chNum { grid-column: 1 / 2; }
 }
 
-.chTitle { grid-column: 1 / -1; text-wrap: balance; }
+.chTitle {
+  color: var(--destaque);
+  grid-column: 1 / -1; text-wrap: balance; }
 @media (min-width: 641px) {
   .chTitle { grid-column: 2 / 6; }
 }

@@ -112,7 +112,7 @@
 .servicos > .linha { display: flex; justify-content: space-between; margin-inline: calc(-14 * var(--u)); padding: calc(7 * var(--u)) calc(14 * var(--u)); }
 .servicos > .linha b { font-weight: 400; }
 /* escolhido: a cor fica depois do toque */
-.escolhe { background: var(--accent); transition: background-color 200ms linear calc(var(--d) + 200ms); }
+.escolhe { background: var(--accent); color: #ffffff; transition: background-color 200ms linear calc(var(--d) + 200ms); }
 [data-cena="espera"] .servicos .escolhe { background: transparent; }
 .servicos > .horarios { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 380ms var(--ease) 2100ms; }
 .horarios > span { display: flex; gap: calc(6 * var(--u)); min-height: 0; overflow: hidden; }

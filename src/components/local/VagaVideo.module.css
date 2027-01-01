@@ -41,7 +41,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--accent);
-  color: #101010;
+  color: #ffffff;
   transform: translate(calc(var(--x) * 56px), calc(var(--y) * 40px));
   transition: transform 500ms var(--ease);
 }

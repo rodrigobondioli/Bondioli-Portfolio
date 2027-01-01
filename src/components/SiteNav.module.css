@@ -50,7 +50,7 @@
 }
 /* desenhada em 40, ocupa 32 de altura: é da linha de 32 que saem a posição do
    nome e o topo do Pack e da /negocio-local */
-.logo { color: var(--ink); margin-block: -4px; }
+.logo { color: var(--destaque); margin-block: -4px; }
 
 /* o idioma e o tema: no canto de cima à direita, na altura do nome. No
    desktop é o .prefsPage, que rola com a página (absoluto no documento);
@@ -372,7 +372,7 @@
   pointer-events: none;
 }
 .topo > * { pointer-events: auto; }
-.logoTopo { color: var(--ink); margin-block: -4px; }
+.logoTopo { color: var(--destaque); margin-block: -4px; }
 /* no celular a margem de cima é curta: em 40 o pulo saía da tela */
 @media (max-width: 640px) {
   .logoTopo { width: 32px; height: 32px; margin-block: 0; }

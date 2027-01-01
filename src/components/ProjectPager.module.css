@@ -70,8 +70,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--accent-pink);
-  color: #101010;
+  background: var(--accent);
+  color: #ffffff;
   opacity: 0;
   scale: 0.8;
   transition:

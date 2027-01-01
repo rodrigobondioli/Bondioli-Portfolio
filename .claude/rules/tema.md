@@ -6,6 +6,15 @@ paths:
 
 # Site: Tema claro e escuro
 
+## Cores de 2027 (01/01/2027, do Figma Bondioli27)
+
+No escuro: fundo `#060605`, texto `#cbcbcb`, vermelho `#d30000` (`--accent`,
+no lugar do verde-limão). Marca e títulos grandes em `--destaque`, botão em
+`--botao`. Texto miúdo nunca em vermelho sobre o quase preto (3,6 de
+contraste): usar `--ink` ou `--lit-texto`. Em cima do vermelho, texto branco.
+No claro só o destaque mudou de cor. Onde o resto deste arquivo falar em
+amarelo, verde-limão ou `#0c0c0b`, vale isto.
+
 ## Tema claro e escuro (12/10/2026)
 
 Dark (`#0c0c0b`, chumbo quase preto desde 16/10; era `#121211`) é o padrão; light é o site como era. O tema mora no

@@ -50,7 +50,7 @@
 }
 .facade:hover .play {
   transform: scale(1.06);
-  background: var(--accent-pink);
+  background: var(--accent);
   color: var(--ink);
 }
 

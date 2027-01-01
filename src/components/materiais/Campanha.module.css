@@ -14,7 +14,7 @@
 .logo { width: auto; height: 20px; max-width: 120px; object-fit: contain; object-position: left; }
 .marca { font-weight: 500; }
 .texto { text-wrap: pretty; overflow-wrap: anywhere; }
-.destaque { color: var(--lit); font-weight: 500; }
+.destaque { color: var(--lit-texto); font-weight: 500; }
 .ver { display: inline-flex; align-items: center; gap: 4px; }
 .ver > span { text-decoration: underline; text-underline-offset: 0.2em; }
 .seta { transition: translate var(--fast) var(--ease); }

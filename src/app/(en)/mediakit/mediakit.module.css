@@ -264,7 +264,7 @@
 .accent p { color: var(--ink-60); }
 .violet {
   gap: var(--s1);
-  background: var(--accent-violet);
+  background: var(--accent);
   color: #f2f2f2;
 }
 

@@ -104,7 +104,7 @@
 .pilha li { width: calc(56% + var(--w) * 9%); transition: opacity 200ms linear calc(var(--i) * 130ms), transform 650ms cubic-bezier(0.34, 1.3, 0.64, 1) calc(var(--i) * 130ms); }
 .pilha span { display: flex; align-items: center; height: 48px; padding-inline: var(--s2); font-size: var(--t-small); font-weight: 500; line-height: 1.2; transform-origin: 0 50%; transition: transform var(--slow) var(--ease); }
 [data-cena="espera"] .pilha li { opacity: 0; transform: translateY(-160px) rotate(-4deg); }
-.pacote .pilha span { background: var(--accent); color: #101010; }
+.pacote .pilha span { background: var(--accent); color: #ffffff; }
 .comum .pilha span { border: 1px dashed var(--ink-25); color: var(--ink-60); }
 .comum .pilha { border-bottom-style: dashed; }
 @media (hover: hover) {
@@ -118,7 +118,7 @@
 .lista li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.4; }
 .lista svg { flex: none; margin-top: 3px; color: var(--lit); }
 .lista li > i { flex: none; width: 10px; height: 1.5px; margin: 11px 3px 0; background: var(--ink-25); }
-:global(.on-accent) .lista svg { color: #101010; }
+:global(.on-accent) .lista svg { color: var(--ink); }
 /* as linhas da comparação: o tique ou o x na borda da coluna,
    com o fio na mesma altura dos dois lados pra cada par ler junto. O fio
    tracejado repete a pilha solta */
@@ -131,7 +131,7 @@
 .passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
 .passo { overflow: hidden; border-radius: 24px; background: var(--card); transition: translate 500ms var(--ease); }
 .passoTexto { padding: var(--s4) var(--s3) 40px; text-align: center; }
-.passoTexto p:first-child { font-size: var(--t-small); color: var(--lit); }
+.passoTexto p:first-child { font-size: var(--t-small); color: var(--lit-texto); }
 .passo h3 { margin-block: 6px var(--s1); font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
 /* linhas de tamanho parecido, sem palavra sozinha no fim */
 .passoTexto p:last-child { text-wrap: balance; color: var(--ink-60); line-height: 1.4; }
@@ -151,7 +151,7 @@
 .entregas + .botoes { justify-content: center; margin-top: var(--s5); }
 .entrega { display: grid; grid-template-columns: 5fr 6fr; height: var(--alto); overflow: hidden; border-radius: 24px; background: color-mix(in srgb, var(--card), var(--ink) calc(var(--n) * 2%)); box-shadow: inset 0 1px 0 var(--rule); }
 .entregaTexto { display: flex; flex-direction: column; padding: var(--s5); }
-.entregaTexto > span { font-size: var(--t-small); font-weight: 500; color: var(--lit); }
+.entregaTexto > span { font-size: var(--t-small); font-weight: 500; color: var(--lit-texto); }
 .entrega h3 { margin: var(--s2) 0 8px; font-size: var(--t-large); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
 .entregaTexto > p { max-width: 290px; line-height: 1.4; color: var(--ink-60); text-wrap: balance; }
 .entregaTexto ul { display: grid; gap: 12px; margin: auto 0 0; padding: 0; list-style: none; }
@@ -207,14 +207,14 @@
 .numeros dt { font-size: var(--t-small); font-weight: 400; line-height: 1.35; color: var(--ink-60); }
 
 /* --- A oferta --- */
-.oferta { --bg: #f1f1f1; --card: rgba(16, 16, 16, 0.12); display: grid; grid-template-columns: 1fr 1fr; background: var(--accent); }
+.oferta { --card: rgba(6, 6, 5, 0.25); display: grid; grid-template-columns: 1fr 1fr; background: var(--accent); }
 .oferta > div { padding: var(--s4); }
 .oferta > div + div { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); border-left: 1px solid var(--ink-10); }
 .oferta h3 { margin-bottom: var(--s3); font-size: var(--t-medium); font-weight: 500; }
 .oferta b { font-weight: 500; }
 .oferta .lista [data-certo] { stroke-dasharray: 1; transition: stroke-dashoffset 450ms var(--ease) calc(200ms + var(--i) * 130ms); }
 .valor { font-size: var(--t-h2); font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.oferta .miudo { color: rgba(16, 16, 16, 0.7); }
+.oferta .miudo { color: var(--ink-60); }
 .garantia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); padding-block: var(--s5); }
 .garantia p { color: var(--ink-60); }
 .extras { padding-top: var(--s5); border-top: 1px solid var(--rule); }

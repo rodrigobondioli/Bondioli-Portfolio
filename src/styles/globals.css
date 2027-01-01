@@ -27,24 +27,27 @@
   --erro:           #a5281b;
   --rule-dark:      rgba(242, 242, 242, 0.2); /* hairline em fundo escuro */
 
-  --accent:         #e7f99a;   /* verde-limão — destaques */
-  --accent-violet:  #6d08ee;   /* roxo — seção de contato */
-  --accent-pink:    #ff00d7;
+  --accent:         #d30000;   /* vermelho 2027 (era o verde-limão #e7f99a) */
+  /* Título grande e marca: vermelho no escuro, a cor do texto no claro. */
+  --destaque:       var(--ink);
+  --botao:          var(--ink);
+  --botao-texto:    var(--bg);
   /* O hover dos links (16/10, pedido do Rodrigo: sem o rosa, "um
      cinzinha de boa", portfólio mais profissional, sem firula). O que já
      é cinza acende pro --ink no hover (quem é cinza redefine --hover). */
   --hover: var(--ink-60);
-  --accent-cyan:    #00fff6;
 
   /* vidro da faixa de números do herói */
   --glass:          rgba(242, 242, 242, 0.2);
 
   /* Páginas de projeto (12/10): seguem o tema como o resto do site.
      --card: o cartão/fundo de mídia, um degrau abaixo do fundo.
-     --lit: o destaque do texto que acende com o scroll — o verde-limão
-     some no claro, então aqui ele é um verde escuro. */
+     --lit: ícone e detalhe em destaque. --lit-texto: o mesmo em texto
+     miúdo; no escuro é a cor do texto, porque o vermelho pequeno sobre o
+     quase preto dá 3,6 de contraste (o mínimo é 4,5). */
   --card:           #e4e4e1;
-  --lit:            #4f6f00;
+  --lit:            var(--accent);
+  --lit-texto:      var(--accent);
 
   --ok:             #1f8f5e;
   --warn:           #c77b00;
@@ -158,32 +161,35 @@
  * O light é o site como sempre foi: os tokens de :root acima. */
 [data-theme="dark"] {
   color-scheme: dark;
-  /* chumbo quase preto (16/10, pedido do Rodrigo; era #121211) */
-  --bg:      #0c0c0b;
-  --bg-dark: #0c0c0b;   /* as páginas de projeto já eram escuras: mesmo fundo */
-  --ink:     #f1f1f1;
-  --ink-60:  rgba(241, 241, 241, 0.6);
-  --ink-25:  rgba(241, 241, 241, 0.25);
-  --ink-10:  rgba(241, 241, 241, 0.1);
-  --paper:   #1c1c1b;
-  /* réguas horizontais: 16%, o --c-rule do tumulto — mais fortes que as
-     verticais da grade (4,5%) */
-  --rule:    rgba(241, 241, 241, 0.16);
-  --glass:   rgba(12, 12, 11, 0.4);
-  --line-color: rgba(241, 241, 241, 0.045);
-  --card:    #161615; /* era #1e1e1c; escureceu junto com o fundo (16/10) */
-  --lit:     var(--accent);
+  /* quase preto, cinza e vermelho do Figma Bondioli27 (01/01/2027; era #0c0c0b) */
+  --bg:      #060605;
+  --bg-dark: #060605;
+  --ink:     #cbcbcb;
+  --ink-60:  rgba(203, 203, 203, 0.6);
+  --ink-25:  rgba(203, 203, 203, 0.25);
+  --ink-10:  rgba(203, 203, 203, 0.1);
+  --paper:   #1e1e1e;
+  --rule:    rgba(203, 203, 203, 0.16);
+  --glass:   rgba(6, 6, 5, 0.4);
+  --line-color: rgba(203, 203, 203, 0.045);
+  --card:    #121211;
+  --lit-texto: var(--ink);
+  --destaque: var(--accent);
+  --botao:   var(--accent);
+  --botao-texto: #ffffff;
 }
 
-/* O que tem fundo próprio claro (o amarelo das seções de destaque) volta
-   pros tokens claros em qualquer tema: texto escuro sobre o amarelo. */
+/* O que tem fundo vermelho (a oferta da /negocio-local): texto branco em
+   qualquer tema, e o botão vira branco pra não sumir. */
 .on-accent {
-  --ink:     #101010;
-  --ink-60:  rgba(16, 16, 16, 0.6);
-  --ink-25:  rgba(16, 16, 16, 0.25);
-  --ink-10:  rgba(16, 16, 16, 0.1);
-  --paper:   #ffffff;
-  --rule:    rgba(16, 16, 16, 0.1);
+  --ink:     #ffffff;
+  --ink-60:  rgba(255, 255, 255, 0.86);
+  --ink-25:  rgba(255, 255, 255, 0.4);
+  --ink-10:  rgba(255, 255, 255, 0.25);
+  --rule:    rgba(255, 255, 255, 0.3);
+  --destaque: #ffffff;
+  --botao:   #ffffff;
+  --botao-texto: #060605;
   color: var(--ink);
 }
 
@@ -359,6 +365,7 @@ input, textarea, select { font: inherit; color: inherit; }
   text-wrap: balance;
 }
 
+.h1, .h2, .h3 { color: var(--destaque); }
 .h1 { font-size: var(--t-h1); line-height: 1;    text-transform: none; letter-spacing: -0.04em; }
 .h2 { font-size: var(--t-h2); line-height: 1.2;  text-transform: none; letter-spacing: -0.03em; }
 .h3 { font-size: var(--t-h3); line-height: 1.2;  text-transform: uppercase; }
